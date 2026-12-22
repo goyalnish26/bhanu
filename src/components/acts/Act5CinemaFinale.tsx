@@ -1,0 +1,455 @@
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { Disc3, Download, Film, Heart, Receipt } from 'lucide-react';
+import { Phosphor } from '@lucasmarkes/hairline/react';
+import { MEDIA_SLOTS } from '../../config/mediaManifest';
+import { useEditorial } from '../../context/EditorialContext';
+import {
+  useElementScrollProgress,
+  usePointerParallax,
+} from '../../hooks/useScrollProgress';
+import PlaceholderSlot from '../PlaceholderSlot';
+import '../../styles/acts45.css';
+
+interface ReceiptLine {
+  label: string;
+  value: string;
+}
+
+const BARCODE_WEIGHTS = [
+  2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 1, 3, 2, 4, 1, 2, 1, 2, 3, 1, 2, 1, 3, 2,
+  1, 4, 1, 2, 1, 2, 3, 1, 2,
+];
+
+export default function Act5CinemaFinale() {
+  const { stats, setActiveTrack, showToast } = useEditorial();
+  const [isDownloading, setIsDownloading] = useState(false);
+  const cinemaRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const letterRef = useRef<HTMLElement | null>(null);
+  const receiptColRef = useRef<HTMLElement | null>(null);
+
+  useElementScrollProgress(headerRef, { start: 0.96, end: 0.25 });
+  useElementScrollProgress(cinemaRef, { start: 0.96, end: 0.25 });
+  usePointerParallax(cinemaRef);
+  useElementScrollProgress(letterRef, { start: 0.95, end: 0.25 });
+  useElementScrollProgress(receiptColRef, { start: 0.98, end: 0.68 });
+
+  const staticLines = useMemo<ReceiptLine[]>(
+    () => [
+      { label: 'ALIASES', value: 'Bhondu / Chhota Momo / Noel' },
+      { label: 'BIKE SETUP', value: "Friend's bike required" },
+      { label: 'ANTHEM', value: 'OK Jaanu' },
+      { label: 'SANDWICH RATING', value: '5/5 Michelin Stars' },
+      { label: 'ISSUE DATE', value: 'DEC 25, 2026' },
+    ],
+    [],
+  );
+
+  const sessionLines = useMemo<ReceiptLine[]>(
+    () => [
+      {
+        label: 'DINNER ORDER',
+        value: stats.chosenFood ?? 'Steamed Momos + Spicy Chutney',
+      },
+      {
+        label: 'CANDLES WISHED',
+        value: stats.candlesBlown ? 'Blown & Sealed' : 'Lit & Waiting',
+      },
+      {
+        label: 'HAPPY DANCE',
+        value: stats.happyDanceUnlocked ? 'Unlocked' : 'Queued',
+      },
+      {
+        label: 'QUIZ / ENVELOPES',
+        value: `${stats.quizScore}/4 • ${stats.envelopesOpened.length}/3 opened`,
+      },
+    ],
+    [stats],
+  );
+
+  const handleDownloadReceipt = useCallback(() => {
+    setIsDownloading(true);
+    try {
+      const scale = 2;
+      const width = 460;
+      const height = 740;
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        showToast('Could not initialize keepsake canvas.');
+        return;
+      }
+
+      ctx.scale(scale, scale);
+
+      // Midnight-rose ground
+      ctx.fillStyle = '#120910';
+      ctx.fillRect(0, 0, width, height);
+
+      // Hairline rose-champagne border
+      ctx.strokeStyle = 'rgba(247, 200, 216, 0.38)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(14, 14, width - 28, height - 28);
+
+      // Serrated thermal paper
+      const paperX = 40;
+      const paperY = 38;
+      const paperW = width - 80;
+      const paperH = height - 76;
+      const toothW = 14;
+      const toothH = 8;
+
+      ctx.beginPath();
+      ctx.moveTo(paperX, paperY + toothH);
+      for (let x = paperX; x < paperX + paperW; x += toothW) {
+        const nextX = Math.min(x + toothW, paperX + paperW);
+        const midX = (x + nextX) / 2;
+        ctx.lineTo(midX, paperY);
+        ctx.lineTo(nextX, paperY + toothH);
+      }
+      ctx.lineTo(paperX + paperW, paperY + paperH - toothH);
+      for (let x = paperX + paperW; x > paperX; x -= toothW) {
+        const nextX = Math.max(x - toothW, paperX);
+        const midX = (x + nextX) / 2;
+        ctx.lineTo(midX, paperY + paperH);
+        ctx.lineTo(nextX, paperY + paperH - toothH);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#F7EDE2';
+      ctx.fill();
+
+      // Header text
+      const centerX = width / 2;
+      let y = paperY + 42;
+
+      ctx.fillStyle = '#1A0E14';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 17px "Courier New", monospace';
+      ctx.fillText('THE BHONDU EDIT', centerX, y);
+
+      y += 20;
+      ctx.fillStyle = '#5C444D';
+      ctx.font = 'bold 10.5px "Courier New", monospace';
+      ctx.fillText("OFFICIAL SUMMARY OF BHONDU'S YEAR", centerX, y);
+
+      y += 16;
+      ctx.font = '10px "Courier New", monospace';
+      ctx.fillText("VOL. 25.12 • COLLECTOR'S RECEIPT", centerX, y);
+
+      const drawDashedRule = (ruleY: number) => {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(28, 18, 22, 0.38)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(paperX + 22, ruleY);
+        ctx.lineTo(paperX + paperW - 22, ruleY);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const drawRows = (lines: ReceiptLine[], startY: number): number => {
+        let cursorY = startY;
+        const leftX = paperX + 24;
+        const rightX = paperX + paperW - 24;
+
+        for (const item of lines) {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#5C444D';
+          ctx.font = '11px "Courier New", monospace';
+          ctx.fillText(item.label, leftX, cursorY);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#1C1216';
+          ctx.font = 'bold 11.5px "Courier New", monospace';
+          const clipped =
+            item.value.length > 28
+              ? `${item.value.slice(0, 27)}…`
+              : item.value;
+          ctx.fillText(clipped, rightX, cursorY);
+          cursorY += 27;
+        }
+        return cursorY;
+      };
+
+      y += 22;
+      drawDashedRule(y);
+      y += 26;
+      y = drawRows(staticLines, y);
+
+      y += 2;
+      drawDashedRule(y);
+      y += 26;
+      y = drawRows(sessionLines, y);
+
+      y += 4;
+      drawDashedRule(y);
+
+      // Decorative barcode
+      y += 22;
+      const totalBarWidth = BARCODE_WEIGHTS.reduce(
+        (acc, w) => acc + w * 2 + 2,
+        0,
+      );
+      let barX = centerX - totalBarWidth / 2;
+      ctx.fillStyle = '#1C1216';
+      BARCODE_WEIGHTS.forEach((w, idx) => {
+        const bw = w * 2;
+        const bh = idx % 5 === 0 ? 44 : 36;
+        ctx.fillRect(barX, y, bw, bh);
+        barX += bw + 2;
+      });
+
+      y += 60;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#5C444D';
+      ctx.font = '10px "Courier New", monospace';
+      ctx.fillText('2512 - 1102 - BHONDU - 2026', centerX, y);
+
+      y += 24;
+      ctx.fillStyle = '#9E2A4B';
+      ctx.font = 'bold 11px "Courier New", monospace';
+      ctx.fillText('NO RETURNS • ONLY KEEPSAKES', centerX, y);
+
+      y += 18;
+      ctx.fillStyle = '#5C444D';
+      ctx.font = '10px "Courier New", monospace';
+      ctx.fillText('HAPPY BIRTHDAY, CHHOTA MOMO', centerX, y);
+
+      const triggerDownload = (href: string) => {
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = 'bhondu-edit-vol-25-12-receipt.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Saved bhondu-edit-vol-25-12-receipt.png');
+      };
+
+      if (typeof canvas.toBlob === 'function') {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const url = URL.createObjectURL(blob);
+            triggerDownload(url);
+            window.setTimeout(() => URL.revokeObjectURL(url), 2500);
+          } else {
+            triggerDownload(canvas.toDataURL('image/png'));
+          }
+        }, 'image/png');
+      } else {
+        triggerDownload(canvas.toDataURL('image/png'));
+      }
+    } finally {
+      setIsDownloading(false);
+    }
+  }, [sessionLines, showToast, staticLines]);
+
+  return (
+    <section className="ed-sheet" aria-labelledby="act5-heading">
+      <div className="ed-folio-bar">
+        <span>FEB 11 CINEMA &amp; KEEPSAKE FINALE</span>
+        <span>VOL. 25.12 &bull; DECEMBER 25, 2026</span>
+      </div>
+
+      <header ref={headerRef} className="act45-header act45-header--split act45-header--scroll">
+        <div className="act45-watermark font-editorial" aria-hidden="true">
+          11.02
+        </div>
+        <div className="editorial-split-head">
+          <div>
+            <h1 id="act5-heading" className="act45-title font-editorial">
+              February 11 &amp; Your Keepsake
+            </h1>
+            <p className="act45-subtitle font-literary">
+              Stopping the car, getting down on one knee with a bouquet while
+              &ldquo;OK Jaanu&rdquo; played on the car speakers — and you looking
+              gorgeous in that saree. Plus one final letter and your receipt to
+              save.
+            </p>
+          </div>
+          <Phosphor
+            play
+            intensity={0.7}
+            theme="dark"
+            label="Interactive phosphor dot matrix"
+            className="hairline-figure"
+          />
+        </div>
+      </header>
+
+      <div className="act5-stack">
+        {/* 1. Cinema-Proportioned Screening Plate */}
+        <article
+          ref={cinemaRef}
+          className="act5-cinema act5-cinema--scroll"
+          aria-label="Feb 11 Propose Day Screening"
+        >
+          <div className="act5-cinema__marquee">
+            <span className="act5-cinema__tag font-meta">
+              <Film size={13} aria-hidden="true" />
+              Feb 11 • Propose Day
+            </span>
+            <button
+              type="button"
+              className="ed-btn ed-btn--ghost act5-cinema__cue-btn"
+              onClick={() => {
+                setActiveTrack('ok-jaanu', true);
+                showToast('Queued "OK Jaanu Title Track" on the Turntable.');
+              }}
+            >
+              <Disc3 size={14} aria-hidden="true" />
+              Cue &ldquo;OK Jaanu&rdquo; on Turntable
+            </button>
+          </div>
+
+          <PlaceholderSlot
+            slotKey="feb11ProposeVideo"
+            kind="video"
+            label={MEDIA_SLOTS.feb11ProposeVideo.label}
+            dark
+            aspectRatio="16 / 9"
+            caption='Feb 11 — stopping the car, down on one knee with a bouquet, "OK Jaanu" on the car speakers, and you in that saree.'
+          />
+        </article>
+
+        {/* 2. Editor's Letter + 3. Keepsake Thermal Receipt */}
+        <div className="act5-keepsake-grid">
+          {/* Print Stationery Editor's Letter */}
+          <article
+            ref={letterRef}
+            className="act5-letter act5-letter--scroll"
+            aria-label="Editor's Birthday Letter"
+          >
+            <div className="act5-letter__head">
+              <span className="act5-letter__kicker font-meta">
+                Final Note &bull; Vol. 25.12
+              </span>
+              <span className="act5-letter__date font-literary">
+                December 25, 2026
+              </span>
+            </div>
+
+            <h2 className="act5-letter__salutation font-editorial">
+              Hey Bhondu,
+            </h2>
+
+            <p className="act5-letter__lead font-literary">
+              From an AIESEC blindfold game where you had zero clue it was me,
+              drunk chips in Pushkar, golgappe on our first date, borrowed-bike
+              practice, sitting on a pillar near Jal Mahal as it got dark,
+              shared earphones with &ldquo;OK Jaanu&rdquo;, and Feb 11 with a
+              bouquet by the car — every single one of those moments is mine to
+              keep because of you.
+            </p>
+
+            <div className="act5-letter__placeholder">
+              <p className="act5-letter__placeholder-tag font-meta">
+                [PLACEHOLDER: Final Personal Birthday Letter]
+              </p>
+              <p className="act5-letter__placeholder-body font-literary">
+                Drop your personal birthday letter for her right here in{' '}
+                <code>src/components/acts/Act5CinemaFinale.tsx</code> before
+                you send this to her.
+              </p>
+            </div>
+
+            <div className="act5-letter__signoff">
+              <span className="act5-letter__closing font-literary">
+                Always with extra-spicy chutney &amp; dumb doggo songs,
+              </span>
+              <span className="act5-letter__signature font-handwritten">
+                Yours, always{' '}
+                <Heart size={15} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+            </div>
+          </article>
+
+          {/* Vintage Thermal Receipt */}
+          <aside
+            ref={receiptColRef}
+            className="act5-receipt-col act5-receipt-col--scroll"
+            aria-label="Keepsake Thermal Receipt"
+          >
+            <div className="act5-receipt-slot" aria-hidden="true" />
+            <div className="act5-receipt" data-testid="keepsake-receipt">
+              <div className="act5-receipt__header">
+                <p className="act5-receipt__brand">THE BHONDU EDIT</p>
+                <p className="act5-receipt__sub">
+                  OFFICIAL SUMMARY OF BHONDU&apos;S YEAR
+                </p>
+                <p className="act5-receipt__sub">
+                  VOL. 25.12 &bull; COLLECTOR&apos;S RECEIPT
+                </p>
+              </div>
+
+              <hr className="act5-receipt__rule" />
+
+              <div className="act5-receipt__rows">
+                {staticLines.map((line) => (
+                  <div key={line.label} className="act5-receipt__row">
+                    <span className="act5-receipt__key">{line.label}</span>
+                    <span className="act5-receipt__val">{line.value}</span>
+                  </div>
+                ))}
+              </div>
+
+              <hr className="act5-receipt__rule" />
+
+              <div className="act5-receipt__rows">
+                {sessionLines.map((line) => (
+                  <div key={line.label} className="act5-receipt__row">
+                    <span className="act5-receipt__key">{line.label}</span>
+                    <span className="act5-receipt__val">{line.value}</span>
+                  </div>
+                ))}
+              </div>
+
+              <hr className="act5-receipt__rule" />
+
+              <div className="act5-receipt__footer">
+                <div className="act5-receipt__barcode" aria-hidden="true">
+                  {BARCODE_WEIGHTS.map((weight, idx) => (
+                    <span
+                      key={idx}
+                      className="act5-receipt__bar"
+                      style={{
+                        width: `${weight * 2}px`,
+                        height: idx % 5 === 0 ? '36px' : '28px',
+                      }}
+                    />
+                  ))}
+                </div>
+                <span className="act5-receipt__code">
+                  2512-1102-BHONDU-2026
+                </span>
+                <p className="act5-receipt__thanks">
+                  NO RETURNS &bull; ONLY KEEPSAKES
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="ed-btn act5-download-btn"
+              onClick={handleDownloadReceipt}
+              disabled={isDownloading}
+              data-testid="download-receipt-btn"
+            >
+              {isDownloading ? (
+                <Receipt size={15} aria-hidden="true" />
+              ) : (
+                <Download size={15} aria-hidden="true" />
+              )}
+              {isDownloading
+                ? 'Rendering Keepsake...'
+                : 'Save Keepsake Receipt (.PNG)'}
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
