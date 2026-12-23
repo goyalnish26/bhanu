@@ -307,12 +307,12 @@ export const MEDIA_SLOTS = {
     src: '/media/steal-my-girl.m4a',
     hint: 'Audio file at public/media/steal-my-girl.m4a',
   },
-  trackWhatMakesYouBeautiful: {
-    key: 'trackWhatMakesYouBeautiful',
+  trackNightChanges: {
+    key: 'trackNightChanges',
     kind: 'audio',
-    label: 'What Makes You Beautiful — One Direction',
-    src: '/media/what-makes-you-beautiful.mp3',
-    hint: 'Audio file at public/media/what-makes-you-beautiful.mp3',
+    label: 'Night Changes — One Direction',
+    src: '/media/night-changes.mp3',
+    hint: 'Audio file at public/media/night-changes.mp3',
   },
   trackTeenageDirtbag: {
     key: 'trackTeenageDirtbag',
@@ -388,12 +388,12 @@ export const VINYL_TRACKS: VinylTrack[] = [
     mood: '1D Anthem',
   },
   {
-    id: 'what-makes-you-beautiful',
-    title: 'What Makes You Beautiful',
-    artist: 'One Direction • Up All Night',
-    placeholderLabel: MEDIA_SLOTS.trackWhatMakesYouBeautiful.label,
-    src: MEDIA_SLOTS.trackWhatMakesYouBeautiful.src,
-    mood: 'Classic 1D',
+    id: 'night-changes',
+    title: 'Night Changes',
+    artist: 'One Direction • Four Era',
+    placeholderLabel: MEDIA_SLOTS.trackNightChanges.label,
+    src: MEDIA_SLOTS.trackNightChanges.src,
+    mood: 'Birthday Room',
   },
   {
     id: 'teenage-dirtbag',

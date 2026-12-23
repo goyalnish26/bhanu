@@ -3,7 +3,7 @@ export type ActId = 0 | 1 | 2 | 3 | 4 | 5;
 export type TrackId =
   | 'last-first-kiss'
   | 'steal-my-girl'
-  | 'what-makes-you-beautiful'
+  | 'night-changes'
   | 'teenage-dirtbag'
   | 'ok-jaanu';
 

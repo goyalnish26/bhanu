@@ -23,7 +23,7 @@ type CurtainPhase = 'idle' | 'closing' | 'hold' | 'opening';
 const ACT_AUTOPLAY_TRACKS: Partial<Record<ActId, TrackId>> = {
   2: 'last-first-kiss',
   3: 'steal-my-girl',
-  4: 'what-makes-you-beautiful',
+  4: 'night-changes',
   5: 'ok-jaanu',
 };
 
