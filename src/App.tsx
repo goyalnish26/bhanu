@@ -14,11 +14,18 @@ import Act5CinemaFinale from './components/acts/Act5CinemaFinale';
 import { useEditorial } from './context/EditorialContext';
 import { useActScrollRibbon } from './hooks/useScrollProgress';
 import { useKeepsakeReveals } from './hooks/useKeepsakeReveals';
-import type { ActId } from './types/editorial';
+import type { ActId, TrackId } from './types/editorial';
 import { releasePetals } from './utils/petals';
 import './styles/keepsake.css';
 
 type CurtainPhase = 'idle' | 'closing' | 'hold' | 'opening';
+
+const ACT_AUTOPLAY_TRACKS: Partial<Record<ActId, TrackId>> = {
+  2: 'last-first-kiss',
+  3: 'steal-my-girl',
+  4: 'what-makes-you-beautiful',
+  5: 'ok-jaanu',
+};
 
 const CURTAIN_LABELS: Record<ActId, { folio: string; title: string }> = {
   0: { folio: 'CLEARANCE', title: 'Subject Check: Bhondu' },
@@ -30,7 +37,7 @@ const CURTAIN_LABELS: Record<ActId, { folio: string; title: string }> = {
 };
 
 export default function App() {
-  const { currentAct, isUnsealed, toastMessage } = useEditorial();
+  const { currentAct, isUnsealed, toastMessage, setActiveTrack } = useEditorial();
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -42,6 +49,7 @@ export default function App() {
   const [showEyesPrelude, setShowEyesPrelude] = useState<boolean>(false);
 
   const prevActRef = useRef<ActId>(currentAct);
+  const lastAutoPlayedActRef = useRef<ActId | null>(null);
   const timersRef = useRef<number[]>([]);
 
   const displayedTheme = displayedAct >= 3 ? 'twilight' : 'editorial';
@@ -50,6 +58,18 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', displayedTheme);
   }, [displayedTheme]);
+
+  // Auto-play the curated soundtrack whenever entering Acts II, III, IV, or V
+  useEffect(() => {
+    if (!isUnsealed) return;
+    if (lastAutoPlayedActRef.current === displayedAct) return;
+    lastAutoPlayedActRef.current = displayedAct;
+
+    const targetTrack = ACT_AUTOPLAY_TRACKS[displayedAct];
+    if (targetTrack) {
+      setActiveTrack(targetTrack, true);
+    }
+  }, [displayedAct, isUnsealed, setActiveTrack]);
 
   useEffect(() => {
     if (prevActRef.current === currentAct) return;

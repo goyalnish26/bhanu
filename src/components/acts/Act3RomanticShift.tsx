@@ -1,10 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowRight,
-  Headphones,
   MailOpen,
-  Pause,
-  Play,
   Volume2,
 } from 'lucide-react';
 import { Drawer } from '@lucasmarkes/hairline/react';
@@ -15,10 +12,8 @@ import {
   usePointerParallax,
   useStickyScrollTrack,
 } from '../../hooks/useScrollProgress';
-import { formatAudioTime } from '../../utils/formatTime';
 import AsciiEyesOverlay from '../AsciiEyesOverlay';
 import HeartConstellation from '../HeartConstellation';
-import HairlineEarphones from '../HairlineEarphones';
 import PlaceholderSlot from '../PlaceholderSlot';
 import ScrollMotionSection from '../ScrollMotionSection';
 import '../../styles/acts23.css';
@@ -86,108 +81,25 @@ export default function Act3RomanticShift() {
   const {
     setCurrentAct,
     showToast,
-    activeTrackId,
-    isPlaying,
-    audioCurrentTime,
-    audioDuration,
-    setActiveTrack,
-    togglePlay,
-    seekTo,
     openEnvelope,
     stats,
   } = useEditorial();
 
-  const [earphoneMemoryOpen, setEarphoneMemoryOpen] = useState(false);
   const [showEyesReplay, setShowEyesReplay] = useState(false);
   const [expandedEnvelopes, setExpandedEnvelopes] = useState<Record<string, boolean>>({});
-  const [okJaanuMetaDuration, setOkJaanuMetaDuration] = useState<number>(0);
-  const [isSeekingDeck, setIsSeekingDeck] = useState<boolean>(false);
-  const [deckSeekValue, setDeckSeekValue] = useState<number>(0);
 
   const heroTrackRef = useRef<HTMLDivElement | null>(null);
-  const earphonesSectionRef = useRef<HTMLElement | null>(null);
-  const earphonesRef = useRef<HTMLDivElement | null>(null);
   const jalMahalSectionRef = useRef<HTMLElement | null>(null);
   const jalMahalRef = useRef<HTMLDivElement | null>(null);
   const envelopesSectionRef = useRef<HTMLElement | null>(null);
   const footerRef = useRef<HTMLElement | null>(null);
 
   useStickyScrollTrack(heroTrackRef, 60);
-  useElementScrollProgress(earphonesSectionRef, { start: 0.94, end: 0.22 });
-  useElementScrollProgress(earphonesRef, { start: 0.94, end: 0.22 });
   useElementScrollProgress(jalMahalSectionRef, { start: 0.94, end: 0.2 });
   useElementScrollProgress(jalMahalRef, { start: 0.96, end: 0.1 });
   useElementScrollProgress(envelopesSectionRef, { start: 0.94, end: 0.25 });
   useElementScrollProgress(footerRef, { start: 0.96, end: 0.45 });
-  usePointerParallax(earphonesRef);
   usePointerParallax(jalMahalRef);
-
-  useEffect(() => {
-    const src = MEDIA_SLOTS.okJaanuAudioCue.src.trim();
-    if (!src) return;
-
-    const probe = new Audio();
-    probe.preload = 'metadata';
-    const onMeta = () => {
-      if (Number.isFinite(probe.duration) && probe.duration > 0) {
-        setOkJaanuMetaDuration(probe.duration);
-      }
-    };
-    probe.addEventListener('loadedmetadata', onMeta);
-    probe.src = src;
-
-    return () => {
-      probe.removeEventListener('loadedmetadata', onMeta);
-      probe.removeAttribute('src');
-      probe.load();
-    };
-  }, []);
-
-  const isOkJaanuActive = activeTrackId === 'ok-jaanu';
-  const isOkJaanuPlaying = isOkJaanuActive && isPlaying;
-  const deckDuration =
-    isOkJaanuActive && audioDuration > 0 ? audioDuration : okJaanuMetaDuration;
-  const deckTime = isSeekingDeck
-    ? deckSeekValue
-    : isOkJaanuActive
-      ? audioCurrentTime
-      : 0;
-  const deckProgressPct =
-    deckDuration > 0
-      ? Math.min(100, Math.max(0, (deckTime / deckDuration) * 100))
-      : 0;
-
-  const handleEarphoneCue = () => {
-    setEarphoneMemoryOpen(true);
-    if (isOkJaanuActive) {
-      togglePlay();
-    } else {
-      setActiveTrack('ok-jaanu', true);
-      showToast('Cued "OK Jaanu" — Shared Earphones memory unfolded.');
-    }
-  };
-
-  const handleDeckPlayToggle = () => {
-    if (isOkJaanuActive) {
-      togglePlay();
-    } else {
-      setActiveTrack('ok-jaanu', true);
-    }
-  };
-
-  const handleDeckSeekStart = () => {
-    setIsSeekingDeck(true);
-    setDeckSeekValue(deckTime);
-  };
-
-  const handleDeckSeekChange = (nextTime: number) => {
-    setDeckSeekValue(nextTime);
-    seekTo(nextTime, 'ok-jaanu');
-  };
-
-  const handleDeckSeekEnd = () => {
-    setIsSeekingDeck(false);
-  };
 
   const handleToggleEnvelope = (id: string) => {
     setExpandedEnvelopes((prev) => {
@@ -240,8 +152,8 @@ export default function Act3RomanticShift() {
             </h1>
             <p className="spread-hero-deck act3-hero-deck-reveal">
               After all the jokes, the bike practice, and the chaos, there were a few quiet
-              evenings — one shared earphone wire, winter air over dark water — that I&apos;m never
-              going to forget.
+              evenings — golden hour light, winter air over dark water — that I&apos;m never going
+              to forget.
             </p>
           </header>
         </div>
@@ -278,160 +190,6 @@ export default function Act3RomanticShift() {
           onComplete={() => setShowEyesReplay(false)}
         />
       ) : null}
-
-      {/* ===================================================================
-          SPREAD 1: SHARED EARPHONES MOMENT ("OK JAANU")
-         =================================================================== */}
-      <article
-        ref={earphonesSectionRef}
-        className="spread-section spread-scroll-earphones"
-        aria-labelledby="spread-earphones-title"
-      >
-        <div className="spread-watermark font-editorial" aria-hidden="true">
-          III
-        </div>
-        <div className="spread-section-header">
-          <h2 id="spread-earphones-title" className="spread-section-title">
-            Shared Earphones &amp; &ldquo;OK Jaanu&rdquo;
-          </h2>
-          <p className="spread-section-sub">
-            The bike ride back from that play — tap the earphones or play the song below.
-          </p>
-        </div>
-
-        <div ref={earphonesRef} className="earphones-spread earphones-spread--scroll">
-          {/* Interactive Hairline-style Isometric Wired Earphones */}
-          <div className={`earphones-stage ${isOkJaanuPlaying ? 'is-playing' : ''}`}>
-            <HairlineEarphones
-              isPlaying={isOkJaanuPlaying}
-              memoryOpen={earphoneMemoryOpen}
-              onCue={handleEarphoneCue}
-            />
-
-            <div className="earphones-audio-slot">
-              <div
-                className={`earphones-deck ${isOkJaanuPlaying ? 'is-playing' : ''}`}
-                data-testid="earphones-audio-deck"
-              >
-                <div className="earphones-deck__head">
-                  <button
-                    type="button"
-                    className="earphones-deck__play"
-                    onClick={handleDeckPlayToggle}
-                    aria-label={
-                      isOkJaanuPlaying
-                        ? 'Pause OK Jaanu Title Track'
-                        : 'Play OK Jaanu Title Track'
-                    }
-                    data-testid="earphones-deck-play"
-                  >
-                    {isOkJaanuPlaying ? (
-                      <Pause size={15} aria-hidden="true" />
-                    ) : (
-                      <Play size={15} aria-hidden="true" />
-                    )}
-                  </button>
-
-                  <div className="earphones-deck__meta">
-                    <span className="earphones-deck__eyebrow font-meta">
-                      {isOkJaanuPlaying ? (
-                        <span className="earphones-deck__eq" aria-hidden="true">
-                          <span />
-                          <span />
-                          <span />
-                        </span>
-                      ) : (
-                        <Headphones size={11} aria-hidden="true" />
-                      )}
-                      A.R. Rahman &bull; Shared Earphones
-                    </span>
-                    <span className="earphones-deck__title">
-                      &ldquo;OK Jaanu&rdquo; Title Track
-                    </span>
-                  </div>
-
-                  <span className="earphones-deck__badge font-meta">
-                    {isOkJaanuPlaying
-                      ? 'Playing'
-                      : isOkJaanuActive
-                        ? 'Paused'
-                        : 'Synced'}
-                  </span>
-                </div>
-
-                <div className="earphones-deck__scrub">
-                  <span className="earphones-deck__time" data-testid="earphones-deck-current">
-                    {formatAudioTime(deckTime)}
-                  </span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={deckDuration > 0 ? deckDuration : 100}
-                    step={0.1}
-                    value={deckDuration > 0 ? Math.min(deckTime, deckDuration) : 0}
-                    disabled={deckDuration <= 0}
-                    onPointerDown={handleDeckSeekStart}
-                    onChange={(e) => handleDeckSeekChange(Number(e.currentTarget.value))}
-                    onPointerUp={handleDeckSeekEnd}
-                    onPointerCancel={handleDeckSeekEnd}
-                    onBlur={handleDeckSeekEnd}
-                    onKeyUp={handleDeckSeekEnd}
-                    aria-label="Seek position in OK Jaanu Title Track"
-                    aria-valuetext={`${formatAudioTime(deckTime)} of ${deckDuration > 0 ? formatAudioTime(deckDuration) : 'unknown duration'}`}
-                    className="earphones-deck__slider"
-                    style={{ '--seek-pct': `${deckProgressPct}%` } as CSSProperties}
-                    data-testid="earphones-deck-slider"
-                  />
-                  <span className="earphones-deck__time" data-testid="earphones-deck-duration">
-                    {deckDuration > 0 ? formatAudioTime(deckDuration) : '--:--'}
-                  </span>
-                </div>
-              </div>
-
-              <p className="earphones-deck__caption">
-                Shared earphones &mdash; synced live with the Turntable
-              </p>
-            </div>
-          </div>
-
-          {/* Right: Editorial Pull-Quote & Memory */}
-          <div className="earphones-memory-col">
-            {!earphoneMemoryOpen ? (
-              <div className="earphones-memory-sealed">
-                <Headphones size={24} style={{ color: 'var(--accent-rose)' }} />
-                <p>
-                  &ldquo;Coming back on the bike from that play, sharing one wire while &lsquo;OK
-                  Jaanu&rsquo; played between us…&rdquo;
-                </p>
-                <button type="button" className="earphones-cue-btn" onClick={handleEarphoneCue}>
-                  <Headphones size={14} />
-                  Read This Memory
-                </button>
-              </div>
-            ) : (
-              <div className="earphones-memory-open">
-                <blockquote className="earphones-quote">
-                  &ldquo;That eye contact while &lsquo;OK Jaanu&rsquo; was playing between us —
-                  proper love-at-first-sight feeling where neither of us even needed to say a
-                  word.&rdquo;
-                </blockquote>
-                <p className="earphones-prose editorial-dropcap">
-                  Heading back on the bike after the play with one earphone tucked in each ear and
-                  the night breeze hitting our faces, everything around us suddenly went quiet. Then
-                  we looked at each other — and I swear I knew right there.
-                </p>
-                <p className="earphones-prose">
-                  Every time those opening notes of &ldquo;OK Jaanu&rdquo; come on, I&apos;m right
-                  back on that ride with you.
-                </p>
-                <p className="earphones-handnote">
-                  — Still my favorite song in the world, easily.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      </article>
 
       {/* Interlude — Golden Night Diptych */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Favorite Festive Evening Frames">
