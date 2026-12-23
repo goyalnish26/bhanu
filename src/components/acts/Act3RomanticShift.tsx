@@ -169,7 +169,7 @@ export default function Act3RomanticShift() {
           src={MEDIA_SLOTS.herEyesBanner.src}
           aspectRatio="16 / 9"
           dark
-          caption="Kishan Bagh ki dhoop. Teri aankhein dekh ke maine kam se kam 20 clicks maar di thi."
+          caption="Kishan Bagh ki dhoop m teri aankhein dekhi thi, phir pagal hoke kam se kam 20 photos le li (zero regrets)."
         />
         <div className="eyes-replay-bar">
           <button
@@ -194,7 +194,7 @@ export default function Act3RomanticShift() {
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Favorite Festive Evening Frames">
         <div className="ed-interlude__kicker font-meta">
           <span>DANDIYA ROLL</span>
-          <span className="ed-interlude__note">Is saal ke mere favourite frames.</span>
+          <span className="ed-interlude__note">Is saal ki meri favourite clicks.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -205,7 +205,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="Pure saal mein meri sabse favourite photo."
+            caption="Is saal k Dandiya ki meri sabse favourite photo. Bas aise hi khush raha kr."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveClose.key}
@@ -215,7 +215,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Same Dandiya, thodi si bheed aur sirf tu."
+            caption="Same Dandiya, thodi bheed aur phir bhi meri nazar sirf tujhpe."
           />
         </div>
       </ScrollMotionSection>
@@ -304,8 +304,8 @@ export default function Act3RomanticShift() {
               Udaipur Ghat
             </h2>
             <p className="udaipur-postcard__body">
-              Ye photo maine jaane kitni baar dekhi h. Bina kisi effort ke bhi itni sundar kaise
-              lag leti h tu.
+              Udaipur ghat wali ye photo mujhe hadd pasand h. Matlab bina try kiye itni pretty
+              kaise lag leti h tu, thoda secret mereko bhi bata de.
             </p>
           </div>
         </div>
@@ -322,7 +322,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="Valentine's at The Farm. Angel lag rhi thi tu, main abhi tak sochta hu kaise pata liya tujhe 🤌😭"
+            caption="Valentine's at The Farm. Angel straight from heaven lag rhi thi tu, m abhi tak confuse hu ki maine kaise pata liya itni sundar ladki ko 🤌😭"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveNightOut.key}
@@ -332,7 +332,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="New Year party. End moment pe haan hui thi, par full raat ban gayi."
+            caption="New Year party jiska last second p confirm hua tha tera... suspense thriller se kam nhi thi tu uss din."
           />
         </div>
       </ScrollMotionSection>

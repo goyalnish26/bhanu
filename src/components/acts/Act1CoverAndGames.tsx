@@ -533,7 +533,8 @@ export default function Act1CoverAndGames() {
                   <div className="act1-portrait-sheen" aria-hidden="true" />
                 </div>
                 <p className="act1-cover-note font-handwritten">
-                  Gaitor ki Chhatri ki candid, dupatta muh mein aur full nautanki.
+                  Gaitor ki Chhatri pe dupatta muh m daba ke ye candid... cover model toh poori h
+                  (thodi pagal bhi 😭)
                 </p>
               </div>
 
@@ -610,7 +611,7 @@ export default function Act1CoverAndGames() {
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Off-Duty Frames">
         <div className="ed-interlude__kicker font-meta">
           <span>GOVIND DEVJI &amp; MANSAROVAR</span>
-          <span className="ed-interlude__note">Do alag din, dono mere favourite.</span>
+          <span className="ed-interlude__note">Do random din, dono kaafi cute.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -620,7 +621,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveSunflowers.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="New Year subah Govind Devji. Ek sunflower kabhi akela nhi dete, isliye do."
+            caption="New Year subah Govind Devji. Do sunflowers kyuki akela nhi dete (waise akela tujhe bhi nhi chhodunga)."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archivePuffer.key}
@@ -629,7 +630,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archivePuffer.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Been There ke bahar mere 10 minute wait kr rhi thi, phir bhi koi nakhra nhi."
+            caption="Random shaam Mansarovar, aur tu Been There k bahar mera 10 min wait kr rhi thi. Itna patience zindagi m pehli baar dekha tera."
           />
         </div>
       </ScrollMotionSection>
@@ -766,14 +767,14 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveBikeScarf.src}
             aspectRatio="3 / 4"
             objectPosition="center 24%"
-            caption="Mussoorie se tere liye, mere wali bike pe."
+            caption="My Mikasa, on my bike."
           />
           <div className="ed-interlude__copy">
             <span className="ed-meta-label">Mussoorie • AOT</span>
             <h3 className="ed-interlude__title">The Mikasa Scarf</h3>
             <p className="ed-interlude__body">
-              Eren wala reference samajh aa hi gaya hoga. Mussoorie se laaya tha tere liye, aur bike
-              pe tera ye pose dekh ke laga sahi jagah pahunch gaya.
+              jabse AOT dekha tha socha tha I&apos;ll give this scarf to my mikasa , and I found
+              her finally(bss mera sir mat kaat dena😭)
             </p>
           </div>
         </div>

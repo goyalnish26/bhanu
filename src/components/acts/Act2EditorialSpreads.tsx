@@ -48,66 +48,55 @@ const COLLAGE_ITEMS: CollageItem[] = [
     title: 'Dandiya Night: Year One',
     slot: MEDIA_SLOTS.dandiyaNightPhoto,
     aspectRatio: '3 / 4',
-    caption: 'Jab humari baat bhi nhi hoti thi, tab ki nazar.',
-    memoryTitle: 'Start kaha se hua',
+    caption: 'Jab baat cheet bhi nhi thi, aur m tabhi se pighal gaya tha.',
+    memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Pichle saal baat cheet kuch nhi thi, phir bhi tujhe dekh ke ruk gaya tha. Ghar jaate time tujhse rukne ko bola tha, aaj tak hasi aati h yaad krke 😂😂',
-    handwrittenTag: 'Tab se hi fida tha.',
+      'Pichle saal Dandiya m baat tak nhi hoti thi, phir bhi tujhe dekh k bold ho gaya tha m. Ghar jaate time rukne ko bol rha tha, ab soch k khud pe hasi aati h 😂😂',
+    handwrittenTag: 'Shuruat hi desperate si thi meri.',
   },
   {
     id: 'dandiya-two',
     title: 'Dandiya Night: Year Two',
     slot: MEDIA_SLOTS.dandiyaYearTwoPhoto,
     aspectRatio: '3 / 4',
-    caption: 'Is saal waala Dandiya.',
-    memoryTitle: 'Ek saal baad',
+    caption: 'Is saal waala Dandiya (upgrade dekh rhi h?)',
+    memoryTitle: 'Ek saal ka glow up',
     memoryNote:
-      'Pichle saal rukne ka bahaana dhoond rha tha. Is saal saath khade hoke seedha photo khinchwa li.',
-    handwrittenTag: 'Same venue, better chapter.',
-  },
-  {
-    id: 'golgappe',
-    title: 'First Date: Golgappe',
-    slot: MEDIA_SLOTS.firstDateGolgappePhoto,
-    aspectRatio: '4 / 5',
-    caption: 'First date pe teri demand: seedha golgappe',
-    memoryTitle: 'Scene kya tha',
-    memoryNote:
-      'Sab log kisi mehenge cafe ka bolte h, tune seedha golgappe maange. Extra teekha paani itna serious hoke peete dekh ke hi samajh aa gaya tha.',
-    handwrittenTag: 'Isse better first date nhi ho sakti.',
+      'Pichle saal rukne k liye bol rha tha. Is saal seedha tere saath khada hoke photos le rha hu, character development toh dekho.',
+    handwrittenTag: 'Manifestation work kr gaya.',
   },
   {
     id: 'bike',
     title: 'Front Seat Privilege',
     slot: MEDIA_SLOTS.friendsBikePhoto,
     aspectRatio: '4 / 5',
-    caption: 'Bike pe aage baithne ki zidd, teri friend ki click.',
-    memoryTitle: 'Seat reservation',
+    caption: 'Zidd krke bike p aage baithi thi, aur teri dost n pakad liya.',
+    memoryTitle: 'VIP seat',
     memoryNote:
-      'Tujhe bike pe aage hi baithna tha, toh bitha diya. Teri friend ne sahi time pe camera nikaal liya.',
-    handwrittenTag: 'Aage wali seat pakki h.',
+      'Pehle hi clear kr du, ye koi training nhi thi. Tujhe bss bike p aage baithna tha toh bitha diya, fuel tank p baith k full maje.',
+    handwrittenTag: 'Chauffeur hoon tera ya kya.',
   },
   {
     id: 'bike-helmets',
-    title: 'Same Day, Helmets On',
+    title: 'Same Day, Full Safety',
     slot: MEDIA_SLOTS.bikeHelmetsPhoto,
     aspectRatio: '4 / 5',
-    caption: 'Ussi front seat ride ka part two.',
+    caption: 'Same din, full helmet... jaise highway trip p nikal rhe hon.',
     memoryTitle: 'Ride check',
     memoryNote:
-      'Dono helmets laga ke baithe h, lag rha h sach mein kisi badi trip pe ja rhe hon.',
-    handwrittenTag: 'Best passenger seat partner.',
+      'Dono n helmets aise lagaye h jaise Ladakh jaana ho, jabki ghoom ghaam yahin aas paas hi rhi thi.',
+    handwrittenTag: 'Road safety ambassadors.',
   },
   {
     id: 'tasm2',
     title: 'TASM 2 Movie Day',
     slot: MEDIA_SLOTS.tasm2MoviePhoto,
     aspectRatio: '3 / 4',
-    caption: 'GT ka kids hall aur tera height twin.',
-    memoryTitle: 'Height competition',
+    caption: 'GT ka kids hall aur tera exact height twin.',
+    memoryTitle: 'Height check',
     memoryNote:
-      'TASM 2 ki ticket mili bhi toh kids waale hall mein. Aur bahar ye soft toy lagbhag tere barabar hi tha, hadd cute lag rhi thi tu.',
-    handwrittenTag: 'Almost tie tha.',
+      'TASM 2 ki ticket bhi mili toh GT k kids waale hall m (audience match kr rhi thi na teri). Aur bahar ye soft toy bhi lagbhag teri height ka tha, bohot cute laga yrr.',
+    handwrittenTag: 'Kaafi tough competition tha dono m.',
   },
 ];
 
@@ -168,7 +157,6 @@ export default function Act2EditorialSpreads() {
   const [commentaryMode, setCommentaryMode] = useState<CommentaryMode>('vogue');
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({
     dandiya: false,
-    golgappe: false,
     bike: false,
   });
   const [lightboxId, setLightboxId] = useState<string | null>(null);
@@ -247,7 +235,7 @@ export default function Act2EditorialSpreads() {
 
   const lastStickyPRef = useRef<number>(0);
   const manualBiasRef = useRef<number>(0);
-  const stopsRef = useRef<number[]>([0, 0.167, 0.333, 0.5, 0.667, 0.833, 1]);
+  const stopsRef = useRef<number[]>([0, 0.2, 0.4, 0.6, 0.8, 1]);
   const glideTimerRef = useRef<number | null>(null);
 
   const [isArrowGliding, setIsArrowGliding] = useState(false);
@@ -579,7 +567,7 @@ export default function Act2EditorialSpreads() {
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and Chaar Diwaari Concert">
         <div className="ed-interlude__kicker font-meta">
           <span>NIGHTS OUT</span>
-          <span className="ed-interlude__note">Ek Dandiya shaam, ek thoda awkward concert.</span>
+          <span className="ed-interlude__note">Ek Dandiya shaam, ek confusion wala concert.</span>
         </div>
         <div className="ed-interlude--mix">
           <PlaceholderSlot
@@ -589,7 +577,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveDandiyaPout.src}
             aspectRatio="4 / 3"
             objectPosition="center 24%"
-            caption="Is saal ka Dandiya, classic pout."
+            caption="Is saal ka Dandiya, aur tera permanent pout."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveConcert.key}
@@ -598,7 +586,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveConcert.src}
             aspectRatio="3 / 4"
             objectPosition="center 26%"
-            caption="Chaar Diwaari ka concert. Ek gaana nhi aata tha hume, phir bhi din cute tha."
+            caption="Chaar Diwaari ka concert. Hume ek gaana nhi aata tha, bss khade hoke vibe act kr rhe the... phir bhi cute din tha."
           />
         </div>
       </ScrollMotionSection>
@@ -621,7 +609,7 @@ export default function Act2EditorialSpreads() {
                 The Firsts Collage
               </h2>
               <p className="spread-section-sub">
-                Scroll or use the side arrows to glide across six photographic plates and one movie
+                Scroll or use the side arrows to glide across five photographic plates and one movie
                 stub from the &ldquo;just hanging out&rdquo; era.
               </p>
             </div>
@@ -719,17 +707,17 @@ export default function Act2EditorialSpreads() {
                     <div className="ticket-main">
                       <div className="ticket-top-meta">
                         <span>BHONDU BIJOU CINEMAS</span>
-                        <span>EARLY MILESTONE</span>
+                        <span>MOVIE DATE</span>
                       </div>
                       <h3 className="ticket-movie-title">The Amazing Spider-Man 2</h3>
                       <div className="ticket-details-grid">
                         <div>
-                          <span className="ticket-detail-label">Screen</span>
-                          <span className="ticket-detail-val">AUDI 02</span>
+                          <span className="ticket-detail-label">Venue</span>
+                          <span className="ticket-detail-val">GT MALL</span>
                         </div>
                         <div>
-                          <span className="ticket-detail-label">Seats</span>
-                          <span className="ticket-detail-val">ROW B • 24–25</span>
+                          <span className="ticket-detail-label">Screen</span>
+                          <span className="ticket-detail-val">KIDS HALL</span>
                         </div>
                         <div>
                           <span className="ticket-detail-label">Status</span>
@@ -763,11 +751,10 @@ export default function Act2EditorialSpreads() {
 
                   <div className="ticket-margin-note" style={{ borderLeft: 'none', paddingLeft: 0, paddingTop: '1rem' }}>
                     <p>
-                      &ldquo;Our early kiss during The Amazing Spider-Man 2 — way before we even
-                      called anything official, when nobody was pretending we were &lsquo;just hanging
-                      out&rsquo; anymore.&rdquo;
+                      &ldquo;GT k kids waale hall m TASM 2 dekhi thi humne. Bahar ek soft toy tha jo
+                      lagbhag teri height ka tha, literally bohot cute din tha.&rdquo;
                     </p>
-                    <span className="ed-meta-label">Pre-Official Milestone</span>
+                    <span className="ed-meta-label">GT Kids Hall • TASM 2</span>
                   </div>
                 </div>
               </div>
@@ -793,12 +780,12 @@ export default function Act2EditorialSpreads() {
                 />
               </div>
               <div className="act2-horiz-stops font-meta" role="group" aria-label="Exhibition stops">
-                {(['DANDIYA I', 'DANDIYA II', 'GOLGAPPE', 'BIKE', 'HELMETS', 'TASM 2', 'TICKET'] as const).map((label, sIdx) => (
+                {(['DANDIYA I', 'DANDIYA II', 'BIKE', 'HELMETS', 'TASM 2', 'TICKET'] as const).map((label, sIdx) => (
                   <button
                     key={label}
                     type="button"
                     className={`act2-horiz-stop-btn ${railUi.activeStop === sIdx ? 'is-active' : ''}`}
-                    onClick={() => jumpToRailProgress(stopsRef.current[sIdx] ?? sIdx / 6)}
+                    onClick={() => jumpToRailProgress(stopsRef.current[sIdx] ?? sIdx / 5)}
                   >
                     {label}
                   </button>
@@ -908,8 +895,8 @@ export default function Act2EditorialSpreads() {
             <span className="ed-meta-label">Digicam Flash</span>
             <h3 className="ed-interlude__title">The It Couple Shot</h3>
             <p className="ed-interlude__body">
-              Tere digicam se li thi, bina kisi effort ke itni hot lag rhi h. Sahi mein mast lag
-              rhe h hum dono isme.
+              Tere digicam se li thi, aur sach bolu toh hum dono isme thoda zyada hi hot lag rhe h
+              (koi nazar na lagaye 😭).
             </p>
           </div>
         </div>
@@ -927,9 +914,9 @@ export default function Act2EditorialSpreads() {
             Smriti Van
           </h2>
           <p className="spread-section-sub">
-            Poora bheeg gaye the uss din baarish mein, shayad bina baarish ke itna maza aata bhi
-            nhi. Uske baad swimming wala Snap story kaand, tu 10-15 minute tak hansi thi aur main
-            muh chhupata phira.
+            Poori baarish m bheeg k ghume the, par shaayad bina baarish k itna maza aata bhi nhi.
+            Uske baad swimming, aur maine galti se video Snap story p laga di. Tu 10-15 min tak
+            hassi thi aur meri full izzat utar gayi thi 😭
           </p>
         </div>
 
@@ -941,7 +928,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanUmbrella.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Poori bheeg gayi thi tu."
+            caption="Poori bheeg gayi thi tu, phir bhi full smile."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPark.key}
@@ -950,7 +937,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPark.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Baarish ne din bana diya."
+            caption="Bheegne k baad bhi mood ekdam top."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPeek.key}
@@ -959,7 +946,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPeek.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Iske baad hi mera Snap story kaand hua tha."
+            caption="Moments before my Snap story disaster."
           />
         </div>
       </ScrollMotionSection>
