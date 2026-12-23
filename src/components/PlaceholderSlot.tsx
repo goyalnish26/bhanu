@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, Camera, Film, Mic } from 'lucide-react';
 import { MEDIA_SLOTS, type MediaSlotKey } from '../config/mediaManifest';
 import type { MediaKind } from '../types/editorial';
+import FilmReel from './FilmReel';
 
 export interface PlaceholderSlotProps {
   slotKey?: string;
@@ -18,6 +19,8 @@ export interface PlaceholderSlotProps {
   portraitReel?: boolean;
   /** Autoplay muted loop for tiny silent GIF-like micro-clips. */
   loopMuted?: boolean;
+  /** Second of a video to show as its still before it first plays. */
+  posterAt?: number;
 }
 
 const KIND_META: Record<
@@ -41,6 +44,7 @@ export default function PlaceholderSlot({
   objectPosition,
   portraitReel = false,
   loopMuted = false,
+  posterAt,
 }: PlaceholderSlotProps) {
   const manifestEntry =
     slotKey && slotKey in MEDIA_SLOTS
@@ -94,35 +98,14 @@ export default function PlaceholderSlot({
               onError={() => setHasError(true)}
             />
           ) : kind === 'video' ? (
-            portraitReel ? (
-              <div className="placeholder-slot__reel-stage">
-                <video
-                  src={resolvedSrc}
-                  aria-label={label}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  loop={loopMuted}
-                  muted={loopMuted}
-                  autoPlay={loopMuted}
-                  className="placeholder-slot__reel-video"
-                  onError={() => setHasError(true)}
-                />
-              </div>
-            ) : (
-              <video
-                src={resolvedSrc}
-                aria-label={label}
-                controls
-                playsInline
-                preload="metadata"
-                loop={loopMuted}
-                muted={loopMuted}
-                autoPlay={loopMuted}
-                className="placeholder-slot__media"
-                onError={() => setHasError(true)}
-              />
-            )
+            <FilmReel
+              src={resolvedSrc}
+              label={label}
+              aspectRatio={portraitReel ? '9 / 16' : frameRatio}
+              posterAt={posterAt}
+              loopMuted={loopMuted}
+              onError={() => setHasError(true)}
+            />
           ) : (
             <div className="placeholder-slot__audio-wrap">
               <div className="placeholder-slot__audio-meta">

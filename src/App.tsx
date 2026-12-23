@@ -13,7 +13,10 @@ import Act4BirthdayRoom from './components/acts/Act4BirthdayRoom';
 import Act5CinemaFinale from './components/acts/Act5CinemaFinale';
 import { useEditorial } from './context/EditorialContext';
 import { useActScrollRibbon } from './hooks/useScrollProgress';
+import { useKeepsakeReveals } from './hooks/useKeepsakeReveals';
 import type { ActId } from './types/editorial';
+import { releasePetals } from './utils/petals';
+import './styles/keepsake.css';
 
 type CurtainPhase = 'idle' | 'closing' | 'hold' | 'opening';
 
@@ -85,6 +88,7 @@ export default function App() {
 
     const tOpen = window.setTimeout(() => {
       setCurtainPhase('opening');
+      releasePetals('seam');
     }, 1260);
 
     const tDone = window.setTimeout(() => {
@@ -100,6 +104,7 @@ export default function App() {
     };
   }, []);
 
+  useKeepsakeReveals();
   useActScrollRibbon(`${displayedAct}-${isUnsealed}`);
 
   const renderAct = () => {
@@ -165,6 +170,7 @@ export default function App() {
           onComplete={() => {
             setShowEyesPrelude(false);
             setDisplayedAct(3);
+            releasePetals('fall');
             window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
           }}
         />

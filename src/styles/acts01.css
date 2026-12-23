@@ -203,7 +203,7 @@
 
 .act0-title {
   font-size: clamp(2rem, 4.1vw, 3.05rem);
-  line-height: 1.02;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   margin: 0 0 0.5rem;
   color: var(--ink-primary, #1C1216);
@@ -1592,7 +1592,7 @@
 
 .act1-dropcap::first-letter {
   float: left;
-  font-family: 'Bodoni Moda', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 3.35rem;
   line-height: 0.82;
   padding-right: 0.5rem;
@@ -1919,7 +1919,7 @@
 .act1-fav-title {
   margin: 0;
   font-size: 1.5rem;
-  line-height: 1.12;
+  line-height: 1.16;
   color: var(--ink-primary, #1C1216);
   font-weight: 600;
 }

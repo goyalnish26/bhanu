@@ -521,7 +521,7 @@ export default function Act4BirthdayRoom() {
               fill="#FBF5EE"
               fontSize="11"
               fontWeight="700"
-              fontFamily="'Bodoni Moda', Georgia, serif"
+              fontFamily="'Rosarivo', Georgia, serif"
               letterSpacing="1.4"
             >
               25.12

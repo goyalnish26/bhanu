@@ -4,6 +4,8 @@
  * floating shards, twinkling star flares, and bloom renderer.
  */
 
+import type { AsciiRenderer } from './asciiRenderer';
+
 const TAU = Math.PI * 2;
 
 export const HEART_INTRO_SECONDS = 4.0;
@@ -128,7 +130,9 @@ const SMOKE_CREST = [255 / 255, 176 / 255, 214 / 255] as const;
 const HALO_COLOR = [150 / 255, 22 / 255, 70 / 255] as const;
 const SPARKLE_COLOR = [255 / 255, 240 / 255, 250 / 255] as const;
 
-const CELL_FILL = 0.42;
+/** Letter width as a share of the shorter screen side. */
+const CELL_SCALE = 0.0062;
+const CELL_FILL = 0.3;
 const BRIGHTNESS = 1.22;
 const GLOW_TINT = 0.34;
 const GLOW_BREATH = 0.3;
@@ -322,6 +326,22 @@ function boxBlurScalar(src: Float32Array, dst: Float32Array, rows: number, cols:
   }
 }
 
+/** Light level to RGB, precomputed because every cell needs it on every frame. */
+const LIGHT_LUT_SIZE = 1023;
+const LIGHT_MAX = LIGHT_STEPS[LIGHT_STEPS.length - 1];
+const LIGHT_LUT_SCALE = LIGHT_LUT_SIZE / LIGHT_MAX;
+const LIGHT_LUT = new Float32Array((LIGHT_LUT_SIZE + 1) * 3);
+for (let i = 1; i <= LIGHT_LUT_SIZE; i += 1) {
+  const v = i / LIGHT_LUT_SCALE;
+  let s = 0;
+  while (s < LIGHT_STEPS.length - 2 && v > LIGHT_STEPS[s + 1]) s += 1;
+  const f = (v - LIGHT_STEPS[s]) / (LIGHT_STEPS[s + 1] - LIGHT_STEPS[s]);
+  for (let k = 0; k < 3; k += 1) {
+    LIGHT_LUT[i * 3 + k] =
+      (LIGHT_COLORS[s][k] + (LIGHT_COLORS[s + 1][k] - LIGHT_COLORS[s][k]) * f) / 255;
+  }
+}
+
 export interface HeartMetrics {
   heartPct: number;
   glowPct: number;
@@ -329,8 +349,6 @@ export interface HeartMetrics {
 }
 
 export class HeartEngine {
-  private width = 0;
-  private height = 0;
   private cellW = 6;
   private cellH = 9;
   private cols = 0;
@@ -347,11 +365,11 @@ export class HeartEngine {
   private ribSY!: Float32Array;
   private ribOff!: Float32Array;
   private ribWt!: Float32Array;
-  private ribShare!: Float32Array;
   private ribDrawn!: Float32Array;
-  private ribPhase!: Float32Array;
   private ribTwist!: Float32Array;
   private ribWaver!: Float32Array;
+  /** sin/cos of each particle's fixed angles, so frames only rotate them. */
+  private ribTrig!: Float32Array;
 
   // Rising fibers
   private fibCount = 0;
@@ -408,15 +426,12 @@ export class HeartEngine {
   private bloomOutG = new Float32Array(0);
   private bloomOutB = new Float32Array(0);
   private blurTmp = new Float32Array(0);
+  private smokeRgb = new Float32Array(0);
+  private frameParity = 0;
 
   // Glyph atlas & pixel buffer
-  private uniqueChars: string[] = [];
-  private blankIdx = 0;
-  private glyphMasks: Uint8Array[] = [];
   private wordCodes: Record<number, Int16Array> = {};
   private edgeCodes = new Int16Array(0);
-  private imageData: ImageData | null = null;
-  private pixelU32: Uint32Array | null = null;
 
   constructor() {
     this.buildStaticHeart();
@@ -530,6 +545,15 @@ export class HeartEngine {
       }
     }
 
+    this.ribTrig = new Float32Array(rX.length * 6);
+    for (let i = 0; i < rX.length; i += 1) {
+      const waverAngle = TAU * 1.1 * rSh[i] + rPh[i];
+      const flowAngle = TAU * FLOW_WAVES * rSh[i] + rPh[i];
+      this.ribTrig.set(
+        [rPh[i], waverAngle, flowAngle].flatMap((a) => [Math.sin(a), Math.cos(a)]),
+        i * 6,
+      );
+    }
     this.ribCount = rX.length;
     this.ribX = new Float32Array(rX);
     this.ribY = new Float32Array(rY);
@@ -537,9 +561,7 @@ export class HeartEngine {
     this.ribSY = new Float32Array(rSY);
     this.ribOff = new Float32Array(rOff);
     this.ribWt = new Float32Array(rWt);
-    this.ribShare = new Float32Array(rSh);
     this.ribDrawn = new Float32Array(rDr);
-    this.ribPhase = new Float32Array(rPh);
     this.ribTwist = new Float32Array(rTw);
     this.ribWaver = new Float32Array(rWv);
 
@@ -668,22 +690,27 @@ export class HeartEngine {
     }
   }
 
-  public resize(
-    cssWidth: number,
-    cssHeight: number,
-    ctx: CanvasRenderingContext2D,
-  ): { renderW: number; renderH: number } {
-    const scaleDown = Math.min(1, 960 / Math.max(cssWidth, cssHeight, 1));
-    this.width = Math.max(240, Math.round(cssWidth * scaleDown));
-    this.height = Math.max(240, Math.round(cssHeight * scaleDown));
+  /** Returns false when the canvas size did not change. */
+  public resize(renderer: AsciiRenderer, cssWidth: number, cssHeight: number): boolean {
+    const chars = [...new Set([' ', ...Object.values(WORDS).join(''), ...EDGE_CHARS])];
+    const changed = renderer.resize({
+      cellCssWidth: Math.max(4, Math.min(cssWidth, cssHeight) * CELL_SCALE),
+      aspect: 0.625,
+      chars,
+      weight: 700,
+    });
+    if (!changed) return false;
 
-    const fontPx = Math.max(7, Math.round(Math.min(this.width, this.height) * 0.0102));
-    const font = `700 ${fontPx}px ui-monospace, "Cascadia Mono", Consolas, "JetBrains Mono", monospace`;
-    ctx.font = font;
-    this.cellW = Math.max(5, Math.ceil(ctx.measureText('0').width));
-    this.cellH = Math.max(8, Math.round(fontPx * 1.05));
-    this.cols = Math.ceil(this.width / this.cellW);
-    this.rows = Math.ceil(this.height / this.cellH);
+    this.wordCodes = {};
+    for (const [mat, word] of Object.entries(WORDS)) {
+      this.wordCodes[Number(mat)] = Int16Array.from(word, (ch) => chars.indexOf(ch));
+    }
+    this.edgeCodes = Int16Array.from(EDGE_CHARS, (ch) => chars.indexOf(ch));
+
+    this.cellW = renderer.cellW;
+    this.cellH = renderer.cellH;
+    this.cols = renderer.cols;
+    this.rows = renderer.rows;
     this.imgW = this.cols * this.cellW;
     this.imgH = this.rows * this.cellH;
     this.cellCount = this.rows * this.cols;
@@ -704,63 +731,11 @@ export class HeartEngine {
     this.bloomOutG = new Float32Array(this.cellCount);
     this.bloomOutB = new Float32Array(this.cellCount);
     this.blurTmp = new Float32Array(this.cellCount);
+    this.smokeRgb = new Float32Array(this.cellCount * 3);
 
-    this.imageData = ctx.createImageData(this.imgW, this.imgH);
-    this.pixelU32 = new Uint32Array(this.imageData.data.buffer);
-
-    this.buildGlyphAtlas(font);
     this.buildSmokeField();
 
-    return { renderW: this.imgW, renderH: this.imgH };
-  }
-
-  private buildGlyphAtlas(font: string) {
-    const charSet = new Set<string>([' ']);
-    for (const word of Object.values(WORDS)) {
-      for (const ch of word) charSet.add(ch);
-    }
-    for (const ch of EDGE_CHARS) charSet.add(ch);
-
-    this.uniqueChars = Array.from(charSet).sort();
-    this.blankIdx = this.uniqueChars.indexOf(' ');
-    this.glyphMasks = [];
-
-    const off = document.createElement('canvas');
-    off.width = this.cellW;
-    off.height = this.cellH;
-    const octx = off.getContext('2d');
-    if (octx) {
-      octx.font = font;
-      octx.textBaseline = 'middle';
-      for (const ch of this.uniqueChars) {
-        octx.clearRect(0, 0, this.cellW, this.cellH);
-        octx.fillStyle = '#ffffff';
-        octx.fillText(ch, 0, this.cellH * 0.54);
-        const data = octx.getImageData(0, 0, this.cellW, this.cellH).data;
-        const mask = new Uint8Array(this.cellW * this.cellH);
-        for (let i = 0; i < mask.length; i += 1) {
-          mask[i] = data[i * 4 + 3];
-        }
-        this.glyphMasks.push(mask);
-      }
-    }
-
-    this.wordCodes = {};
-    for (const [mStr, word] of Object.entries(WORDS)) {
-      const m = Number(mStr);
-      const arr = new Int16Array(word.length);
-      for (let i = 0; i < word.length; i += 1) {
-        arr[i] = this.uniqueChars.indexOf(word[i]);
-      }
-      this.wordCodes[m] = arr;
-    }
-
-    const edgeArr: number[] = [];
-    for (const ch of EDGE_CHARS) {
-      const code = this.uniqueChars.indexOf(ch);
-      if (code >= 0) edgeArr.push(code);
-    }
-    this.edgeCodes = new Int16Array(edgeArr);
+    return true;
   }
 
   private buildSmokeField() {
@@ -889,13 +864,7 @@ export class HeartEngine {
     boxBlurScalar(this.blurTmp, this.smFill, this.rows, this.cols, 2);
   }
 
-  public renderFrame(ctx: CanvasRenderingContext2D, secondsRaw: number): HeartMetrics {
-    const imageData = this.imageData;
-    const pixels = this.pixelU32;
-    if (!imageData || !pixels) {
-      return { heartPct: 0, glowPct: 0, letters: 0 };
-    }
-
+  public renderFrame(renderer: AsciiRenderer, secondsRaw: number): HeartMetrics {
     const turn = ((((secondsRaw - HEART_INTRO_SECONDS) / HEART_LOOP_SECONDS) % 1) + 1) % 1;
     const seconds =
       secondsRaw > HEART_INTRO_SECONDS
@@ -943,6 +912,11 @@ export class HeartEngine {
 
     // 1. Spline ribbons & wispy hairs
     const swing = TAU * turn;
+    const sinSwing = Math.sin(swing);
+    const cosSwing = Math.cos(swing);
+    const sinFlow = Math.sin(swing * FLOW_TURNS);
+    const cosFlowTurn = Math.cos(swing * FLOW_TURNS);
+    const trig = this.ribTrig;
     const isIntro = seconds < HEART_INTRO_SECONDS;
 
     // Pulse wave fronts
@@ -960,17 +934,17 @@ export class HeartEngine {
       const age = seconds - drawn;
       if (isIntro && age <= 0) continue;
 
-      const share = this.ribShare[i];
-      const phase = this.ribPhase[i];
+      const q = i * 6;
+      const phaseSwing = sinSwing * trig[q + 1] + cosSwing * trig[q];
       const slim =
         TWIST_SLIM +
-        (1 - TWIST_SLIM) * Math.abs(Math.cos(0.5 * this.ribTwist[i] + 0.55 * Math.sin(swing + phase)));
+        (1 - TWIST_SLIM) * Math.abs(Math.cos(0.5 * this.ribTwist[i] + 0.55 * phaseSwing));
       const opened = isIntro ? 0.1 + 0.9 * smoothstep(0, OPEN_SECONDS, age) : 1.0;
       const waver =
-        WAVER * (0.35 + this.ribWaver[i]) * Math.sin(TAU * 1.1 * share + phase - swing);
+        WAVER * (0.35 + this.ribWaver[i]) * (trig[q + 2] * cosSwing - trig[q + 3] * sinSwing);
       const off = this.ribOff[i] * slim * opened + waver;
 
-      const cosFlow = 0.5 + 0.5 * Math.cos(TAU * (FLOW_WAVES * share - FLOW_TURNS * turn) + phase);
+      const cosFlow = 0.5 + 0.5 * (trig[q + 5] * cosFlowTurn + trig[q + 4] * sinFlow);
       let light = 1 - FLOW_SHARE * 0.5 + FLOW_SHARE * 1.3 * cosFlow * cosFlow * cosFlow;
       if (isIntro) {
         light = light * (0.55 + 0.45 * opened) + HEAD_LIGHT * Math.exp(-age / HEAD_LENGTH);
@@ -1033,28 +1007,9 @@ export class HeartEngine {
     const haloFade = smoothstep(0.6, 3.2, seconds);
     const fillFade = smoothstep(FILL_TIMES[0], FILL_TIMES[1], seconds);
 
-    const interpColor = (v: number): [number, number, number] => {
-      if (v <= 0) return [0, 0, 0];
-      const last = LIGHT_STEPS.length - 1;
-      if (v >= LIGHT_STEPS[last]) {
-        return [
-          LIGHT_COLORS[last][0] / 255,
-          LIGHT_COLORS[last][1] / 255,
-          LIGHT_COLORS[last][2] / 255,
-        ];
-      }
-      for (let s = 0; s < last; s += 1) {
-        if (v >= LIGHT_STEPS[s] && v <= LIGHT_STEPS[s + 1]) {
-          const f = (v - LIGHT_STEPS[s]) / (LIGHT_STEPS[s + 1] - LIGHT_STEPS[s]);
-          return [
-            (LIGHT_COLORS[s][0] + (LIGHT_COLORS[s + 1][0] - LIGHT_COLORS[s][0]) * f) / 255,
-            (LIGHT_COLORS[s][1] + (LIGHT_COLORS[s + 1][1] - LIGHT_COLORS[s][1]) * f) / 255,
-            (LIGHT_COLORS[s][2] + (LIGHT_COLORS[s + 1][2] - LIGHT_COLORS[s][2]) * f) / 255,
-          ];
-        }
-      }
-      return [0, 0, 0];
-    };
+    // Smoke drifts slowly, so each frame refreshes every other row and reuses the rest
+    this.frameParity ^= 1;
+    const smokeRgb = this.smokeRgb;
 
     let ribSum = 0;
     let ribActiveCount = 0;
@@ -1070,11 +1025,12 @@ export class HeartEngine {
       }
 
       // Smoke
-      const grown = smoothstep(0.0, SMOKE_TIMES[2], seconds - SMOKE_TIMES[0] - this.smDelay[i]);
-      let smR = 0;
-      let smG = 0;
-      let smB = 0;
-      if (grown > 0.005 || haloFade > 0.005 || fillFade > 0.005) {
+      const grown =
+        (((i / cols) | 0) & 1) === this.frameParity
+          ? smoothstep(0.0, SMOKE_TIMES[2], seconds - SMOKE_TIMES[0] - this.smDelay[i])
+          : -1;
+      const sm = i * 3;
+      if (grown >= 0 && (grown > 0.005 || haloFade > 0.005 || fillFade > 0.005)) {
         const ax = this.smDriftX[i];
         const ay = this.smDriftY[i];
         const first = TAU * SMOKE_LINES[0] * this.smWide[i] + 1.6 * (ax * cosP + ay * sinP) - smokePhase;
@@ -1097,16 +1053,16 @@ export class HeartEngine {
         const scG = this.smColG[i] + (SMOKE_CREST[1] - this.smColG[i]) * crest;
         const scB = this.smColB[i] + (SMOKE_CREST[2] - this.smColB[i]) * crest;
         const hf = this.smHalo[i] * haloFade + FILL_LIGHT * this.smFill[i] * fillFade;
-        smR = scR * str + hf * HALO_COLOR[0];
-        smG = scG * str + hf * HALO_COLOR[1];
-        smB = scB * str + hf * HALO_COLOR[2];
+        smokeRgb[sm] = scR * str + hf * HALO_COLOR[0];
+        smokeRgb[sm + 1] = scG * str + hf * HALO_COLOR[1];
+        smokeRgb[sm + 2] = scB * str + hf * HALO_COLOR[2];
       }
 
-      const [lr, lg, lb] = interpColor(light);
+      const step = Math.min(LIGHT_LUT_SIZE, (light * LIGHT_LUT_SCALE) | 0) * 3;
       const smKeep = Math.max(0, Math.min(1, 1 - 0.8 * light));
-      this.cellR[i] = smR * smKeep + lr;
-      this.cellG[i] = smG * smKeep + lg;
-      this.cellB[i] = smB * smKeep + lb;
+      this.cellR[i] = smokeRgb[sm] * smKeep + LIGHT_LUT[step];
+      this.cellG[i] = smokeRgb[sm + 1] * smKeep + LIGHT_LUT[step + 1];
+      this.cellB[i] = smokeRgb[sm + 2] * smKeep + LIGHT_LUT[step + 2];
       this.cellMat[i] = rib > 0.1 ? RIBBON_M : fib > 0.06 ? FIBER_M : SMOKE_M;
     }
 
@@ -1127,9 +1083,9 @@ export class HeartEngine {
       const cMax = Math.min(cols - 1, Math.floor((sx + reach) / cellW));
       const rMin = Math.max(0, Math.floor((sy - reach) / cellH));
       const rMax = Math.min(rows - 1, Math.floor((sy + reach) / cellH));
-      const thin = Math.max(2.2, 1.25 * k);
-      const armScale = Math.max(4, 0.55 * arm);
-      const coreR = Math.max(3, 2.8 * k);
+      const thin = Math.max(0.44 * cellW, 1.25 * k);
+      const armScale = Math.max(0.8 * cellW, 0.55 * arm);
+      const coreR = Math.max(0.6 * cellW, 2.8 * k);
 
       for (let r = rMin; r <= rMax; r += 1) {
         const dy = Math.abs((r + 0.5) * cellH - sy);
@@ -1175,9 +1131,10 @@ export class HeartEngine {
     boxBlurScalar(this.bloomOutB, this.blurTmp, rows, cols, 4);
     boxBlurScalar(this.blurTmp, this.bloomOutB, rows, cols, 4);
 
-    // 7. Render ASCII glyphs + soft bloom backdrop into Uint32Array pixel buffer
-    pixels.fill(0xff000000);
-    const imgW = this.imgW;
+    // 7. One ink colour, glyph and soft bloom backdrop per cell
+    const { ink, back } = renderer;
+    ink.fill(0);
+    back.fill(0);
     let letters = 0;
 
     const expose = (v: number): number => {
@@ -1199,22 +1156,12 @@ export class HeartEngine {
         const peak = Math.max(cr, cg, cb);
 
         const mat = this.cellMat[idx];
-        const baseX = c * cellW;
-        const baseY = r * cellH;
+        const o = idx * 4;
 
         if (peak < DARKEST_LETTER || mat === NONE_M) {
-          if (gr > 0.01 || gg > 0.01 || gb > 0.01) {
-            const bgR = Math.min(255, (gr * 255) | 0);
-            const bgG = Math.min(255, (gg * 255) | 0);
-            const bgB = Math.min(255, (gb * 255) | 0);
-            const packedBg = (255 << 24) | (bgB << 16) | (bgG << 8) | bgR;
-            for (let py = 0; py < cellH; py += 1) {
-              const dstRow = (baseY + py) * imgW + baseX;
-              for (let px = 0; px < cellW; px += 1) {
-                pixels[dstRow + px] = packedBg;
-              }
-            }
-          }
+          back[o] = Math.min(255, gr * 255);
+          back[o + 1] = Math.min(255, gg * 255);
+          back[o + 2] = Math.min(255, gb * 255);
           continue;
         }
 
@@ -1236,33 +1183,24 @@ export class HeartEngine {
           chIdx = codes[(c + 5 * r) % codes.length];
         }
 
-        if (chIdx === this.blankIdx || chIdx < 0) continue;
+        if (chIdx <= 0) continue;
         letters += 1;
 
         const fr = Math.min(255, (expose(cr) * 255) | 0);
         const fg = Math.min(255, (expose(cg) * 255) | 0);
         const fb = Math.min(255, (expose(cb) * 255) | 0);
 
-        const bgR = Math.max((fr * CELL_FILL) | 0, Math.min(255, (gr * 255) | 0));
-        const bgG = Math.max((fg * CELL_FILL) | 0, Math.min(255, (gg * 255) | 0));
-        const bgB = Math.max((fb * CELL_FILL) | 0, Math.min(255, (gb * 255) | 0));
-
-        const mask = this.glyphMasks[chIdx];
-        for (let py = 0; py < cellH; py += 1) {
-          const dstRow = (baseY + py) * imgW + baseX;
-          const mRow = py * cellW;
-          for (let px = 0; px < cellW; px += 1) {
-            const a = mask[mRow + px] / 255;
-            const pr = Math.max(bgR, (fr * a + bgR * (1 - a)) | 0);
-            const pg = Math.max(bgG, (fg * a + bgG * (1 - a)) | 0);
-            const pb = Math.max(bgB, (fb * a + bgB * (1 - a)) | 0);
-            pixels[dstRow + px] = (255 << 24) | (pb << 16) | (pg << 8) | pr;
-          }
-        }
+        ink[o] = fr;
+        ink[o + 1] = fg;
+        ink[o + 2] = fb;
+        ink[o + 3] = chIdx;
+        back[o] = Math.max(fr * CELL_FILL, Math.min(255, gr * 255));
+        back[o + 1] = Math.max(fg * CELL_FILL, Math.min(255, gg * 255));
+        back[o + 2] = Math.max(fb * CELL_FILL, Math.min(255, gb * 255));
       }
     }
 
-    ctx.putImageData(imageData, 0, 0);
+    renderer.draw();
 
     // Drawn % across STROKES
     let drawnAcc = 0;

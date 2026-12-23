@@ -17,6 +17,7 @@ import {
 } from '../../hooks/useScrollProgress';
 import { formatAudioTime } from '../../utils/formatTime';
 import AsciiEyesOverlay from '../AsciiEyesOverlay';
+import HeartConstellation from '../HeartConstellation';
 import HairlineEarphones from '../HairlineEarphones';
 import PlaceholderSlot from '../PlaceholderSlot';
 import ScrollMotionSection from '../ScrollMotionSection';
@@ -218,8 +219,7 @@ export default function Act3RomanticShift() {
       <div ref={heroTrackRef} className="act3-hero-track">
         <div className="act3-hero-sticky">
           <div className="act3-twilight-halo" aria-hidden="true" />
-          <div className="act3-orbit act3-orbit--outer" aria-hidden="true" />
-          <div className="act3-orbit act3-orbit--inner" aria-hidden="true" />
+          <HeartConstellation />
           <div className="act3-motes" aria-hidden="true">
             {Array.from({ length: 14 }).map((_, idx) => (
               <span key={idx} />

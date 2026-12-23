@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowRight } from 'lucide-react';
+import { AsciiRenderer } from '../utils/asciiRenderer';
 import {
   HEART_FULL_SECONDS,
   HEART_INTRO_SECONDS,
@@ -40,8 +41,8 @@ export default function HeartFinaleOverlay({ onComplete }: HeartFinaleOverlayPro
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: false });
-    if (!ctx) {
+    const renderer = AsciiRenderer.create(canvas);
+    if (!renderer) {
       onCompleteRef.current();
       return;
     }
@@ -51,18 +52,16 @@ export default function HeartFinaleOverlay({ onComplete }: HeartFinaleOverlayPro
     }
     const engine = engineRef.current;
 
-    const syncSize = () => {
-      const { renderW, renderH } = engine.resize(
-        window.innerWidth,
-        window.innerHeight,
-        ctx,
-      );
-      canvas.width = renderW;
-      canvas.height = renderH;
-    };
-
+    const syncSize = () => engine.resize(renderer, canvas.clientWidth, canvas.clientHeight);
     syncSize();
-    window.addEventListener('resize', syncSize);
+
+    // Phones fire resize while the address bar moves, so wait for it to settle
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(syncSize, 120);
+    };
+    window.addEventListener('resize', onResize);
 
     const startTime = performance.now();
     let lastHudUpdate = -100;
@@ -73,7 +72,7 @@ export default function HeartFinaleOverlay({ onComplete }: HeartFinaleOverlayPro
       const elapsedMs = now - startTime;
       const seconds = elapsedMs / 1000;
 
-      const metrics = engine.renderFrame(ctx, seconds);
+      const metrics = engine.renderFrame(renderer, seconds);
 
       if (!switchedLabel && seconds >= HEART_INTRO_SECONDS) {
         switchedLabel = true;
@@ -107,7 +106,8 @@ export default function HeartFinaleOverlay({ onComplete }: HeartFinaleOverlayPro
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', syncSize);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
       if (completeTimerRef.current !== null) {
         window.clearTimeout(completeTimerRef.current);
       }

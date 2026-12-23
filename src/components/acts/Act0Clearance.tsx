@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { ArrowRight, Fingerprint, ShieldAlert } from 'lucide-react';
 import { Padlock } from '@lucasmarkes/hairline/react';
+import { releasePetals } from '../../utils/petals';
 import { useEditorial } from '../../context/EditorialContext';
 import '../../styles/acts01.css';
 
@@ -257,6 +258,7 @@ export default function Act0Clearance() {
     setIsDetached(true);
     setPeel(1);
     playTactileAudio('snap');
+    releasePetals('burst');
     setShowLightFlood(true);
 
     transitionTimerRef.current = window.setTimeout(() => {
@@ -746,7 +748,7 @@ export default function Act0Clearance() {
                 y="112"
                 textAnchor="middle"
                 fill="url(#champagneFoil)"
-                fontFamily="'Bodoni Moda', Georgia, serif"
+                fontFamily="'Rosarivo', Georgia, serif"
                 fontSize="62"
                 fontWeight="600"
                 letterSpacing="2"
@@ -767,7 +769,7 @@ export default function Act0Clearance() {
                 y="147"
                 textAnchor="middle"
                 fill="url(#champagneFoil)"
-                fontFamily="'Archivo', sans-serif"
+                fontFamily="'Lora', Georgia, serif"
                 fontSize="12.5"
                 fontWeight="600"
                 letterSpacing="3.5"

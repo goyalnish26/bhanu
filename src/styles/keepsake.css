@@ -1,0 +1,121 @@
+/* ==========================================================================
+   KEEPSAKE MOTION: petals, handwriting, developing photos, star heart, letters
+   Imported last. Hidden start states exist only while useKeepsakeReveals runs.
+   ========================================================================== */
+.petal-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 125;
+  pointer-events: none;
+}
+
+/* Handwritten notes write themselves from left to right */
+[data-reveal='ink-wait'],
+[data-reveal='ink-write'] {
+  -webkit-mask: linear-gradient(97deg, #000 47%, transparent 54%) 100% 0 / 240% 100% no-repeat;
+  mask: linear-gradient(97deg, #000 47%, transparent 54%) 100% 0 / 240% 100% no-repeat;
+}
+
+[data-reveal='ink-write'] {
+  animation: inkWrite var(--ink-ms, 1400ms) cubic-bezier(0.45, 0.1, 0.4, 1) both;
+}
+
+@keyframes inkWrite {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+/* Photos come up like a print in the tray */
+[data-reveal='photo-wait'] {
+  filter: brightness(1.45) contrast(0.55) sepia(0.75) saturate(0.6);
+}
+
+[data-reveal='photo-develop'] {
+  animation: photoDevelop 1700ms cubic-bezier(0.3, 0.1, 0.25, 1) both;
+}
+
+@keyframes photoDevelop {
+  from { filter: brightness(1.45) contrast(0.55) sepia(0.75) saturate(0.6); }
+  55% { filter: brightness(1.12) contrast(0.9) sepia(0.4) saturate(0.85); }
+  to { filter: brightness(1) contrast(1) sepia(0) saturate(1); }
+}
+
+/* Twilight title: stars come out and join into a heart */
+.heart-constellation {
+  position: absolute;
+  height: min(86%, 780px);
+  aspect-ratio: 100 / 92;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.heart-constellation__line {
+  fill: none;
+  stroke: #F7C8D8;
+  stroke-width: 0.13;
+  stroke-opacity: 0.42;
+  stroke-dasharray: 1;
+  animation: heartTrace 4200ms cubic-bezier(0.5, 0.05, 0.2, 1) 900ms both;
+}
+
+.heart-constellation__star {
+  fill: #FFF6EE;
+  animation:
+    starArrive 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(700ms + var(--star-i) * 150ms) backwards,
+    starTwinkle 3400ms ease-in-out calc(1600ms + var(--star-i) * 210ms) 6 alternate;
+}
+
+@keyframes heartTrace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes starArrive {
+  from { opacity: 0; }
+}
+
+@keyframes starTwinkle {
+  to { opacity: 0.35; }
+}
+
+/* "Open when" letters unfold from the crease */
+.correspondence-letter-sheet {
+  transform-origin: 50% 0;
+  animation: letterUnfold 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes letterUnfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: perspective(1100px) rotateX(-62deg);
+  }
+  to {
+    clip-path: inset(0);
+    transform: perspective(1100px) rotateX(0);
+  }
+}
+
+/* The heart beside the signature fills, then beats twice */
+.act5-letter__signature[data-reveal='done'] svg {
+  animation: signatureBeat 1500ms ease-in-out 2 both;
+}
+
+@keyframes signatureBeat {
+  0%, 100% { transform: scale(1); fill: currentColor; }
+  18% { transform: scale(1.32); fill: currentColor; }
+  34% { transform: scale(1.02); }
+  50% { transform: scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-constellation__line,
+  .heart-constellation__star,
+  .correspondence-letter-sheet {
+    animation: none;
+  }
+}

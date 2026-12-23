@@ -2,18 +2,27 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { MEDIA_SLOTS } from '../config/mediaManifest';
+import { AsciiRenderer } from '../utils/asciiRenderer';
 
 export interface AsciiEyesOverlayProps {
   onComplete: () => void;
   ctaLabel?: string;
 }
 
-/**
- * Brightness ramp (darkest -> brightest) for soft ivory characters on deep black.
- * Preserves actual highlights, lashes, irises, eyebrows, and bindi structure.
- */
-const ASCII_RAMP = ' .:+*#%@';
-const NOISE_CHARS = '@#%*+:.';
+/** Brightness ramp (darkest -> brightest), ordered by how much of the cell each letter covers. */
+const ASCII_RAMP = ' .:-=+*coa#@';
+const NOISE_CHARS = '@#*+:.';
+const INK = [247, 239, 226] as const;
+const GROUND = [5, 4, 4] as const;
+/** Faint light behind each letter; higher values make it look like video instead of text. */
+const BACK_LIGHT = 0.03;
+/** Local contrast boost that keeps lashes and irises crisp at letter resolution. */
+const SHARPEN = 2;
+/** Seconds for a letter to follow the 30fps video, which gives motion at full frame rate. */
+const FOLLOW_SECONDS = 0.045;
+const ZOOM = 0.22;
+/** Share of the source width that must stay visible so tall phones show both eyes. */
+const MIN_VISIBLE_WIDTH = 0.74;
 
 /** Timeline milestones (seconds) */
 const T_SILENCE_END = 0.75;
@@ -108,8 +117,11 @@ export default function AsciiEyesOverlay({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: false });
-    if (!ctx) return;
+    const renderer = AsciiRenderer.create(canvas);
+    if (!renderer) {
+      onCompleteRef.current();
+      return;
+    }
 
     const sampleCanvas = document.createElement('canvas');
     const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
@@ -146,62 +158,48 @@ export default function AsciiEyesOverlay({
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    let vw = 0;
-    let vh = 0;
-    let cols = 160;
-    let rows = 60;
-    let cellW = 8;
-    let cellH = 14;
-    let fontSize = 12;
+    let cols = 0;
+    let rows = 0;
 
     // Precomputed per-cell arrays (zero allocations during animation loop)
     let eyeDist = new Float32Array(0);
     let cellNoise = new Float32Array(0);
     let cellSeed = new Uint8Array(0);
-    let colX = new Float32Array(0);
-    let rowY = new Float32Array(0);
+    let rawLum = new Float32Array(0);
+    let targetLum = new Float32Array(0);
+    let shownLum = new Float32Array(0);
+    const histogram = new Uint32Array(256);
+    let black = 0;
+    let white = 1;
 
-    // Cached pixel buffer avoids redundant GPU->CPU getImageData on duplicate video frames
-    let cachedPixels: Uint8ClampedArray | null = null;
+    // Skips the GPU->CPU readback when the video still shows the same frame
     let lastSampleKey = '';
 
+    const noiseGlyphs = [...NOISE_CHARS].map((ch) => ASCII_RAMP.indexOf(ch));
+
     const buildGrid = () => {
-      // Cap DPR at 1.5 for crisp monospace glyphs with much faster fillText throughput
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      vw = window.innerWidth;
-      vh = window.innerHeight;
+      const changed = renderer.resize({
+        cellCssWidth: Math.min(9, Math.max(4, canvas.clientWidth / 205)),
+        aspect: 0.6,
+        chars: [...ASCII_RAMP],
+        weight: 600,
+        maxZoom: 1 + ZOOM,
+      });
+      if (!changed) return;
 
-      canvas.width = Math.max(1, Math.floor(vw * dpr));
-      canvas.height = Math.max(1, Math.floor(vh * dpr));
-      canvas.style.width = `${vw}px`;
-      canvas.style.height = `${vh}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      // Edge-to-edge density across ALL 4 edges of the viewport
-      const charAspect = 0.58; // monospace advance width / line-height
-      cols = vw >= 1400 ? 188 : vw >= 1024 ? 156 : vw >= 720 ? 124 : 88;
-      cellW = vw / cols;
-      cellH = cellW / charAspect;
-      rows = Math.max(24, Math.ceil(vh / cellH));
-      fontSize = cellH * 0.99;
-
-      // Recompute exact rowY so the last row touches the bottom edge cleanly
+      cols = renderer.cols;
+      rows = renderer.rows;
       sampleCanvas.width = cols;
       sampleCanvas.height = rows;
+      if (sampleCtx) sampleCtx.imageSmoothingQuality = 'high';
 
       const total = cols * rows;
       eyeDist = new Float32Array(total);
       cellNoise = new Float32Array(total);
       cellSeed = new Uint8Array(total);
-      colX = new Float32Array(cols);
-      rowY = new Float32Array(rows);
-
-      for (let c = 0; c < cols; c++) {
-        colX[c] = c * cellW;
-      }
-      for (let r = 0; r < rows; r++) {
-        rowY[r] = r * cellH;
-      }
+      rawLum = new Float32Array(total);
+      targetLum = new Float32Array(total);
+      shownLum = new Float32Array(total);
 
       for (let r = 0; r < rows; r++) {
         const ny = (r + 0.5) / rows;
@@ -212,11 +210,10 @@ export default function AsciiEyesOverlay({
           const dy = (ny - 0.48) / 0.22;
           eyeDist[idx] = Math.sqrt(dx * dx + dy * dy);
           cellNoise[idx] = hashCell(c, r, 73);
-          cellSeed[idx] = Math.floor(hashCell(c, r, 211) * NOISE_CHARS.length);
+          cellSeed[idx] = Math.floor(hashCell(c, r, 211) * noiseGlyphs.length);
         }
       }
 
-      cachedPixels = null;
       lastSampleKey = '';
     };
 
@@ -231,22 +228,14 @@ export default function AsciiEyesOverlay({
     startTimeRef.current = performance.now();
     let msgShown = false;
     let rafId = 0;
-
-    // Precomputed ivory tint strings (0..15)
-    const inkLut = Array.from({ length: 16 }, (_, i) => {
-      const t = i / 15;
-      const alpha = (0.09 + t * 0.91).toFixed(3);
-      return `rgba(247, 239, 226, ${alpha})`;
-    });
+    let lastFrame = performance.now();
 
     const sampleFrame = (source: HTMLVideoElement | HTMLImageElement, isVideo: boolean) => {
-      if (!sampleCtx) return null;
+      if (!sampleCtx) return;
       const key = isVideo
         ? `v:${(source as HTMLVideoElement).currentTime.toFixed(3)}:${cols}x${rows}`
         : `i:${cols}x${rows}`;
-      if (key === lastSampleKey && cachedPixels) {
-        return cachedPixels;
-      }
+      if (key === lastSampleKey) return;
 
       const sw = isVideo
         ? (source as HTMLVideoElement).videoWidth
@@ -254,32 +243,60 @@ export default function AsciiEyesOverlay({
       const sh = isVideo
         ? (source as HTMLVideoElement).videoHeight
         : (source as HTMLImageElement).naturalHeight;
-      if (!sw || !sh) return cachedPixels;
+      if (!sw || !sh) return;
 
-      // True aspect-preserving full-screen COVER crop (zero stretching!)
-      const targetAspect = vw / vh;
-      const srcAspect = sw / sh;
-      let sx = 0;
-      let sy = 0;
-      let cropW = sw;
-      let cropH = sh;
-
-      if (srcAspect > targetAspect) {
-        cropW = sh * targetAspect;
-        const focusX = isVideo ? 0.5 : 0.42;
-        sx = Math.max(0, Math.min(sw - cropW, sw * focusX - cropW * 0.5));
-      } else {
-        cropH = sw / targetAspect;
-        const focusY = isVideo ? 0.5 : 0.52;
-        sy = Math.max(0, Math.min(sh - cropH, sh * focusY - cropH * 0.5));
-      }
+      // Aspect-preserving cover crop; tall screens get a centred band that fades to black instead
+      const targetAspect = (cols * renderer.cellW) / (rows * renderer.cellH);
+      const cropW = Math.min(sw, Math.max(sh * targetAspect, sw * MIN_VISIBLE_WIDTH));
+      const cropH = Math.min(sh, cropW / targetAspect);
+      const sx = Math.max(0, Math.min(sw - cropW, sw * (isVideo ? 0.54 : 0.42) - cropW * 0.5));
+      const sy = Math.max(0, Math.min(sh - cropH, sh * (isVideo ? 0.5 : 0.52) - cropH * 0.5));
+      const bandRows = Math.min(rows, Math.round((rows * cropH * targetAspect) / cropW));
+      const isBand = bandRows < rows;
+      const bandTop = isBand ? Math.max(0, Math.round(rows * 0.48 - bandRows * 0.6)) : 0;
 
       sampleCtx.fillStyle = '#000';
       sampleCtx.fillRect(0, 0, cols, rows);
-      sampleCtx.drawImage(source, sx, sy, cropW, cropH, 0, 0, cols, rows);
-      cachedPixels = sampleCtx.getImageData(0, 0, cols, rows).data;
+      sampleCtx.drawImage(source, sx, sy, cropW, cropH, 0, bandTop, cols, bandRows);
+      const pixels = sampleCtx.getImageData(0, 0, cols, rows).data;
+      const firstSample = lastSampleKey === '';
       lastSampleKey = key;
-      return cachedPixels;
+
+      // Rec. 709 luminance plus a histogram for automatic black and white points
+      histogram.fill(0);
+      const total = bandRows * cols;
+      const bandEnd = bandTop * cols + total;
+      for (let i = 0; i < rawLum.length; i++) {
+        const p = i * 4;
+        const lum = 0.2126 * pixels[p] + 0.7152 * pixels[p + 1] + 0.0722 * pixels[p + 2];
+        rawLum[i] = lum / 255;
+        if (i >= bandTop * cols && i < bandEnd) histogram[lum | 0] += 1;
+      }
+      let low = 0;
+      for (let sum = histogram[0]; sum < total * 0.03 && low < 255; sum += histogram[low]) low += 1;
+      let high = 255;
+      for (let sum = histogram[255]; sum < total * 0.02 && high > 0; sum += histogram[high]) high -= 1;
+      const ease = firstSample ? 1 : 0.1;
+      black += (low / 255 - black) * ease;
+      white += (Math.max(low + 24, high) / 255 - white) * ease;
+
+      const range = 1 / (white - black);
+      for (let r = 0; r < rows; r++) {
+        const up = r > 0 ? -cols : 0;
+        const down = r < rows - 1 ? cols : 0;
+        const inset = Math.min(r - bandTop, bandTop + bandRows - 1 - r) / bandRows;
+        const fade = isBand ? smoothstep(0, 0.2, inset) : 1;
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          const left = c > 0 ? -1 : 0;
+          const right = c < cols - 1 ? 1 : 0;
+          const around =
+            (rawLum[i + up] + rawLum[i + down] + rawLum[i + left] + rawLum[i + right]) / 4;
+          targetLum[i] =
+            fade * clamp01((rawLum[i] + (rawLum[i] - around) * SHARPEN - black) * range);
+        }
+      }
+      if (firstSample) shownLum.set(targetLum);
     };
 
     const tick = (now: number) => {
@@ -290,19 +307,25 @@ export default function AsciiEyesOverlay({
         setShowMessage(true);
       }
 
-      ctx.fillStyle = '#050404';
-      ctx.fillRect(0, 0, vw, vh);
+      const { ink, back } = renderer;
+      ink.fill(0);
+      for (let i = 0; i < back.length; i += 4) {
+        back[i] = GROUND[0];
+        back[i + 1] = GROUND[1];
+        back[i + 2] = GROUND[2];
+      }
 
-      if (elapsed >= T_SILENCE_END && sampleCtx) {
+      const follow = 1 - Math.exp(-Math.min(0.1, (now - lastFrame) / 1000) / FOLLOW_SECONDS);
+      lastFrame = now;
+      let zoomScale = 1;
+
+      if (elapsed >= T_SILENCE_END) {
         const useVideo =
           videoUsable && video.readyState >= 2 && video.videoWidth > 0 && !video.error;
-        const imgData = useVideo
-          ? sampleFrame(video, true)
-          : refImg.complete && refImg.naturalWidth > 0
-            ? sampleFrame(refImg, false)
-            : null;
+        if (useVideo) sampleFrame(video, true);
+        else if (refImg.complete && refImg.naturalWidth > 0) sampleFrame(refImg, false);
 
-        if (imgData) {
+        if (lastSampleKey) {
           const rampLen = ASCII_RAMP.length - 1;
           const cFactor = contrastRef.current;
 
@@ -312,86 +335,53 @@ export default function AsciiEyesOverlay({
           const zoomProgress = reducedMotion
             ? 0
             : smoothstep(T_ZOOM_START, T_ZOOM_END, elapsed);
-          const zoomScale = 1 + zoomProgress * 0.22;
-
-          ctx.save();
-          if (zoomScale > 1.001) {
-            const ox = vw * 0.5;
-            const oy = vh * 0.48;
-            ctx.translate(ox, oy);
-            ctx.scale(zoomScale, zoomScale);
-            ctx.translate(-ox, -oy);
-          }
-
-          ctx.font = `400 ${fontSize.toFixed(2)}px "Cascadia Mono", Consolas, "Courier New", monospace`;
-          ctx.textBaseline = 'top';
+          zoomScale = 1 + zoomProgress * ZOOM;
 
           const quoteDim = 1 - smoothstep(T_MESSAGE_START, T_MESSAGE_FULL, elapsed) * 0.22;
           const flickerTick = Math.floor(elapsed * 14);
-          let lastInkIdx = -1;
 
-          for (let r = 0; r < rows; r++) {
-            const py = rowY[r];
-            const rowOff = r * cols;
+          for (let idx = 0; idx < shownLum.length; idx++) {
+            shownLum[idx] += (targetLum[idx] - shownLum[idx]) * follow;
+            const dist = eyeDist[idx];
+            const noise = cellNoise[idx];
 
-            for (let c = 0; c < cols; c++) {
-              const idx = rowOff + c;
-              const dist = eyeDist[idx];
-              const noise = cellNoise[idx];
+            // Region mask: eyes lock in FIRST, full surrounding face expands edge-to-edge
+            const edge = clamp01((dist - 0.85) * 0.38 + noise * 0.22);
+            const regionReveal =
+              dist <= 1.0
+                ? smoothstep(dist * 0.32, dist * 0.32 + 0.52, eyesAssemble * 1.15)
+                : smoothstep(edge, edge + 0.32, faceReveal * 1.32);
 
-              // Region mask: eyes lock in FIRST, full surrounding face expands edge-to-edge
-              const regionReveal =
-                dist <= 1.0
-                  ? smoothstep(dist * 0.32, dist * 0.32 + 0.52, eyesAssemble * 1.15)
-                  : smoothstep(
-                      clamp01((dist - 0.85) * 0.38 + noise * 0.22),
-                      clamp01((dist - 0.85) * 0.38 + noise * 0.22) + 0.32,
-                      faceReveal * 1.32,
-                    );
+            const randomPresence =
+              noise < randomAppear * 0.36 ? randomAppear * (1 - eyesAssemble * 0.65) : 0;
 
-              const randomPresence =
-                noise < randomAppear * 0.36 ? randomAppear * (1 - eyesAssemble * 0.65) : 0;
+            if (regionReveal <= 0.04 && randomPresence <= 0.05) continue;
 
-              if (regionReveal <= 0.04 && randomPresence <= 0.05) continue;
+            let glyph: number;
+            let light: number;
+            let glow = 0;
 
-              const pIdx = idx * 4;
-              // Rec. 709 luminance + live contrast curve
-              let lum =
-                (0.2126 * imgData[pIdx] +
-                  0.7152 * imgData[pIdx + 1] +
-                  0.0722 * imgData[pIdx + 2]) /
-                255;
-              lum = clamp01((lum - 0.5) * cFactor + 0.5);
-              lum = Math.pow(lum, 0.9);
-
-              let ch: string;
-              let inkIdx: number;
-
-              if (regionReveal < 0.42 && randomPresence > 0.05) {
-                ch = NOISE_CHARS[(cellSeed[idx] + flickerTick) % NOISE_CHARS.length];
-                inkIdx = Math.min(15, Math.floor(randomPresence * 6.5));
-              } else {
-                const rIdx = Math.round(lum * rampLen);
-                if (rIdx <= 0) continue;
-                ch = ASCII_RAMP[rIdx];
-                inkIdx = Math.min(
-                  15,
-                  Math.max(1, Math.round(lum * regionReveal * quoteDim * 15)),
-                );
-              }
-
-              // Batch fillStyle updates to eliminate redundant Canvas state switches
-              if (inkIdx !== lastInkIdx) {
-                ctx.fillStyle = inkLut[inkIdx];
-                lastInkIdx = inkIdx;
-              }
-              ctx.fillText(ch, colX[c], py);
+            if (regionReveal < 0.42 && randomPresence > 0.05) {
+              glyph = noiseGlyphs[(cellSeed[idx] + flickerTick) % noiseGlyphs.length];
+              light = randomPresence * 0.45;
+            } else {
+              // The square root of the 0..1 level opens up shadows around the eyes
+              const lum = clamp01((Math.sqrt(shownLum[idx]) - 0.5) * cFactor + 0.34);
+              glyph = Math.round(lum * rampLen);
+              light = (0.3 + 0.7 * lum) * regionReveal * quoteDim;
+              glow = lum * lum * BACK_LIGHT * regionReveal * quoteDim;
             }
-          }
 
-          ctx.restore();
+            const o = idx * 4;
+            for (let k = 0; k < 3; k++) {
+              ink[o + k] = GROUND[k] + (INK[k] - GROUND[k]) * light;
+              back[o + k] = GROUND[k] + (INK[k] - GROUND[k]) * glow;
+            }
+            ink[o + 3] = glyph;
+          }
         }
       }
+      renderer.draw(zoomScale, 0.5, 0.48);
 
       if (!exitingRef.current) {
         rafId = window.requestAnimationFrame(tick);

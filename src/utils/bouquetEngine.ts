@@ -1,7 +1,9 @@
 /**
  * Ultra-fast 60fps 3D ASCII & Particle-Dust Bouquet + Morpho Butterfly Engine
- * Zero per-frame heap allocations, flat typed arrays, direct pixel-buffer dust & glyphs.
+ * Zero per-frame heap allocations, flat typed arrays, GPU-drawn dust & glyphs.
  */
+
+import type { AsciiRenderer } from './asciiRenderer';
 
 const TAU = Math.PI * 2;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
@@ -43,8 +45,10 @@ const LEAF_COUNT = 24;
 const BUTTERFLY_SPAN = 1.35;
 const BUTTERFLY_FLAPS = 30;
 
+/** Letter width as a share of the shorter screen side. */
+const CELL_SCALE = 0.0062;
 const CELL_FILL = 0.22;
-const BRIGHTNESS = 1.28;
+const BRIGHTNESS = 1.4;
 const OUTLINE = 0.52;
 
 type RGB = readonly [number, number, number];
@@ -325,8 +329,6 @@ export interface BouquetMetrics {
 const LILY_STEPS = 48;
 
 export class BouquetEngine {
-  private width = 0;
-  private height = 0;
   private cellW = 6;
   private cellH = 9;
   private cols = 0;
@@ -398,6 +400,7 @@ export class BouquetEngine {
   private matBuf = new Uint8Array(0);
   private glintBuf = new Float32Array(0);
   private contactBuf = new Float32Array(0);
+  private holeBuf = new Int32Array(0);
 
   private sinT = new Float32Array(0);
   private cosT = new Float32Array(0);
@@ -409,12 +412,8 @@ export class BouquetEngine {
   private bScratch = new Float32Array(9); // path, prev, next
 
   // Pre-rendered glyph alpha atlas
-  private uniqueChars: string[] = [];
-  private blankCharIdx = 0;
-  private glyphMasks: Uint8Array[] = [];
+  private dustPoints = new Float32Array(0);
   private tokenLookup: Int16Array[] = [];
-  private imageData: ImageData | null = null;
-  private pixelU32: Uint32Array | null = null;
 
   constructor() {
     this.buildGeometry();
@@ -1041,23 +1040,24 @@ export class BouquetEngine {
     this.bCol = new Float32Array(bColTmp);
   }
 
-  public resize(
-    cssWidth: number,
-    cssHeight: number,
-    ctx: CanvasRenderingContext2D,
-  ): { renderW: number; renderH: number } {
-    // Cap internal render resolution at ~960px on the longest edge so putImageData stays < 0.6ms at 60fps
-    const scaleDown = Math.min(1, 960 / Math.max(cssWidth, cssHeight, 1));
-    this.width = Math.max(240, Math.round(cssWidth * scaleDown));
-    this.height = Math.max(240, Math.round(cssHeight * scaleDown));
+  /** Returns false when the canvas size did not change. */
+  public resize(renderer: AsciiRenderer, cssWidth: number, cssHeight: number): boolean {
+    const chars = [...new Set([' ', ...TOKENS.flat().join('')])];
+    const changed = renderer.resize({
+      cellCssWidth: Math.max(4, Math.min(cssWidth, cssHeight) * CELL_SCALE),
+      aspect: 0.625,
+      chars,
+      weight: 700,
+    });
+    if (!changed) return false;
 
-    const fontPx = Math.max(7, Math.round(Math.min(this.width, this.height) * 0.0105));
-    const font = `700 ${fontPx}px ui-monospace, "Cascadia Mono", Consolas, "JetBrains Mono", monospace`;
-    ctx.font = font;
-    this.cellW = Math.max(5, Math.ceil(ctx.measureText('0').width));
-    this.cellH = Math.max(8, Math.round(fontPx * 1.1));
-    this.cols = Math.ceil(this.width / this.cellW);
-    this.rows = Math.ceil(this.height / this.cellH);
+    this.tokenLookup = TOKENS.flat().map((t) =>
+      Int16Array.from(t, (ch) => chars.indexOf(ch)),
+    );
+    this.cellW = renderer.cellW;
+    this.cellH = renderer.cellH;
+    this.cols = renderer.cols;
+    this.rows = renderer.rows;
     this.imgW = this.cols * this.cellW;
     this.imgH = this.rows * this.cellH;
     this.cx = this.imgW / 2;
@@ -1075,56 +1075,60 @@ export class BouquetEngine {
     this.matBuf = new Uint8Array(total);
     this.glintBuf = new Float32Array(total);
     this.contactBuf = new Float32Array(total);
+    this.holeBuf = new Int32Array(total);
 
-    this.imageData = ctx.createImageData(this.imgW, this.imgH);
-    this.pixelU32 = new Uint32Array(this.imageData.data.buffer);
-
-    this.buildGlyphAtlas(font);
     this.buildIntroDust();
 
-    return { renderW: this.imgW, renderH: this.imgH };
+    return true;
   }
 
-  private buildGlyphAtlas(font: string) {
-    const charSet = new Set<string>();
-    for (const group of TOKENS) {
-      for (const t of group) {
-        for (const ch of t) charSet.add(ch);
+  /** Closes pinholes between surface points: an empty cell takes the average of 4+ filled neighbours. */
+  private fillHoles() {
+    const { cols, rows, zBuf, rBuf, gBuf, bBuf, cntBuf, matBuf, holeBuf } = this;
+    const depthBuf = this.contactBuf;
+    let holes = 0;
+
+    for (let r = 1; r < rows - 1; r += 1) {
+      for (let c = 1; c < cols - 1; c += 1) {
+        const idx = r * cols + c;
+        if (cntBuf[idx] !== 0) continue;
+        let near = 0;
+        let sr = 0;
+        let sg = 0;
+        let sb = 0;
+        let depth = 1e9;
+        let mat = EMPTY_M;
+        for (let dr = -cols; dr <= cols; dr += cols) {
+          for (let dc = -1; dc <= 1; dc += 1) {
+            const n = idx + dr + dc;
+            const cnt = cntBuf[n];
+            if (cnt === 0) continue;
+            near += 1;
+            sr += rBuf[n] / cnt;
+            sg += gBuf[n] / cnt;
+            sb += bBuf[n] / cnt;
+            if (zBuf[n] < depth) {
+              depth = zBuf[n];
+              mat = matBuf[n];
+            }
+          }
+        }
+        if (near < 4) continue;
+        rBuf[idx] = sr / near;
+        gBuf[idx] = sg / near;
+        bBuf[idx] = sb / near;
+        matBuf[idx] = mat;
+        depthBuf[idx] = depth;
+        holeBuf[holes] = idx;
+        holes += 1;
       }
     }
-    this.uniqueChars = Array.from(charSet).sort();
-    this.blankCharIdx = this.uniqueChars.indexOf(' ');
-    this.glyphMasks = [];
 
-    const off = document.createElement('canvas');
-    off.width = this.cellW;
-    off.height = this.cellH;
-    const octx = off.getContext('2d');
-    if (octx) {
-      octx.font = font;
-      octx.textBaseline = 'middle';
-      for (const ch of this.uniqueChars) {
-        octx.clearRect(0, 0, this.cellW, this.cellH);
-        octx.fillStyle = '#ffffff';
-        octx.fillText(ch, 0, this.cellH * 0.54);
-        const data = octx.getImageData(0, 0, this.cellW, this.cellH).data;
-        const mask = new Uint8Array(this.cellW * this.cellH);
-        for (let i = 0; i < mask.length; i += 1) {
-          mask[i] = data[i * 4 + 3];
-        }
-        this.glyphMasks.push(mask);
-      }
-    }
-
-    this.tokenLookup = [];
-    for (const group of TOKENS) {
-      for (const t of group) {
-        const arr = new Int16Array(t.length);
-        for (let i = 0; i < t.length; i += 1) {
-          arr[i] = this.uniqueChars.indexOf(t[i]);
-        }
-        this.tokenLookup.push(arr);
-      }
+    // Commit afterwards so one pass never feeds on its own output
+    for (let i = 0; i < holes; i += 1) {
+      const idx = holeBuf[i];
+      cntBuf[idx] = 1;
+      zBuf[idx] = depthBuf[idx];
     }
   }
 
@@ -1200,6 +1204,7 @@ export class BouquetEngine {
     }
 
     this.dustCount = dK.length;
+    this.dustPoints = new Float32Array(this.dustCount * 5);
     this.dKind = new Uint8Array(dK);
     this.dIdx = new Int32Array(dI);
     this.dLaunchX = new Float32Array(dLX);
@@ -1209,13 +1214,7 @@ export class BouquetEngine {
     this.dArrive = new Float32Array(dA);
   }
 
-  public renderFrame(ctx: CanvasRenderingContext2D, seconds: number): BouquetMetrics {
-    const imageData = this.imageData;
-    const pixels = this.pixelU32;
-    if (!imageData || !pixels) {
-      return { angleDeg: 0, bloomPct: 0, letters: 0 };
-    }
-
+  public renderFrame(renderer: AsciiRenderer, seconds: number): BouquetMetrics {
     this.zBuf.fill(1e9);
     this.rBuf.fill(0);
     this.gBuf.fill(0);
@@ -1704,6 +1703,9 @@ export class BouquetEngine {
       );
     }
 
+    this.fillHoles();
+    this.fillHoles();
+
     // Contact outline darkening
     for (let r = 0; r < rows; r += 1) {
       const rowOff = r * cols;
@@ -1723,9 +1725,10 @@ export class BouquetEngine {
       }
     }
 
-    // Fill pixel buffer with #050505 + ASCII glyph masks
-    pixels.fill(0xff050505);
-    const imgW = this.imgW;
+    // One ink colour, glyph and soft backdrop per cell over #050505
+    const { ink, back } = renderer;
+    ink.fill(0);
+    back.fill(5);
     let letters = 0;
 
     for (let r = 0; r < rows; r += 1) {
@@ -1756,39 +1759,30 @@ export class BouquetEngine {
         const tier = (light > 52 ? 1 : 0) + (light > 118 ? 1 : 0);
         const tok = this.tokenLookup[mat * 3 + tier];
         const chIdx = tok[(c + 5 * r) % tok.length];
-        if (chIdx === this.blankCharIdx || chIdx < 0) continue;
+        if (chIdx <= 0) continue;
 
         letters += 1;
-        const mask = this.glyphMasks[chIdx];
         const rr = cr > 255 ? 255 : cr < 0 ? 0 : cr | 0;
         const gg = cg > 255 ? 255 : cg < 0 ? 0 : cg | 0;
         const bb = cb > 255 ? 255 : cb < 0 ? 0 : cb | 0;
 
-        const baseX = c * cellW;
-        const baseY = r * cellH;
-        for (let py = 0; py < cellH; py += 1) {
-          const dstRow = (baseY + py) * imgW + baseX;
-          const mRow = py * cellW;
-          for (let px = 0; px < cellW; px += 1) {
-            const k = CELL_FILL + ((1 - CELL_FILL) * mask[mRow + px]) / 255;
-            const pr = (rr * k) | 0;
-            const pg = (gg * k) | 0;
-            const pb = (bb * k) | 0;
-            pixels[dstRow + px] =
-              (255 << 24) |
-              ((pb > 5 ? pb : 5) << 16) |
-              ((pg > 5 ? pg : 5) << 8) |
-              (pr > 5 ? pr : 5);
-          }
-        }
+        const o = idx * 4;
+        ink[o] = rr;
+        ink[o + 1] = gg;
+        ink[o + 2] = bb;
+        ink[o + 3] = chIdx;
+        back[o] = Math.max(5, rr * CELL_FILL);
+        back[o + 1] = Math.max(5, gg * CELL_FILL);
+        back[o + 2] = Math.max(5, bb * CELL_FILL);
       }
     }
 
-    // Write intro cyan dust particles directly into pixelU32 (zero fillStyle/fillRect overhead!)
+    renderer.draw();
+
+    // Intro dust particles drift over the letters at sub-pixel positions
     if (t < 1) {
-      const dot = Math.max(2, Math.round((2.6 * Math.min(this.imgW, this.imgH)) / 900));
-      const maxX = this.imgW - dot;
-      const maxY = this.imgH - dot;
+      const dust = this.dustPoints;
+      let live = 0;
 
       for (let di = 0; di < this.dustCount; di += 1) {
         const p = 1 + (t - this.dArrive[di]) / INTRO_FLIGHT;
@@ -1847,10 +1841,8 @@ export class BouquetEngine {
 
         const ease = p * p * (3 - 2 * p);
         const arc = Math.sin(Math.PI * p);
-        const dx = (this.dLaunchX[di] * (1 - ease) + tx * ease + this.dDriftX[di] * arc) | 0;
-        const dy = (this.dLaunchY[di] * (1 - ease) + ty * ease + this.dDriftY[di] * arc) | 0;
-
-        if (dx < 0 || dy < 0 || dx >= maxX || dy >= maxY) continue;
+        const dx = this.dLaunchX[di] * (1 - ease) + tx * ease + this.dDriftX[di] * arc;
+        const dy = this.dLaunchY[di] * (1 - ease) + ty * ease + this.dDriftY[di] * arc;
 
         const peak = Math.max(colR, colG, colB, 1);
         const boost = peak < 185 ? 185 / peak : 1;
@@ -1859,18 +1851,16 @@ export class BouquetEngine {
         const fr = Math.min(255, (colR * boost * (1 - dustMix) + DUST_R * dustMix) | 0);
         const fg = Math.min(255, (colG * boost * (1 - dustMix) + DUST_G * dustMix) | 0);
         const fb = Math.min(255, (colB * boost * (1 - dustMix) + DUST_B * dustMix) | 0);
-        const packed = (255 << 24) | (fb << 16) | (fg << 8) | fr;
-
-        for (let py = 0; py < dot; py += 1) {
-          const rowStart = (dy + py) * imgW + dx;
-          for (let px = 0; px < dot; px += 1) {
-            pixels[rowStart + px] = packed;
-          }
-        }
+        const o = live * 5;
+        dust[o] = dx;
+        dust[o + 1] = dy;
+        dust[o + 2] = fr / 255;
+        dust[o + 3] = fg / 255;
+        dust[o + 4] = fb / 255;
+        live += 1;
       }
+      renderer.drawPoints(dust, live, (3.2 * Math.min(this.imgW, this.imgH)) / 900);
     }
-
-    ctx.putImageData(imageData, 0, 0);
 
     return {
       angleDeg: ((yaw * 180) / Math.PI) % 360,

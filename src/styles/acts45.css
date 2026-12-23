@@ -53,7 +53,7 @@
   margin: 0 0 0.85rem;
   font-size: clamp(2.5rem, 5vw, 4.1rem);
   font-weight: 600;
-  line-height: 1.02;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: var(--ink-primary);
 }
@@ -287,7 +287,7 @@
   margin: 0;
   font-size: clamp(1.75rem, 3vw, 2.3rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.16;
   color: var(--ink-primary);
 }
 
@@ -442,7 +442,7 @@
 .act4-celebration__title {
   margin: 0;
   font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-  line-height: 1.08;
+  line-height: 1.16;
   color: var(--ink-primary);
 }
 
@@ -551,7 +551,7 @@
   margin: 0 0 1.1rem;
   font-size: 2rem;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.16;
   color: #1C1216;
 }
 
@@ -565,7 +565,7 @@
 
 .act5-letter__lead::first-letter {
   float: left;
-  font-family: 'Bodoni Moda', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 3.6rem;
   line-height: 0.84;
   font-weight: 600;
@@ -761,7 +761,7 @@
 }
 
 /* ==========================================================================
-   ARCHITECTURAL CORNER MINI TURNTABLE DOCK (No glassmorphism pill)
+   ARCHITECTURAL CORNER MINI TURNTABLE DOCK (glass surface lives in glass.css)
    ========================================================================== */
 .vinyl-dock {
   position: fixed;
@@ -862,7 +862,7 @@
 }
 
 .vinyl-track-btn__name {
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-primary);
@@ -872,7 +872,7 @@
 }
 
 .vinyl-track-btn__sub {
-  font-family: 'Archivo', system-ui, sans-serif;
+  font-family: var(--font-label);
   font-size: 0.7rem;
   color: var(--ink-muted);
   white-space: nowrap;
@@ -882,7 +882,7 @@
 
 .vinyl-track-btn__mood {
   flex-shrink: 0;
-  font-family: 'Archivo', system-ui, sans-serif;
+  font-family: var(--font-label);
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -920,7 +920,7 @@
 }
 
 .vinyl-seek__time {
-  font-family: 'Archivo', system-ui, sans-serif;
+  font-family: var(--font-label);
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -1106,7 +1106,7 @@
 }
 
 .vinyl-bar__title {
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink-primary);
@@ -1116,7 +1116,7 @@
 }
 
 .vinyl-bar__status {
-  font-family: 'Archivo', system-ui, sans-serif;
+  font-family: var(--font-label);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1221,7 +1221,7 @@
   margin: 0 0 0.45rem;
   font-size: clamp(1.85rem, 3.6vw, 2.5rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.16;
 }
 
 .momo-vault-sub {
@@ -1536,7 +1536,7 @@
   border-radius: 1px;
   background-color: rgba(18, 6, 14, 0.78);
   color: rgb(255, 178, 222);
-  font-family: 'Archivo', system-ui, sans-serif;
+  font-family: var(--font-label);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.16em;
