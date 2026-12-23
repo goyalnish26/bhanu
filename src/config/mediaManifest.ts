@@ -31,9 +31,15 @@ export const MEDIA_SLOTS = {
     key: 'aiesecBlindfoldVideo',
     kind: 'video',
     label: 'AIESEC Onboarding Blindfolded Game Video',
-    // [PLACEHOLDER: AIESEC Onboarding Blindfolded Game Video] -> e.g. '/media/aiesec-blindfold.mp4'
-    src: '',
-    hint: 'Drop the AIESEC onboarding game clip at public/media/aiesec-blindfold.mp4',
+    src: '/media/aiesec-blindfold.mp4',
+    hint: 'AIESEC onboarding game clip at public/media/aiesec-blindfold.mp4',
+  },
+  bikeTrainingVideo: {
+    key: 'bikeTrainingVideo',
+    kind: 'video',
+    label: "Friend's Bike Training Video",
+    src: '/media/bike-training.mp4',
+    hint: 'Bike training vertical reel at public/media/bike-training.mp4',
   },
   dandiyaNightPhoto: {
     key: 'dandiyaNightPhoto',
@@ -81,10 +87,9 @@ export const MEDIA_SLOTS = {
   cookingSandwichPhoto: {
     key: 'cookingSandwichPhoto',
     kind: 'image',
-    label: 'Cooking / Sandwich Photo',
-    // [PLACEHOLDER: Cooking / Sandwich Photo] -> e.g. '/media/caramelized-onion-sandwich.webp'
-    src: '',
-    hint: 'Drop her 5/5 caramelized onion sandwich photo at public/media/caramelized-onion-sandwich.webp',
+    label: 'Caramelized Onion Sandwich',
+    src: '/media/caramelized-onion-sandwich.webp',
+    hint: 'Her 5/5 caramelized onion sandwich photo at public/media/caramelized-onion-sandwich.webp',
   },
 
   // Act 2 — Smriti Van Rainy Day Strip
@@ -135,10 +140,16 @@ export const MEDIA_SLOTS = {
   jalMahalWinterPhoto: {
     key: 'jalMahalWinterPhoto',
     kind: 'image',
-    label: 'Jal Mahal / Winter Photo',
-    // [PLACEHOLDER: Jal Mahal / Winter Photo] -> e.g. '/media/jal-mahal-winter.webp'
-    src: '',
-    hint: 'Drop the Jal Mahal winter evening photo at public/media/jal-mahal-winter.webp',
+    label: 'Jal Mahal Pillar — Bike & Both Helmets',
+    src: '/media/jal-mahal-winter.webp',
+    hint: 'Jal Mahal morning pillar photo at public/media/jal-mahal-winter.webp',
+  },
+  jalMahalVideo: {
+    key: 'jalMahalVideo',
+    kind: 'video',
+    label: 'Jal Mahal Pillar — Morning Reel',
+    src: '/media/jal-mahal-video.mp4',
+    hint: 'Jal Mahal morning pillar vertical reel at public/media/jal-mahal-video.mp4',
   },
   udaipurLakePhoto: {
     key: 'udaipurLakePhoto',
@@ -156,13 +167,20 @@ export const MEDIA_SLOTS = {
     hint: 'Drop your comforting voice note at public/media/open-when-sad-voice.mp3',
   },
 
-  // Act 4 — Birthday Room Portrait
+  // Act 4 — Birthday Room Portrait & Diwali Chaos
   birthdayBalloonsPhoto: {
     key: 'birthdayBalloonsPhoto',
     kind: 'image',
     label: 'Heart Balloons & Bouquet — Birthday Mood',
     src: '/media/birthday-balloons.webp',
     hint: 'Birthday balloons portrait at public/media/birthday-balloons.webp',
+  },
+  diwaliPatakhaVideo: {
+    key: 'diwaliPatakhaVideo',
+    kind: 'video',
+    label: 'Diwali Firecracker Chaos Reel',
+    src: '/media/diwali-patakha.mp4',
+    hint: 'Diwali firecracker escape vertical reel at public/media/diwali-patakha.mp4',
   },
 
   // Act 5 — Feb 11 Cinema & Keepsake Finale

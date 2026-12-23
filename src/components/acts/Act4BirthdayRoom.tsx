@@ -879,6 +879,37 @@ export default function Act4BirthdayRoom() {
         </div>
       </ScrollMotionSection>
 
+      {/* Diwali Firecracker Chaos Reel */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Diwali Firecracker Chaos">
+        <div className="ed-interlude__kicker font-meta">
+          <span>DIWALI ARCHIVE</span>
+          <span className="ed-interlude__note">Pure chaos, zero bravery.</span>
+        </div>
+        <div className="ed-interlude--feature-wide">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.diwaliPatakhaVideo.key}
+            kind="video"
+            label={MEDIA_SLOTS.diwaliPatakhaVideo.label}
+            src={MEDIA_SLOTS.diwaliPatakhaVideo.src}
+            portraitReel
+            dark
+            caption="Patakha phodte time tera full sprint bhaagna 😭 Olympics m jaana chahiye tha tujhe."
+          />
+          <div className="ed-interlude__copy">
+            <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
+              Diwali • Chaos Mode
+            </span>
+            <h3 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
+              Run First, Check Later
+            </h3>
+            <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
+              Aag lagne se pehle hi gayab ho jaati h tu. So chaotic, par dekh k itna mazaa aata h
+              kyuki poori Diwali vibe yahi h.
+            </p>
+          </div>
+        </div>
+      </ScrollMotionSection>
+
       {showHeartOverlay ? (
         <HeartFinaleOverlay onComplete={() => setShowHeartOverlay(false)} />
       ) : null}

@@ -472,8 +472,8 @@ export default function Act2EditorialSpreads() {
               kind={MEDIA_SLOTS.aiesecBlindfoldVideo.kind}
               label={MEDIA_SLOTS.aiesecBlindfoldVideo.label}
               src={MEDIA_SLOTS.aiesecBlindfoldVideo.src}
-              aspectRatio="16 / 10"
-              caption="Exhibit A: Blindfolded Onboarding — Day Zero"
+              portraitReel
+              caption="Blindfolded game m galti se mere saamne aa gayi thi. Baad m pata chala ki wahi ladki tu thi jisko m dhundh rha tha 😭"
             />
             <div className="aiesec-plate-meta ed-meta-label">
               <span>
@@ -530,11 +530,12 @@ export default function Act2EditorialSpreads() {
                   <div className="commentary-reality">
                     <span className="ed-meta-label">Asli Scene</span>
                     <p className="commentary-reality-note">
-                      &ldquo;Ruk… wo tu tha?!&rdquo; Mere bilkul bagal mein aankh band krke game
-                      khel rhi thi aur tujhe bht time baad pata chala ki wo main tha.
+                      Blindfolded game m unexpectedly hum aamne saamne aa gye the. Uske baad m
+                      sach m dhundh rha tha ki wo ladki thi kon, aur bht baad m jaake pata chala ki
+                      wo tu hi thi 😂
                     </p>
                     <p className="commentary-reality-footnote">
-                      Detective skills bilkul nil h Bhondu ke.
+                      Plot twist of the century honestly.
                     </p>
                   </div>
                 )}
@@ -562,6 +563,32 @@ export default function Act2EditorialSpreads() {
           </div>
         </div>
       </article>
+
+      {/* Bike Training Video Reel — actual training day on friend's bike */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Friend's Bike Training Reel">
+        <div className="ed-interlude__kicker font-meta">
+          <span>BIKE TRAINING FOOTAGE</span>
+          <span className="ed-interlude__note">Asli proof, zero excuses.</span>
+        </div>
+        <div className="ed-interlude--feature-wide">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.bikeTrainingVideo.key}
+            kind="video"
+            label={MEDIA_SLOTS.bikeTrainingVideo.label}
+            src={MEDIA_SLOTS.bikeTrainingVideo.src}
+            portraitReel
+            caption="Meri wali p pair nhi pahunch rhe the toh dost ki bike laani padi 😭 asli training footage yaha h."
+          />
+          <div className="ed-interlude__copy">
+            <span className="ed-meta-label">Riding Lesson 101</span>
+            <h3 className="ed-interlude__title">Friend&apos;s Bike Training</h3>
+            <p className="ed-interlude__body">
+              Pehle wali photos toh front seat ki thi, ye h asli struggle. Clutch, brake, balance
+              aur beech beech m poori hasi. Certified instructor bana diya tha tune mujhe.
+            </p>
+          </div>
+        </div>
+      </ScrollMotionSection>
 
       {/* Interlude — Dandiya & Chaar Diwaari Concert */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and Chaar Diwaari Concert">
@@ -823,8 +850,8 @@ export default function Act2EditorialSpreads() {
               kind={MEDIA_SLOTS.cookingSandwichPhoto.kind}
               label={MEDIA_SLOTS.cookingSandwichPhoto.label}
               src={MEDIA_SLOTS.cookingSandwichPhoto.src}
-              aspectRatio="4 / 5"
-              caption="Signature Dish: Caramelized Onion Sandwich"
+              aspectRatio="16 / 10"
+              caption="5/5 caramelized onion sandwich. Michelin walon ko side rakh, asli chef yahin h."
             />
             <div className="chef-rating-bar" aria-label="5 out of 5 Michelin Stars">
               <span className="chef-rating-stars" aria-hidden="true">

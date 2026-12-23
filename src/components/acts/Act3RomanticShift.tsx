@@ -233,10 +233,11 @@ export default function Act3RomanticShift() {
         </div>
         <div className="spread-section-header">
           <h2 id="spread-jalmahal-title" className="spread-section-title">
-            Winter Evening at Jal Mahal
+            Morning at Jal Mahal
           </h2>
           <p className="spread-section-sub">
-            Andhera ho raha tha, hum pillar pe baithe the, thandi hawa aur bilkul koi jaldi nhi thi.
+            Subah Jal Mahal k pillar p baithe the, aur neeche meri bike p hum dono k helmets...
+            pure couple goals honestly.
           </p>
         </div>
 
@@ -248,36 +249,67 @@ export default function Act3RomanticShift() {
                 kind={MEDIA_SLOTS.jalMahalWinterPhoto.kind}
                 label={MEDIA_SLOTS.jalMahalWinterPhoto.label}
                 src={MEDIA_SLOTS.jalMahalWinterPhoto.src}
-                aspectRatio="16 / 10"
+                aspectRatio="3 / 4"
+                objectPosition="center 54%"
                 dark={true}
-                caption="Jal Mahal • Winter Evening After Dark"
+                caption="Meri bike aur hum dono k helmets, pure couple goals."
               />
               <div className="jalmahal-water-sheen" aria-hidden="true" />
             </div>
             <div className="jalmahal-caption-row ed-meta-label">
               <span>JAL MAHAL • JAIPUR</span>
-              <span>ON THAT PILLAR AFTER DARK</span>
+              <span>ON THAT PILLAR</span>
             </div>
           </div>
 
           <div className="jalmahal-prose-col">
             <h3 className="jalmahal-title">
-              Winter Evening at Jal Mahal
+              Jal Mahal Pillar &amp; Two Helmets
             </h3>
             <p className="jalmahal-body editorial-dropcap">
-              Bht alag si shaanti thi us shaam. Thandi hawa chal rhi thi, paani pe andhera ho
-              raha tha, aur hum dono aaram se pillar pe baith ke faltu aur kaam ki saari baatein
-              kr rahe the.
+              Bht alag si shaanti thi uss subah. Hum dono aaram se Jal Mahal k pillar p baith k
+              saari baatein kr rhe the, aur neeche bike p dono k helmets dekh k alag hi couple goals
+              wali vibe aa rhi thi.
             </p>
             <p className="jalmahal-body">
-              Koi bada speech nhi, koi drama nhi. Bas thande haath, jheel ki lights, aur tere
-              bagal mein baith ke sab sahi lagna.
+              Koi drama nhi, koi jaldi nhi. Bss thandi hawa, shaant paani aur tu mere bagal m.
             </p>
             <p className="jalmahal-margin-line">
-              &ldquo;Sach mein meri abhi tak ki sabse calm shaam thi.&rdquo;
+              &ldquo;Sach m meri abhi tak ki sabse calm morning thi.&rdquo;
             </p>
           </div>
         </div>
+
+        {/* Companion vertical video from the same Jal Mahal morning */}
+        <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Jal Mahal Pillar Video">
+          <div className="ed-interlude__kicker font-meta">
+            <span>SAME MORNING • JAL MAHAL</span>
+            <span className="ed-interlude__note">Cute video alert 🤌😭</span>
+          </div>
+          <div className="ed-interlude--feature-wide">
+            <PlaceholderSlot
+              slotKey={MEDIA_SLOTS.jalMahalVideo.key}
+              kind="video"
+              label={MEDIA_SLOTS.jalMahalVideo.label}
+              src={MEDIA_SLOTS.jalMahalVideo.src}
+              portraitReel
+              dark
+              caption="Jal Mahal k pillar p baithe hue ye cute si video 🤌😭"
+            />
+            <div className="ed-interlude__copy">
+              <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
+                Jal Mahal • Pillar Tape
+              </span>
+              <h3 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
+                My Favourite Quiet Clip
+              </h3>
+              <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
+                Neeche dono k helmets pade the aur upar tu ye cute video banwa rhi thi. Koi filter
+                nhi, bss exact wahi subah wali vibe.
+              </p>
+            </div>
+          </div>
+        </ScrollMotionSection>
       </article>
 
       {/* ===================================================================

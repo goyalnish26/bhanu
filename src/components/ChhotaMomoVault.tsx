@@ -88,7 +88,7 @@ export default function ChhotaMomoVault() {
               src={MEDIA_SLOTS.vaultBlooperReel.src}
               portraitReel
               loopMuted
-              caption="Chhota sa clip h, loop pe chal rha. Pause ya unmute kr sakti h."
+              caption="Smriti Van wale din ki full nautanki. Bilkul bacchi ban gayi thi, par cute toh hamesha hi h 😭"
             />
           </div>
 
