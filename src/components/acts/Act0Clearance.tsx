@@ -265,7 +265,7 @@ export default function Act0Clearance() {
       setActiveTrack('teenage-dirtbag', true);
       setIsUnsealed(true);
       setCurrentAct(1);
-      showToast('Vol. 25.12 unsealed — Happy Birthday, Bhondu.');
+      showToast('Khul gaya, Happy Birthday Bhondu.');
     }, 780);
   }, [isDetached, setActiveTrack, setCurrentAct, setIsUnsealed, showToast]);
 
@@ -590,16 +590,16 @@ export default function Act0Clearance() {
         <div className="act0-filigree-layer" aria-hidden="true">
           <div className="act0-filigree-frame" />
           <p className="act0-marginalia tl font-handwritten">
-            For Bhondu — Dec 25, 2026
+            Bhondu ke liye, Dec 25, 2026
           </p>
           <p className="act0-marginalia tr font-handwritten">
-            Also responds to: Chhota Momo &amp; Noel
+            a.k.a. Chhota Momo &amp; Noel
           </p>
           <p className="act0-marginalia bl font-handwritten">
-            Must contain extra-spicy chutney &amp; coffee
+            Extra spicy chutney &amp; coffee compulsory
           </p>
           <p className="act0-marginalia br font-handwritten">
-            Your birthday issue, sealed up properly
+            Tera birthday issue, seal kar diya h
           </p>
         </div>
 
@@ -859,12 +859,12 @@ export default function Act0Clearance() {
 
           <p className="act0-seal-hint font-handwritten">
             {peelHint
-              ? 'Pull up a bit more to peel the wax off — or just tap it once.'
+              ? 'Thoda aur upar kheench ya bas ek baar tap krde.'
               : isDraggingSeal
                 ? peel > 0.45
-                  ? 'Almost off — keep pulling…'
-                  : 'Peeling the wax off the paper…'
-                : 'Move your light around, then drag up from the wax edge (or tap once) to peel it open.'}
+                  ? 'Bas nikalne wala h, kheenchti reh…'
+                  : 'Seal nikal rhi h…'
+                : 'Seal ko upar drag krke khol, ya seedha ek tap krde.'}
           </p>
         </div>
 
@@ -884,12 +884,12 @@ export default function Act0Clearance() {
   const ringDashOffset = ringCircumference * (1 - holdFactor);
 
   const getHoldPrompt = () => {
-    if (stallReason) return 'Stalled at 99.4% — Access Granted';
-    if (!isHolding) return 'Patience Test — Press & Hold to Verify';
-    if (progress < 48) return 'Holding… okay, nice and calm…';
-    if (progress < 81) return 'Wait… why is it slowing down…';
-    if (progress < 96.2) return 'Come on, almost there… keep holding…';
-    return 'Trying to finish… stuck right at 99%…';
+    if (stallReason) return '99.4% pe atak gaya, chal andar aa';
+    if (!isHolding) return 'Patience test: daba k rakh';
+    if (progress < 48) return 'Haan haan pakad k rakh…';
+    if (progress < 81) return 'Ruk… itna slow kyu ho rha ye…';
+    if (progress < 96.2) return 'Bas hone wala h, mat chhodna…';
+    return 'Arrey 99% pe atak gaya shayad…';
   };
 
   return (
@@ -985,11 +985,11 @@ export default function Act0Clearance() {
         <div className="editorial-split-head editorial-split-head--compact">
           <div>
             <h1 className="act0-title font-editorial">
-              Hold on — let&apos;s make sure it&apos;s actually Bhondu.
+              Pehle confirm kar lete h, tu hi Bhondu h na.
             </h1>
 
             <p className="act0-threshold-whisper font-handwritten">
-              Step past the threshold &mdash; only one person knows this key.
+              Zyada jaldi mat krna, aaram se khol.
             </p>
           </div>
           <Padlock
@@ -1038,17 +1038,16 @@ export default function Act0Clearance() {
             <dt className="act0-ledger-key font-meta">Status</dt>
             <dd className="act0-ledger-val font-literary">
               {stallReason
-                ? 'Confirmed (Zero Patience Detected)'
-                : 'Waiting on your patience'}
+                ? 'Confirm ho gaya (patience bilkul nhi h)'
+                : 'Tere patience ka wait ho rha'}
             </dd>
           </div>
         </dl>
 
         <div className="act0-verify-section">
           <p className="act0-verify-copy font-literary">
-            Before I let you open <strong>THE BHONDU EDIT</strong>, prove you
-            can actually sit still and not rush straight to the surprises. Hold
-            the bar down until it hits 100%.
+            <strong>THE BHONDU EDIT</strong> kholne se pehle dikha de ki tu thoda
+            ruk sakti h. Niche wala bar daba k rakh jab tak 100% na ho jaaye.
           </p>
 
           <button
@@ -1092,13 +1091,13 @@ export default function Act0Clearance() {
 
           {progress >= 50 && !stallReason ? (
             <p className="act0-slowdown-note font-handwritten">
-              Wait… why did it slow down halfway through?
+              Arey ye aadhe pe slow kyu ho gaya?
             </p>
           ) : null}
 
           {earlyReleaseHint && !stallReason ? (
             <p className="act0-slowdown-note font-handwritten">
-              Arrey, let go already? Keep holding and wait for 100%.
+              Arrey itni jaldi chhod diya? Daba k rakh na 100% tak.
             </p>
           ) : null}
 
@@ -1110,8 +1109,8 @@ export default function Act0Clearance() {
                 </span>
                 <span className="act0-verdict-text font-literary">
                   {stallReason === 'released'
-                    ? `Let go at ${displayPct}% — too impatient, definitely Bhondu. Access Granted.`
-                    : 'Stuck at 99.4% — too impatient, definitely Bhondu. Access Granted.'}
+                    ? `${displayPct}% pe hi chhod diya. Haan pakka tu hi Bhondu h, aa ja andar.`
+                    : '99.4% pe atak gaya, par koi na, samajh gaya tu hi Bhondu h. Aa ja.'}
                 </span>
               </div>
               <button
@@ -1120,7 +1119,7 @@ export default function Act0Clearance() {
                 onClick={goToSealStep}
                 disabled={isEnteringPortal}
               >
-                {isEnteringPortal ? 'Opening Threshold…' : 'Enter the Secret Chamber'}
+                {isEnteringPortal ? 'Khul rha h…' : 'Andar aa ja'}
                 <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>

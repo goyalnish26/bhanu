@@ -66,9 +66,8 @@ export default function ChhotaMomoVault() {
               The Chhota Momo Vault
             </h2>
             <p className="momo-vault-sub font-literary">
-              Sticking your arms out, making that face, and calling yourself a
-              small momo — plus the goofy clips and bonus outtakes tucked away
-              here.
+              Haath phaila ke, wo face bana ke khud ko chhota momo bolna. Plus
+              baaki saari goofy clips aur bonus photos yaha chhupa k rakhi h.
             </p>
           </div>
           <Vault
@@ -89,7 +88,7 @@ export default function ChhotaMomoVault() {
               src={MEDIA_SLOTS.vaultBlooperReel.src}
               portraitReel
               loopMuted
-              caption="Cute vertical micro-clip — looping silently, unmute or pause anytime."
+              caption="Chhota sa clip h, loop pe chal rha. Pause ya unmute kr sakti h."
             />
           </div>
 
@@ -100,7 +99,7 @@ export default function ChhotaMomoVault() {
             src={MEDIA_SLOTS.vaultGoofyFaceOne.src}
             aspectRatio="4 / 5"
             objectPosition="center 22%"
-            caption="Goofy face #01 — the pink STUDDS helmet era."
+            caption="Goofy photo #01, pink STUDDS helmet era."
           />
 
           <PlaceholderSlot
@@ -110,7 +109,7 @@ export default function ChhotaMomoVault() {
             src={MEDIA_SLOTS.vaultGoofyFaceTwo.src}
             aspectRatio="4 / 5"
             objectPosition="center 22%"
-            caption="Goofy face #02 — Smriti Van raincoat supremacy."
+            caption="Goofy photo #02, Smriti Van raincoat supremacy."
           />
 
           <div className="momo-vault-grid__wide">
@@ -121,7 +120,7 @@ export default function ChhotaMomoVault() {
               src={MEDIA_SLOTS.vaultHiKids.src}
               aspectRatio="3 / 4"
               objectPosition="center 25%"
-              caption="“Hi kids, this is your mom.” — archived permanently."
+              caption="“Hi kids, this is your mom.” ye kabhi delete nhi hogi."
             />
           </div>
 
@@ -130,7 +129,7 @@ export default function ChhotaMomoVault() {
               slotKey="vaultDoggoSong"
               kind="audio"
               label={MEDIA_SLOTS.vaultDoggoSong.label}
-              caption="The cute, dumb little songs you make up for your dogs."
+              caption="Jo cute ajeeb se gaane tu apne dogs ke liye banati h."
             />
           </div>
         </div>
@@ -140,7 +139,7 @@ export default function ChhotaMomoVault() {
             className="font-handwritten"
             style={{ fontSize: '1.35rem', color: 'var(--accent-rose)' }}
           >
-            P.S. Honestly my favorite side of you.
+            P.S. sach batau toh teri ye wali side sabse zyada pasand h.
           </span>
           <button
             type="button"

@@ -50,139 +50,141 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'pushkar-chips',
     prompt:
-      'Pushkar pool party — what actually happened with that packet of chips?',
+      'Pushkar pool party yaad h? Us chips ke packet ka kya hua tha?',
     options: [
       {
         id: 'a',
-        label: 'We politely shared a bowl like normal, sober people.',
+        label: 'Share karke aaram se bowl mein khaya tha.',
         isCorrect: false,
         reaction:
-          'Haha, nobody near that pool was acting normal and you know it.',
+          'Itna seedha koi nahi tha us pool ke paas.',
       },
       {
         id: 'b',
         label:
-          'I was drunk, ate chips straight out of your hand, and completely forgot later.',
+          'M talli tha, tere haath se chips kha rha tha, aur agle din sab bhool gaya.',
         isCorrect: true,
         reaction:
-          '10/10. Eating chips out of your hand and blanking on it the next day — peak Pushkar lore.',
+          'Haan bhai bilkul yahi hua tha. Tere haath se chips kha ke agle din poora memory wipe.',
       },
       {
         id: 'c',
-        label: 'You dropped the whole packet into the pool.',
+        label: 'Tu poora packet pool mein gira chuki thi.',
         isCorrect: false,
         reaction:
-          'Close energy, wrong culprit — my drunk self was the one raiding your hand.',
+          'Nahi yrr, galti meri thi, tera snack main uda raha tha.',
       },
       {
         id: 'd',
-        label: 'Neither of us even touched snacks.',
+        label: 'Kisi ne chips ko touch hi nahi kiya.',
         isCorrect: false,
         reaction:
-          'Please. Since when do snacks survive around us?',
+          'Tere aur mere aas paas chips bache? Impossible.',
       },
     ],
   },
   {
     id: 'bike-training',
     prompt:
-      'Why did you have to learn riding on a friend’s bike instead of mine?',
+      'Meri bike ki jagah dost ki bike pe kyu seekhna pada tha?',
     options: [
       {
         id: 'a',
-        label: 'Because my bike had some fancy, super-hard clutch.',
+        label: 'Kyunki meri bike ka clutch bahut tight tha.',
         isCorrect: false,
         reaction:
-          'Nice excuse, zero truth. Gravity had a much simpler problem.',
+          'Achha bahaana h, par asli dikkat kuch aur hi thi.',
       },
       {
         id: 'b',
-        label: 'Because your feet literally couldn’t reach the ground on mine.',
+        label: 'Kyunki meri bike pe tere pair zameen tak nhi pahunch rahe the.',
         isCorrect: true,
         reaction:
-          'Certified Chhota Momo physics. Friend’s bike to the rescue so your shoes could actually touch the road.',
+          'Chhota Momo problems. Isliye dost ki bike mangwaani padi taaki pair toh tike.',
       },
       {
         id: 'c',
-        label: 'Because you wanted a matching helmet color.',
+        label: 'Matching helmet color ke chakkar mein.',
         isCorrect: false,
         reaction:
-          'Respect the aesthetic, but leg length was definitely the plot twist here.',
+          'Pink helmet badhiya tha, par asli issue height ka hi tha.',
       },
       {
         id: 'd',
-        label: 'Because you only ride bikes on Sundays.',
+        label: 'Kyunki tu sirf Sunday ko bike chalati h.',
         isCorrect: false,
         reaction:
-          'Nope — the ground was just a few inches too far down.',
+          'Nahi, zameen thodi si neeche thi bas.',
       },
     ],
   },
   {
     id: 'first-date',
     prompt:
-      'Forget fancy cafes — what was the very first thing you asked for on our first date?',
+      'Bade cafes chhod ke hamari first date pe tune sabse pehle kya maanga tha?',
     options: [
       {
         id: 'a',
-        label: 'A quiet 5-course sit-down dinner.',
+        label: 'Koi fancy cafe aur 5-course dinner.',
         isCorrect: false,
         reaction:
-          'Way too formal. We needed crunch, teekha pani, and zero chill.',
+          'Bilkul nhi. Teekha paani aur crunch chahiye tha.',
       },
       {
         id: 'b',
         label: 'Golgappe',
         isCorrect: true,
         reaction:
-          'Golgappe on date one. Knew right then you were completely my kind of person.',
+          'First date pe seedha golgappe. Usi din samajh aa gaya tha tu alag hi vibe h.',
       },
       {
         id: 'c',
-        label: 'A 6 AM morning walk.',
+        label: 'Subah 6 baje wali morning walk.',
         isCorrect: false,
         reaction:
-          'Bhondu + 6 AM cardio? Instant block.',
+          'Tujhe subah 6 baje uthaunga toh block kr degi.',
       },
       {
         id: 'd',
-        label: 'Sitting in silence at a library.',
+        label: 'Library mein chupchap baithna.',
         isCorrect: false,
         reaction:
-          'Cute fiction, but golgappe won easily.',
+          'Bata de bhai, golgappe kisi din haare h kya?',
       },
     ],
   },
   {
     id: 'playlist-momo',
     prompt:
-      'What happens 0.4 seconds after you take a bite of steamed momos with extra-spicy chutney?',
+      'Extra spicy chutney ke saath momos ki pehli bite ke baad 1 second mein kya hota h?',
     options: [
       {
         id: 'a',
-        label: 'You give a calm, serious food review.',
+        label: 'Tu shanti se ek serious food review deti h.',
         isCorrect: false,
-        reaction: 'Maybe after the shoulders stop grooving.',
+        reaction:
+          'Review baad mein, pehle kandhe hilne band hon.',
       },
       {
         id: 'b',
-        label: 'The involuntary happy dance kicks in immediately.',
+        label: 'Apne aap happy dance shuru ho jaata h.',
         isCorrect: true,
         reaction:
-          'Every single time. Good food = instant shoulder dance, zero exceptions.',
+          'Har baar. Achha khana mila nahi ki shoulders apne aap shuru.',
       },
       {
         id: 'c',
-        label: 'You turn off Cheema Y and sit quietly.',
+        label: 'Tu Cheema Y band krke chup baith jaati h.',
         isCorrect: false,
         reaction:
-          'Fake news. Taylor, 1D, Ariana, Pritam, and Cheema Y only get louder.',
+          'Bilkul jhooth. Taylor, 1D, Ariana, Pritam, Cheema Y sab aur tez bajta h.',
       },
       {
         id: 'd',
-        label: 'You ask for mild tomato ketchup instead.',
+        label: 'Tu chutney ki jagah meetha ketchup maangti h.',
         isCorrect: false,
-        reaction: 'Never. Extra spicy chutney is non-negotiable.',
+        reaction:
+          'Kabhi nhi. Extra spicy chutney compulsory h.',
       },
     ],
   },
@@ -202,22 +204,22 @@ const FOOD_CHOICES: FoodChoice[] = [
     name: 'Steamed Momos + Extra Spicy Chutney',
     tag: 'Chhota Momo Classic',
     confirmation:
-      'Done — steamed momos with dangerously extra-spicy chutney. Happy dance incoming.',
+      'Done h. Steamed momos aur extra spicy chutney. Happy dance aane wala h.',
     icon: 'flame',
   },
   {
     id: 'chowmein',
     name: 'Chowmein',
-    tag: 'Street-Style Comfort',
-    confirmation: 'Chowmein locked in. Proper desi wok energy, zero regrets.',
+    tag: 'Street Style',
+    confirmation: 'Chowmein lock ho gaya. Badhiya choice h.',
     icon: 'utensils',
   },
   {
     id: 'pizza',
     name: 'Neapolitan Pizza',
-    tag: 'Wood-Fired Mood',
+    tag: 'Pizza Mood',
     confirmation:
-      'Neapolitan Pizza it is — proper thin crust, no compromises.',
+      'Neapolitan Pizza done. Proper thin crust.',
     icon: 'sparkles',
   },
   {
@@ -225,26 +227,26 @@ const FOOD_CHOICES: FoodChoice[] = [
     name: 'Mushroom Pasta',
     tag: 'Mushroom Bias',
     confirmation:
-      'Mushroom Pasta ordered. Honestly, did we even need to pretend there was another option?',
+      'Mushroom Pasta ordered. Pata hi tha yahi hoga.',
     icon: 'leaf',
   },
   {
     id: 'brownie',
     name: 'Brownie',
-    tag: 'Sweet Tooth Fix',
+    tag: 'Meetha Fix',
     confirmation:
-      'Warm brownie sorted. Birthday calories don’t count on Dec 25 anyway.',
+      'Garam brownie sorted. Dec 25 ko calories count nhi hoti.',
     icon: 'coffee',
   },
 ];
 
 const DODGE_TAUNTS = [
-  'Acha? Nice try. Pick something actual.',
-  'No "tu bata de" allowed on your birthday.',
-  'Still faster than our bike practice.',
-  'Five solid options right above this, Bhondu.',
-  'Extra spicy chutney mangwa dunga warna.',
-  'Come on, just pick one already.',
+  'Achha? Nice try, kuch sahi wala select kar.',
+  'Birthday pe bhi "tu bata de" nhi chalega.',
+  'Bike practice se toh tez bhag rha h ye button.',
+  'Upar 5 options diye h Bhondu, ek choose kar.',
+  'Extra spicy chutney double kr dunga warna.',
+  'Chal na ab jaldi pick kar.',
 ];
 
 type FavoriteKey = 'coffee' | 'mushrooms' | 'sandwich';
@@ -261,20 +263,20 @@ const FAVORITE_ITEMS: FavoriteItem[] = [
   {
     key: 'coffee',
     title: 'Coffee',
-    subtitle: 'Daily Fuel',
-    note: 'Basically required before Bhondu even boots up properly for the day.',
+    subtitle: 'Roz ka kaam',
+    note: 'Subah bina coffee ke toh dimaag bhi chalu nhi hota tera.',
   },
   {
     key: 'mushrooms',
     title: 'Mushrooms',
-    subtitle: 'In Everything Possible',
-    note: 'If mushrooms are on the menu, we both already know what you’re ordering.',
+    subtitle: 'Har cheez mein',
+    note: 'Menu pe mushrooms dikhe toh sochne ki zaroorat hi nhi padti.',
   },
   {
     key: 'sandwich',
     title: 'Caramelized Onion Sandwich',
-    subtitle: '5/5 Chef Bhondu Special',
-    note: 'Slow-cooked sweet onions, crisp toast, and instant happy-dance guarantee.',
+    subtitle: '5/5 Chef Bhondu',
+    note: 'Slow-cooked onions, crisp toast, aur uske baad seedha happy dance.',
   },
 ];
 
@@ -448,7 +450,7 @@ export default function Act1CoverAndGames() {
     }
     if (allPeakLove && !confettiFiredRef.current) {
       confettiFiredRef.current = true;
-      showToast('Happy Dance active — spontaneous shimmy mode on.');
+      showToast('Happy Dance on ho gaya.');
       try {
         confetti({
           particleCount: 65,
@@ -468,7 +470,7 @@ export default function Act1CoverAndGames() {
 
   const activeTaunt =
     dodgeCount === 0
-      ? 'Indecisive? Go ahead, try clicking it.'
+      ? 'Confused h? Ye wala daba k dekh ek baar.'
       : DODGE_TAUNTS[(dodgeCount - 1) % DODGE_TAUNTS.length];
 
   return (
@@ -499,22 +501,21 @@ export default function Act1CoverAndGames() {
               <div className="act1-cover-col act1-cover-col--left">
                 <div className="act1-cover-line">
                   <h2 className="act1-cover-headline font-editorial">
-                    Chhota Momo &amp; the Extra-Spicy Chutney
+                    Chhota Momo &amp; Extra Spicy Chutney
                   </h2>
                   <p className="act1-cover-dek font-literary">
-                    Sticking your arms out, making that goofy face, and calling
-                    yourself a small momo — plus steamed momos with chutney
-                    spicy enough to count as a personality trait.
+                    Haath phaila ke, ajeeb sa face bana ke khud ko chhota momo
+                    bolna. Aur steamed momos ke saath extra teekhi chutney.
                   </p>
                 </div>
 
                 <div className="act1-cover-line">
                   <h2 className="act1-cover-headline font-editorial">
-                    The Post-Bite Happy Dance
+                    Woh Post-Bite Happy Dance
                   </h2>
                   <p className="act1-cover-dek font-literary">
-                    Feed you something genuinely tasty and give it half a second
-                    — the shoulders start doing their own thing automatically.
+                    Kuch tasty khila do aur aadhe second mein dekhna, kandhe
+                    apne aap chal padte h.
                   </p>
                 </div>
               </div>
@@ -532,18 +533,18 @@ export default function Act1CoverAndGames() {
                   <div className="act1-portrait-sheen" aria-hidden="true" />
                 </div>
                 <p className="act1-cover-note font-handwritten">
-                  Starring Bhondu (a.k.a. Chhota Momo &amp; Noel)
+                  Starring Bhondu (Chhota Momo &amp; Noel)
                 </p>
               </div>
 
               <div className="act1-cover-col act1-cover-col--right">
                 <div className="act1-cover-line">
                   <h2 className="act1-cover-headline font-editorial">
-                    Childhood “Noel” &amp; the 1D Phase
+                    Bachpan wala “Noel” &amp; 1D Phase
                   </h2>
                   <p className="act1-cover-dek font-literary">
-                    Still not over how you went by Noel because of Harry singing
-                    “her name is Noel” on Teenage Dirtbag.
+                    Abhi tak yaad h ki Harry ke “her name is Noel” ki wajah se
+                    tune apna naam Noel rakh liya tha.
                   </p>
                 </div>
 
@@ -552,8 +553,8 @@ export default function Act1CoverAndGames() {
                     Taylor, 1D, Ariana, Pritam &amp; Cheema Y
                   </h2>
                   <p className="act1-cover-dek font-literary">
-                    Plus the dumb little songs you make up for your dogs —
-                    somehow it all lives in one chaotic, elite queue.
+                    Aur saath mein wo ajeeb cute gaane jo tu apne dogs ke liye
+                    banti h. Ek hi playlist mein sab fit h.
                   </p>
                 </div>
               </div>
@@ -608,8 +609,8 @@ export default function Act1CoverAndGames() {
       {/* Interlude — Off-Duty Frames */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Off-Duty Frames">
         <div className="ed-interlude__kicker font-meta">
-          <span>OFF-DUTY FRAMES • ARCHIVE CLIPPINGS</span>
-          <span className="ed-interlude__note">Always the cutest person in the frame.</span>
+          <span>RANDOM CLICKS</span>
+          <span className="ed-interlude__note">Har photo mein cutest tu hi lagti h.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -619,7 +620,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveSunflowers.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Sunflowers, glasses, and mid-call smiles."
+            caption="Sunflowers, chashma aur call wali smile."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archivePuffer.key}
@@ -628,7 +629,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archivePuffer.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Winter puffer, regular Tuesday energy."
+            caption="Normal winter jacket wali photo, phir bhi cute."
           />
         </div>
       </ScrollMotionSection>
@@ -655,8 +656,7 @@ export default function Act1CoverAndGames() {
               The “Bhondu Test”
             </h2>
             <p className="act1-lead font-literary act1-dropcap">
-              Four actual moments from our archive. Answer honestly — I still
-              remember all of these better than you think.
+              4 asli kisse. Sahi jawab dena, mujhe abhi tak ye sab yaad h.
             </p>
 
             <div className="act1-stat-box font-meta" aria-live="polite">
@@ -667,7 +667,7 @@ export default function Act1CoverAndGames() {
             </div>
 
             <p className="act1-margin-note font-handwritten">
-              Note: yes, the Pushkar chips incident is still on record.
+              Haan, Pushkar chips wala scene abhi bhi record pe h.
             </p>
           </aside>
 
@@ -714,7 +714,7 @@ export default function Act1CoverAndGames() {
                   {selectedOpt ? (
                     <div className="act1-reaction-slip font-literary" role="status">
                       <strong>
-                        {selectedOpt.isCorrect ? 'Verified: ' : 'Plot Twist: '}
+                        {selectedOpt.isCorrect ? 'Sahi h: ' : 'Nahi yrr: '}
                       </strong>
                       {selectedOpt.reaction}
                     </div>
@@ -731,14 +731,14 @@ export default function Act1CoverAndGames() {
                     style={{ fontSize: '1.38rem', display: 'block' }}
                   >
                     {computedScore === QUIZ_QUESTIONS.length
-                      ? 'Certified Bhondu Lore Master.'
-                      : `Final Verdict: ${computedScore}/${QUIZ_QUESTIONS.length} — Still unmistakably Bhondu.`}
+                      ? 'Sahi khel gayi Bhondu, full marks.'
+                      : `${computedScore}/${QUIZ_QUESTIONS.length} aaye, par koi na phir bhi tu hi Bhondu h.`}
                   </strong>
                   <span
                     className="font-literary"
                     style={{ fontSize: '0.94rem', color: 'var(--ink-muted, #5C444D)' }}
                   >
-                    Score recorded in your Vol. 25.12 keepsake dossier.
+                    Score last wale receipt mein save ho gaya h.
                   </span>
                 </div>
 
@@ -766,14 +766,14 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveBikeScarf.src}
             aspectRatio="3 / 4"
             objectPosition="center 24%"
-            caption="Red scarf, night bike, zero effort."
+            caption="Red scarf, raat ki bike, mast photo."
           />
           <div className="ed-interlude__copy">
-            <span className="ed-meta-label">Snapshot Break • Late Evening</span>
-            <h3 className="ed-interlude__title">Main-Character Energy Next to a Parked Bike</h3>
+            <span className="ed-meta-label">Raat ka click</span>
+            <h3 className="ed-interlude__title">Parked bike ke paas bhi poori model lag rhi h</h3>
             <p className="ed-interlude__body">
-              Before we argue about what to order next — just pausing to appreciate how you turn
-              literally any random roadside stop into a cover shot.
+              Aage order decide krne se pehle bas ye photo dekh le. Kahi bhi
+              khadi ho jaaye, badiya click aa hi jaata h tera.
             </p>
           </div>
         </div>
@@ -801,8 +801,8 @@ export default function Act1CoverAndGames() {
               “Order Kya Karein?”
             </h2>
             <p className="act1-lead font-literary" style={{ marginBottom: 0 }}>
-              Every single night’s hardest question. Pick something real below —
-              or try clicking your usual answer.
+              Roz raat ka sabse mushkil sawal. Niche se kuch sahi pick kar, ya
+              apna usual jawab click krke dekh.
             </p>
           </div>
 
@@ -907,8 +907,8 @@ export default function Act1CoverAndGames() {
               The Happy Dance Meter
             </h2>
             <p className="act1-lead font-literary" style={{ marginBottom: 0 }}>
-              Your three absolute non-negotiables. Set all three to{' '}
-              <strong>Peak Love</strong> and watch what happens.
+              Tere 3 favourite cheezein. Teeno ko{' '}
+              <strong>Peak Love</strong> pe set kar aur dekh kya hota h.
             </p>
           </div>
           <Turntable
@@ -1003,20 +1003,20 @@ export default function Act1CoverAndGames() {
             portraitReel
             posterAt={7}
             dark
-            caption="Official visual proof — zero staging, pure food joy."
+            caption="Koi acting nhi h, bilkul real reaction."
           />
           <div className="happy-dance-reel-wrap__meta">
             <span className="act1-dance-badge font-meta">
               <Film size={13} aria-hidden="true" />
-              Archive Clip • Vertical 9:16
+              Real Clip • Vertical
             </span>
             <h3 className="happy-dance-reel-wrap__title font-editorial">
-              Caught on Tape: The Post-Bite Happy Dance
+              Happy Dance ka pakka proof
             </h3>
             <p className="happy-dance-reel-wrap__note font-literary">
               {allPeakLove
-                ? 'Peak Love confirmed — press play on Exhibit B and watch the shoulders do their own thing.'
-                : 'Evidence of what happens half a second after genuinely good food hits. Press play whenever you want a smile.'}
+                ? 'Teeno full ho gaye, ab play daba aur kandhe dekh.'
+                : 'Acha khana milte hi kya hota h, seedha video dekh le.'}
             </p>
           </div>
         </ScrollMotionSection>
@@ -1032,14 +1032,14 @@ export default function Act1CoverAndGames() {
                 className="font-editorial"
                 style={{ margin: '0 0 0.25rem', fontSize: '1.72rem' }}
               >
-                There It Is — Full Happy Dance Mode.
+                Le bhai, full happy dance mode on.
               </h3>
               <p
                 className="font-literary"
                 style={{ margin: 0, fontSize: '0.96rem', color: 'var(--ink-muted, #52303D)' }}
               >
-                Coffee, mushrooms, and caramelized onion sandwich at 100%.
-                Ready for the stories behind the photos?
+                Coffee, mushrooms aur sandwich teeno 100%. Chal ab photos ke
+                peeche wali kahaniyan dekhte h.
               </p>
             </div>
 

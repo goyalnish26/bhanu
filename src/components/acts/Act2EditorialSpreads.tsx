@@ -45,99 +45,99 @@ interface CollageItem {
 const COLLAGE_ITEMS: CollageItem[] = [
   {
     id: 'dandiya',
-    title: 'Dandiya Night — Year One',
+    title: 'Dandiya Night: Year One',
     slot: MEDIA_SLOTS.dandiyaNightPhoto,
     aspectRatio: '3 / 4',
-    caption: 'Last year’s Dandiya — where we actually met properly',
-    memoryTitle: 'Behind the Lens',
+    caption: 'Pichle saal ka Dandiya, jab hum dhang se mile the',
+    memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Meeting properly at Dandiya — pretending we knew what we were doing with the sticks while mostly just looking for an excuse to keep talking all night.',
-    handwrittenTag: 'Questionable steps, ten-out-of-ten vibe.',
+      'Dandiya pe hum proper mile the. Dono sticks leke aise act kr rahe the jaise step aate hon, jabki bas baat krne ka bahaana chahiye tha.',
+    handwrittenTag: 'Steps bekaar the, par raat mast thi.',
   },
   {
     id: 'dandiya-two',
-    title: 'Dandiya Night — Year Two',
+    title: 'Dandiya Night: Year Two',
     slot: MEDIA_SLOTS.dandiyaYearTwoPhoto,
     aspectRatio: '3 / 4',
-    caption: 'This year’s Dandiya — golden canopy lights & still terrible steps',
+    caption: 'Is saal ka Dandiya, warm lights aur wahi bekaar steps',
     memoryTitle: 'Then vs Now',
     memoryNote:
-      'Same energy, way better photos, and somehow falling for you even harder under those warm lights.',
-    handwrittenTag: 'Still my favorite annual tradition.',
+      'Same energy, photos thodi zyada achhi aa gayi, aur maza bhi utna hi aaya.',
+    handwrittenTag: 'Har saal ka favourite tradition.',
   },
   {
     id: 'golgappe',
     title: 'First Date: Golgappe',
     slot: MEDIA_SLOTS.firstDateGolgappePhoto,
     aspectRatio: '4 / 5',
-    caption: 'Your actual first-date ask: golgappe',
-    memoryTitle: 'Behind the Lens',
+    caption: 'First date pe teri demand: seedha golgappe',
+    memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Most people suggest some overhyped cafe for a first date. You asked for golgappe. Watching you take extra-teekha pani super seriously was the moment I knew.',
-    handwrittenTag: 'Still undefeated as a first date.',
+      'Sab log kisi mehenge cafe ka bolte h, tune seedha golgappe maange. Extra teekha paani itna serious hoke peete dekh ke hi samajh aa gaya tha.',
+    handwrittenTag: 'Isse better first date nhi ho sakti.',
   },
   {
     id: 'bike',
-    title: "Friend's Bike Training",
+    title: "Dost ki Bike Training",
     slot: MEDIA_SLOTS.friendsBikePhoto,
     aspectRatio: '4 / 5',
-    caption: "Borrowing a friend's bike because your feet couldn't reach on mine",
-    memoryTitle: 'Behind the Lens',
+    caption: 'Dost ki bike laani padi kyunki meri pe pair nhi pahunch rahe the',
+    memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Because your feet literally refused to reach the ground on my bike, we had to commandeer a friend’s bike for training. Solid determination, mildly terrifying turns.',
-    handwrittenTag: 'Short-queen physics wins again.',
+      'Meri bike pe tere pair zameen tak pahunchne ko hi ready nhi the. Isliye dost ki bike mangwa ke training karwai, aur turns toh puch hi mat.',
+    handwrittenTag: 'Height issues wins again.',
   },
   {
     id: 'bike-helmets',
     title: 'Helmet Squad',
     slot: MEDIA_SLOTS.bikeHelmetsPhoto,
     aspectRatio: '4 / 5',
-    caption: 'Same day, full safety gear, zero seriousness',
-    memoryTitle: 'Behind the Lens',
+    caption: 'Usi din ki photo, full helmet, zero seriousness',
+    memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Two helmets, one bike, and grinning way too hard for a regular afternoon practice session.',
-    handwrittenTag: 'Certified menace on two wheels.',
+      'Do helmets, ek bike, aur normal practice mein bhi itna zyada hans rahe the hum.',
+    handwrittenTag: 'Road pe khatra.',
   },
   {
     id: 'tasm2',
     title: 'TASM 2 Movie Day',
     slot: MEDIA_SLOTS.tasm2MoviePhoto,
     aspectRatio: '3 / 4',
-    caption: 'Right beside the movie stub — green plushie on duty',
-    memoryTitle: 'Behind the Lens',
+    caption: 'Ticket ke bagal wali photo, green plushie ke saath',
+    memoryTitle: 'Scene kya tha',
     memoryNote:
-      'The pre-official movie day that ended up being way more memorable than the actual plot of Spider-Man.',
-    handwrittenTag: 'Core memory saved.',
+      'Movie ka plot kisiko yaad nhi, par ye din abhi tak yaad h.',
+    handwrittenTag: 'Permanent yaad.',
   },
 ];
 
 const TASTING_SCORECARD = [
-  { label: 'Taste', value: 'Sweet, rich, properly caramelized' },
-  { label: 'Crunch', value: 'Audible from across the room' },
-  { label: 'Patience', value: 'Somehow 100% locked in at the stove' },
-  { label: 'Final Rating', value: 'Easy 5 / 5 — Instant Happy Dance' },
+  { label: 'Taste', value: 'Sweet, rich, bilkul sahi caramelized' },
+  { label: 'Crunch', value: 'Doosre room se bhi awaaz aati h' },
+  { label: 'Patience', value: 'Stove pe khade hoke poora focus' },
+  { label: 'Final Rating', value: 'Seedha 5 / 5, happy dance pakka' },
 ];
 
 const SANDWICH_STEPS = [
   {
     step: 'Step 01',
     detail:
-      'Slice the onions thin and actually take your time browning them in butter until they’re soft, sweet, and golden.',
+      'Pyaz patle kaat ke butter mein aaram se brown kar jab tak soft aur golden na ho jaayein.',
   },
   {
     step: 'Step 02',
     detail:
-      'Toast two thick slices until they have a real crunch — no soggy middle allowed.',
+      'Do mote bread slices mast crisp toast kar, bilkul soggy nhi hone chahiye.',
   },
   {
     step: 'Step 03',
     detail:
-      'Stack the caramelized onions with warm melted cheese, black pepper, and whatever secret instinct Chef Bhondu uses.',
+      'Upar se caramelized onions, melted cheese, black pepper aur jo bhi secret tadka tu daalti h.',
   },
   {
     step: 'Step 04',
     detail:
-      'Take one bite and wait two seconds for the involuntary happy dance.',
+      'Ek bite le aur 2 second ruk, apne aap happy dance shuru ho jayega.',
   },
 ];
 
@@ -402,12 +402,12 @@ export default function Act2EditorialSpreads() {
   const handleCommentarySwitch = (mode: CommentaryMode) => {
     setCommentaryMode(mode);
     if (mode === 'reality') {
-      showToast('Director’s Reality Mode: zero filter.');
+      showToast('Asli scene on h.');
     }
   };
 
   const handleEnterAct3 = () => {
-    showToast('Dimming the studio lights for Act III...');
+    showToast('Lights kam ho rahi h, Act III chalte h…');
     setCurrentAct(3);
   };
 
@@ -430,9 +430,9 @@ export default function Act2EditorialSpreads() {
               Before We Were Actually &ldquo;Us&rdquo;
             </h1>
             <p className="spread-hero-deck">
-              Looking back, it&apos;s honestly funny how many random moments lined up before either
-              of us admitted what was going on — a blindfolded game, drunk chips in Pushkar, a
-              borrowed bike, and the best onion sandwich ever made.
+              Peeche mud k dekho toh bada funny lagta h ki official hone se pehle
+              kitne random scenes ho gaye the. Blindfold game, Pushkar ke chips,
+              dost ki bike, aur tera wo onion sandwich.
             </p>
           </div>
           <div className="spread-hero__figure" title="Hover or use arrow keys to riffle through the cards">
@@ -464,7 +464,7 @@ export default function Act2EditorialSpreads() {
               The AIESEC Blindfold Moment
             </h2>
             <p className="spread-section-sub">
-              Proof that we were standing right next to each other way before you even knew who I was.
+              Is baat ka proof ki hum tabse saath khade the jab tu mujhe dhang se jaanti bhi nhi thi.
             </p>
           </div>
           <Loupe
@@ -530,24 +530,23 @@ export default function Act2EditorialSpreads() {
                 {commentaryMode === 'vogue' ? (
                   <div>
                     <blockquote className="commentary-vogue-quote">
-                      &ldquo;Two people crossing paths during AIESEC onboarding before either of us
-                      knew how big a deal it would turn out to be.&rdquo;
+                      &ldquo;AIESEC onboarding ke beech hi hum takra gaye the, tab dono ko bilkul
+                      andaaza nhi tha ki aage kya hone wala h.&rdquo;
                     </blockquote>
                     <p className="commentary-vogue-copy editorial-dropcap">
-                      Shot right in the middle of AIESEC onboarding chaos — looking back at this
-                      clip now feels surreal knowing everything that came right after it.
+                      Onboarding ke shor ke beech ka clip h. Ab wapas dekho toh ajeeb sa achha lagta
+                      h ki sab kuch wahi se shuru hua tha.
                     </p>
                   </div>
                 ) : (
                   <div className="commentary-reality">
-                    <span className="ed-meta-label">What Actually Happened</span>
+                    <span className="ed-meta-label">Asli Scene</span>
                     <p className="commentary-reality-note">
-                      &ldquo;Wait… THAT WAS YOU?!&rdquo; — You literally played the blindfolded
-                      onboarding game right next to me and didn&apos;t even realize it was me until
-                      way later.
+                      &ldquo;Ruk… wo tu tha?!&rdquo; Mere bilkul bagal mein aankh band krke game
+                      khel rhi thi aur tujhe bahut time baad pata chala ki wo main tha.
                     </p>
                     <p className="commentary-reality-footnote">
-                      Zero detective instincts. Truly classic Bhondu energy from day zero.
+                      Detective skills bilkul nil h Bhondu ke.
                     </p>
                   </div>
                 )}
@@ -561,15 +560,15 @@ export default function Act2EditorialSpreads() {
                 <span className="ed-meta-label">Pool Party • Memory Wipe</span>
               </div>
               <h3 className="pushkar-headline">
-                Man Eats Chips Out of Her Hand While Drunk, Forgets Everything Next Day
+                Pushkar pool party mein talli hoke haath se chips khaaye, agle din sab bhool gaya
               </h3>
               <p className="pushkar-copy">
-                Pushkar pool party incident: I was completely tipsy, casually eating chips straight
-                out of Bhondu&apos;s hand like it was the most normal thing in the world — and then
-                totally forgot it happened. Meanwhile you just stood there letting me rob your snacks.
+                Scene ye tha ki main poora talli tha aur aaram se tere haath se chips khaaye ja
+                raha tha jaise roz ka kaam ho. Aur agle din mujhe kuch yaad hi nhi tha. Tu bhi
+                bas khadi hoke mujhe apne snacks khatam krne de rhi thi.
               </p>
               <span className="pushkar-scribble">
-                Still owe you an entire jumbo packet of chips for that one.
+                Is baat pe ek bada wala chips ka packet abhi bhi udhaar h tera.
               </span>
             </aside>
           </div>
@@ -580,7 +579,7 @@ export default function Act2EditorialSpreads() {
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and Concert Snapshots">
         <div className="ed-interlude__kicker font-meta">
           <span>BETWEEN CHAPTERS • NIGHT OUT</span>
-          <span className="ed-interlude__note">Equal parts pout &amp; chaos.</span>
+          <span className="ed-interlude__note">Thoda pout, thoda chaos.</span>
         </div>
         <div className="ed-interlude--mix">
           <PlaceholderSlot
@@ -826,8 +825,7 @@ export default function Act2EditorialSpreads() {
             Chef Bhondu
           </h2>
           <p className="spread-section-sub">
-            A completely biased, 100% honest review of your cooking — especially that onion
-            sandwich.
+            Ekdam biased aur 100% honest review teri cooking ka, khaaskar wo onion sandwich.
           </p>
         </div>
 
@@ -859,10 +857,9 @@ export default function Act2EditorialSpreads() {
               Your 5/5 Caramelized Onion Sandwich
             </h3>
             <p className="chef-prose editorial-dropcap">
-              Forget fancy restaurant plates. Nothing beats watching you properly lock in at the
-              stove and turn simple onions into something golden, sweet, and ridiculously good
-              between crisp toasted bread. Easy 5/5 every single time — plus an automatic happy
-              dance right after the first bite.
+              Bade restaurants side mein rakho. Jab tu stove pe khade hoke aaram se pyaz golden
+              karti h na, aur unko crisp toast ke beech daal ke laati h, uska koi muqabla nhi.
+              Seedha 5/5 har baar. Aur pehli bite ke baad happy dance alag se.
             </p>
 
             <div className="tasting-scorecard" role="table" aria-label="Tasting Scorecard">
@@ -905,14 +902,14 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveDigicam.src}
             aspectRatio="4 / 3"
             objectPosition="center 25%"
-            caption="Flash digicam selfie — officially the It Couple frame."
+            caption="Digicam flash selfie, proper It Couple wali photo."
           />
           <div className="ed-interlude__copy">
-            <span className="ed-meta-label">Flash Frame • Zero Retakes</span>
-            <h3 className="ed-interlude__title">The &ldquo;It Couple&rdquo; Digicam Shot</h3>
+            <span className="ed-meta-label">Flash click, no retakes</span>
+            <h3 className="ed-interlude__title">Wo “It Couple” wali digicam photo</h3>
             <p className="ed-interlude__body">
-              Hard flash, blue wall, grain turned all the way up — somehow the most effortlessly
-              editorial photo we&apos;ve ever taken.
+              Hard flash, blue deewar, thoda grain. Pata nhi kaise, par ye abhi tak ki sabse
+              mast photo h hamari.
             </p>
           </div>
         </div>
@@ -930,7 +927,7 @@ export default function Act2EditorialSpreads() {
             Smriti Van &amp; Rainy-Day Chaos
           </h2>
           <p className="spread-section-sub">
-            One oversized raincoat, a pink polka-dot umbrella, and zero dry shoes.
+            Ek bada sa raincoat, ek pink polka-dot umbrella, aur geele joote.
           </p>
         </div>
 
@@ -942,7 +939,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanUmbrella.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Pink umbrella duty on the wet wooden bridge."
+            caption="Pink umbrella duty, bridge pe poori baarish mein."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPark.key}
@@ -951,7 +948,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPark.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Smriti Van canopy — pretending I wasn’t bending down."
+            caption="Smriti Van wali photo, jisme mujhe poora jhukna pada."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPeek.key}
@@ -960,7 +957,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPeek.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Peak raincoat teamwork, zero personal space."
+            caption="Raincoat ke peeche se peek krna zaroori tha."
           />
         </div>
       </ScrollMotionSection>
@@ -970,13 +967,13 @@ export default function Act2EditorialSpreads() {
          =================================================================== */}
       <footer ref={footerRef} className="act-transition-footer act-transition-footer--scroll">
         <h3 className="act-transition-heading">
-          Okay, Jokes Aside — Let&apos;s Turn the Lights Low.
+          Chal ab masti band, thodi lights kam karte h.
         </h3>
         <p className="act-transition-sub">
-          Moving from all our chaos into the quieter, softer evenings I never want to forget.
+          Saari masti ke baad ab wo shaant, pyari shaamein jo kabhi bhoolni nhi h.
         </p>
         <button type="button" className="act-cta-btn" onClick={handleEnterAct3}>
-          Dim the Lights — Enter Act III
+          Lights kam kr, Act III chalte h
           <ArrowRight size={15} />
         </button>
       </footer>

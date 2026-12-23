@@ -198,7 +198,7 @@ export default function Act4BirthdayRoom() {
       typeof navigator.mediaDevices.getUserMedia !== 'function'
     ) {
       setMicStatus('unsupported');
-      showToast('Microphone unavailable here — use the wish button below.');
+      showToast('Mic nhi chal rha yaha, niche wala button daba de.');
       return;
     }
 
@@ -635,8 +635,8 @@ export default function Act4BirthdayRoom() {
 
           <p className="act4-cake-caption font-handwritten">
             {blownOut
-              ? 'Five wisps of smoke rising — wish officially registered.'
-              : 'Five candles burning bright for Vol. 25.12.'}
+              ? '5 candles bujh gayi, teri wish lock ho gayi h.'
+              : 'Vol. 25.12 ke liye 5 candles jal rahi h.'}
           </p>
         </div>
 
@@ -645,12 +645,11 @@ export default function Act4BirthdayRoom() {
           {!blownOut ? (
             <>
               <h2 className="act4-wish-title font-editorial">
-                Blow Out Your Candles
+                Candles phoonk de ab
               </h2>
               <p className="act4-wish-desc font-literary">
-                Turn on your mic and blow steadily toward the laptop — once the
-                bar crosses the mark, the candles go out. Or just tap the wish
-                button below.
+                Mic on kar aur laptop ki taraf phoonk maar. Bar mark cross krte hi
+                candles bujh jayengi. Ya seedha niche wala button daba de.
               </p>
 
               {/* Minimal Hairline Breath Meter */}
@@ -753,8 +752,8 @@ export default function Act4BirthdayRoom() {
                 Happy Birthday, Bhondu.
               </h2>
               <p className="act4-wish-desc font-literary">
-                Candles are out and your wish is locked in. One last stop left —
-                Feb 11 and your keepsake receipt.
+                Candles bujh gayi aur wish lock ho gayi. Bas ek last page bacha h,
+                Feb 11 aur tera receipt.
               </p>
 
               <div className="act4-pop-pills" aria-hidden="true">
@@ -773,8 +772,7 @@ export default function Act4BirthdayRoom() {
               </div>
 
               <p className="act4-celebration__note font-handwritten">
-                &ldquo;Extra-spicy chutney, endless coffee, and the happiest
-                year ahead.&rdquo;
+                &ldquo;Extra spicy chutney, endless coffee aur sabse happy saal tera.&rdquo;
               </p>
 
               <div className="act4-celebration__actions">
@@ -820,18 +818,17 @@ export default function Act4BirthdayRoom() {
           aspectRatio="3 / 4"
           objectPosition="center 22%"
           dark
-          caption="Pink heart balloons, a bouquet, and full main-character energy."
+          caption="Pink heart balloons, bouquet aur poori smile."
         />
         <div className="act4-portrait-strip__copy">
           <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
-            Birthday Room Print • Vol. 25.12
+            Birthday Photo • Vol. 25.12
           </span>
           <h3 className="font-editorial" style={{ margin: 0, fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)', color: '#FBF5EE' }}>
-            Always Save the Flowers &amp; Balloons Frame
+            Ye flowers &amp; balloons wali photo hamesha save rahegi
           </h3>
           <p className="font-literary" style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.72, color: 'rgba(251, 245, 238, 0.82)', maxWidth: '48ch' }}>
-            If there is one picture that sums up how happy you deserve to feel every single
-            December 25 — it&apos;s literally this one.
+            Tu har December 25 ko aisi hi khush rahe, bas itni si wish h meri.
           </p>
         </div>
       </ScrollMotionSection>
@@ -839,8 +836,8 @@ export default function Act4BirthdayRoom() {
       {/* Editorial Party Mirror Strip */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Festive Celebration Trio">
         <div className="ed-interlude__kicker font-meta">
-          <span>PARTY ROLL • MIRROR CHECKS</span>
-          <span className="ed-interlude__note">Always celebrating right next to you.</span>
+          <span>PARTY PHOTOS • MIRROR CHECKS</span>
+          <span className="ed-interlude__note">Hamesha tere bagal mein hi celebrate krna h.</span>
         </div>
         <div className="ed-interlude--trio">
           <PlaceholderSlot
@@ -851,7 +848,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="3 / 4"
             objectPosition="center 20%"
             dark
-            caption="Right where you belong."
+            caption="Bas yahin sabse sahi lagti h tu."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveMirror1.key}
@@ -861,7 +858,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="4 / 3"
             objectPosition="center 24%"
             dark
-            caption="Mirror selfie — mid-laugh."
+            caption="Mirror selfie, beech mein hans rhi h."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveMirror2.key}
@@ -871,7 +868,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="4 / 3"
             objectPosition="center 24%"
             dark
-            caption="Mirror selfie — cheeky take two."
+            caption="Mirror selfie, ek aur take."
           />
         </div>
       </ScrollMotionSection>

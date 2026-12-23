@@ -32,37 +32,37 @@ interface OpenWhenEnvelope {
 const ENVELOPES: OpenWhenEnvelope[] = [
   {
     id: 'sad-overthinking',
-    title: "Open When You're Sad or Overthinking",
+    title: "Open When Tu Sad ya Overthink kr rhi ho",
     sealLabel: 'B',
     body: [
-      'Hey Bhondu. Whatever is spinning in your head right now, pause for a second, drop your shoulders, and just breathe.',
-      'You never have to figure everything out in one night, and you definitely don’t have to carry heavy stuff alone. Even on rough days, you are still safe, still deeply loved, and still my favorite person in every single room.',
+      'Oye Bhondu. Jo bhi dimaag mein ghoom rha h abhi, ek second ruk, shoulders neeche kar aur aaram se saans le.',
+      'Har cheez ek hi raat mein solve krne ki zaroorat nhi hoti, aur akele sab sambhaalne ki bhi nhi. Bura din ho tab bhi yaad rakhna ki main hamesha saath hoon.',
     ],
     gentleReminder:
-      'Also, quick check on your hands right now — please stop scratching your nails or peeling the skin beside your nails when you’re feeling low or stressed, okay? Put your hands down, grab a warm drink, and be gentle with yourself.',
+      'Aur haan, apne haath check kar abhi. Low ya stressed feel krte time nails ya side wali skin mat nochna ok? Haath neeche rakh, kuch garam pi le aur thoda chill kar.',
     hasVoiceNote: true,
-    signoff: 'Always right here with you.',
+    signoff: 'Hamesha yahin hoon tere saath.',
   },
   {
     id: 'miss-me',
-    title: 'Open When You Miss Me',
+    title: 'Open When Tu Mujhe Miss kr rhi ho',
     sealLabel: 'M',
     body: [
-      'If I’m not right next to you right now, close your eyes for five seconds and picture that bike ride after the play — cold air, one shared earphone between us, and everything feeling completely still.',
-      'Put on "OK Jaanu" or "Night Changes", order steamed momos with extra spicy chutney, and text me.',
+      'Agar main abhi saamne nhi hoon toh 5 second aankhein band krke play ke baad wali bike ride yaad kar. Thandi hawa, ek shared earphone aur poori shaanti.',
+      '"OK Jaanu" ya "Night Changes" chala le, extra spicy momos order kar aur seedha text krde mujhe.',
     ],
-    memoryCue: 'Shared earphones, warm chai, and zero real distance.',
-    signoff: 'Text me whenever you read this — even if it’s 2 AM.',
+    memoryCue: 'Ek shared earphone, garam chai aur koi doori nhi.',
+    signoff: 'Jab bhi ye padhe message kr dena, bhale hi raat ke 2 baje hon.',
   },
   {
     id: 'need-reminder',
-    title: 'Open When You Need a Reminder',
+    title: 'Open When Tujhe ek Reminder chahiye ho',
     sealLabel: '25',
     body: [
-      'In case you ever forget: you turn ordinary evenings — golgappe stalls, borrowed bike practice, sitting on a pillar by Jal Mahal, caramelized onions on a random Tuesday — into my favorite memories.',
-      'From making dumb little songs for your dogs to sticking your arms out as Chhota Momo, every single version of you has my whole heart.',
+      'Agar kabhi bhool jaaye toh sun. Tu bilkul normal si shaamon ko bhi, chahe golgappe ho, bike practice ho, Jal Mahal wala pillar ya Tuesday ko banaya sandwich, meri favourite yaad bana deti h.',
+      'Dogs ke liye ajeeb cute gaane banana ho ya haath phaila ke Chhota Momo banna, teri har side mujhe bht pasand h.',
     ],
-    signoff: 'Never doubt how much you mean to me, Bhondu.',
+    signoff: 'Kabhi doubt mat krna ki tu kitni important h mere liye, Bhondu.',
   },
 ];
 
@@ -112,7 +112,7 @@ export default function Act3RomanticShift() {
   };
 
   const handleEnterAct4 = () => {
-    showToast('Stepping into The Birthday Room...');
+    showToast('Birthday Room chalte h…');
     setCurrentAct(4);
   };
 
@@ -151,9 +151,8 @@ export default function Act3RomanticShift() {
               ))}
             </h1>
             <p className="spread-hero-deck act3-hero-deck-reveal">
-              After all the jokes, the bike practice, and the chaos, there were a few quiet
-              evenings — golden hour light, winter air over dark water — that I&apos;m never going
-              to forget.
+              Itni masti, bike practice aur chaos ke baad kuch shaant shaamein bhi thi.
+              Golden hour wali light, paani ke paas thandi hawa, jo kabhi bhoolni nhi h.
             </p>
           </header>
         </div>
@@ -170,7 +169,7 @@ export default function Act3RomanticShift() {
           src={MEDIA_SLOTS.herEyesBanner.src}
           aspectRatio="16 / 9"
           dark
-          caption="Golden hour, quiet light — the exact reason this entire Act exists."
+          caption="Golden hour, soft light. Ye aankhein dekh k hi ye poora page banaya h."
         />
         <div className="eyes-replay-bar">
           <button
@@ -194,8 +193,8 @@ export default function Act3RomanticShift() {
       {/* Interlude — Golden Night Diptych */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Favorite Festive Evening Frames">
         <div className="ed-interlude__kicker font-meta">
-          <span>EVENING ARCHIVE • FAVORITE ROLL</span>
-          <span className="ed-interlude__note">Still my favorite photo of us, easily.</span>
+          <span>EVENING PHOTOS • FAVOURITES</span>
+          <span className="ed-interlude__note">Sach mein meri sabse favourite photo h hamari.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -206,7 +205,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="My actual favorite photo of us."
+            caption="Meri asli favourite photo of us."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveClose.key}
@@ -216,7 +215,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="That quiet look up right in the middle of the crowd."
+            caption="Poori bheed ke beech bhi tera wo upar dekhna."
           />
         </div>
       </ScrollMotionSection>
@@ -237,7 +236,7 @@ export default function Act3RomanticShift() {
             Winter Evening at Jal Mahal
           </h2>
           <p className="spread-section-sub">
-            Sitting up on a pillar as darkness set in — cold air, quiet water, zero rush.
+            Andhera ho raha tha, hum pillar pe baithe the, thandi hawa aur bilkul koi jaldi nhi thi.
           </p>
         </div>
 
@@ -263,19 +262,19 @@ export default function Act3RomanticShift() {
 
           <div className="jalmahal-prose-col">
             <h3 className="jalmahal-title">
-              Sitting Up on That Pillar Near Jal Mahal as It Got Dark
+              Jal Mahal ke paas us pillar pe andhera hone tak baithe rehna
             </h3>
             <p className="jalmahal-body editorial-dropcap">
-              There was something ridiculously peaceful about sitting up on a pillar near Jal Mahal
-              on that cold winter evening while darkness slowly settled over the water. Nobody
-              rushing anywhere, just talking about everything and nothing.
+              Bht alag si shaanti thi us shaam. Thandi hawa chal rhi thi, paani pe andhera ho
+              raha tha, aur hum dono aaram se pillar pe baith ke faltu aur kaam ki saari baatein
+              kr rahe the.
             </p>
             <p className="jalmahal-body">
-              No big dramatic speeches needed — just freezing hands, quiet lake lights, and feeling
-              completely at home sitting next to you.
+              Koi bada speech nhi, koi drama nhi. Bas thande haath, jheel ki lights, aur tere
+              bagal mein baith ke sab sahi lagna.
             </p>
             <p className="jalmahal-margin-line">
-              &ldquo;Honestly one of the calmest evenings I&apos;ve ever had.&rdquo;
+              &ldquo;Sach mein meri abhi tak ki sabse calm shaam thi.&rdquo;
             </p>
           </div>
         </div>
@@ -297,17 +296,16 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Udaipur — calm water, soft hills, effortless frame."
+            caption="Udaipur, shaant paani aur pahad. Mast click h."
           />
           <div className="udaipur-postcard__copy">
-            <span className="ed-meta-label">Postcard from Udaipur</span>
+            <span className="ed-meta-label">Udaipur se</span>
             <h2 id="spread-udaipur-title" className="udaipur-postcard__title">
-              Still Water, Hills &amp; You Looking Right at Home
+              Shaant paani, pahad aur tu
             </h2>
             <p className="udaipur-postcard__body">
-              Not Jal Mahal — that photo has its own frame waiting right above. This one is pure
-              Udaipur calm: sandstone parapet, mist over the water, and the easiest magazine shot on
-              the entire roll.
+              Ye Jal Mahal nhi h, uski photo upar wale frame mein aayegi. Ye Udaipur wali photo
+              h, aur sach batau toh bina kisi effort ke sabse sundar click h ye.
             </p>
           </div>
         </div>
@@ -324,7 +322,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="Petal walkway under warm fairy lights."
+            caption="Phoolon wala raasta aur fairy lights."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveNightOut.key}
@@ -334,7 +332,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="All dressed up — zero chill, full stare."
+            caption="Dressed up night out, nazrein hi nhi hat rahi thin."
           />
         </div>
       </ScrollMotionSection>
@@ -356,7 +354,7 @@ export default function Act3RomanticShift() {
               Open When You Need Me
             </h2>
             <p className="spread-section-sub">
-              Three notes kept here whenever you want to read them ({stats.envelopesOpened.length}/3
+              3 notes yaha rakhe h, jab bhi mann kare khol k padh lena ({stats.envelopesOpened.length}/3
               opened).
             </p>
           </div>
@@ -454,13 +452,13 @@ export default function Act3RomanticShift() {
          =================================================================== */}
       <footer ref={footerRef} className="act-transition-footer act-transition-footer--scroll">
         <h3 className="act-transition-heading">
-          Okay — Birthday Cake Time.
+          Chal ab cake kaatne ka time.
         </h3>
         <p className="act-transition-sub">
-          Come into the Birthday Room, make a proper wish, and blow out your candles.
+          Birthday room mein aa ja, ek achhi si wish maang aur candles phoonk de.
         </p>
         <button type="button" className="act-cta-btn" onClick={handleEnterAct4}>
-          Enter Act IV — The Birthday Room
+          Act IV: Birthday Room chalte h
           <ArrowRight size={15} />
         </button>
       </footer>

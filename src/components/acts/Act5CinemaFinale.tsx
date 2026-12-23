@@ -100,7 +100,7 @@ export default function Act5CinemaFinale() {
       togglePlay();
     } else {
       setActiveTrack('ok-jaanu', true);
-      showToast('Cued "OK Jaanu" — Shared Earphones memory unfolded.');
+      showToast('"OK Jaanu" laga diya, neeche wala yaad padh.');
     }
   };
 
@@ -356,9 +356,9 @@ export default function Act5CinemaFinale() {
               February 11 &amp; Your Keepsake
             </h1>
             <p className="act45-subtitle font-literary">
-              Both &ldquo;OK Jaanu&rdquo; chapters together in one place — shared earphones on
-              that bike ride, then stopping the car on Feb 11 with a bouquet and you in that saree.
-              Plus one final letter and your receipt to save.
+              Dono &ldquo;OK Jaanu&rdquo; wale moments ek hi jagah rakhe h. Play ke baad bike pe
+              shared earphones, aur Feb 11 ko gaadi rok k bouquet dena jab tu us saree mein thi.
+              Saath mein last note aur save krne ke liye tera receipt.
             </p>
           </div>
           <Phosphor
@@ -388,7 +388,7 @@ export default function Act5CinemaFinale() {
               className="ed-btn ed-btn--ghost act5-cinema__cue-btn"
               onClick={() => {
                 setActiveTrack('ok-jaanu', true);
-                showToast('Queued "OK Jaanu Title Track" on the Turntable.');
+                showToast('"OK Jaanu" chala diya turntable pe.');
               }}
             >
               <Disc3 size={14} aria-hidden="true" />
@@ -413,12 +413,11 @@ export default function Act5CinemaFinale() {
                 Feature Screening &bull; 9:16 Portrait Print
               </span>
               <h2 className="act5-cinema-playbill__title font-editorial">
-                Stopping the Car, One Knee &amp; That Saree
+                Gaadi rok k, bouquet leke, aur tu us saree mein
               </h2>
               <p className="act5-cinema-playbill__body font-literary">
-                Since the real clip was shot vertically, we gave it a proper portrait theater plate
-                instead of chopping the frame. Press play and cue &ldquo;OK Jaanu&rdquo; whenever
-                you want the full Feb 11 feeling back.
+                Video portrait mein tha isliye poora frame seedha rakha h, kuch kaata nhi.
+                &ldquo;OK Jaanu&rdquo; chala k dekh lena jab bhi Feb 11 wapas jeena ho.
               </p>
 
               <div className="act5-cinema-playbill__meta font-meta">
@@ -458,7 +457,7 @@ export default function Act5CinemaFinale() {
               Shared Earphones &amp; &ldquo;OK Jaanu&rdquo;
             </h2>
             <p className="spread-section-sub">
-              The bike ride back from that play — tap the earphones or play the song below.
+              Play ke baad wapas aate time wali ride. Earphones tap kr ya niche se gaana chala le.
             </p>
           </div>
 
@@ -561,32 +560,30 @@ export default function Act5CinemaFinale() {
                 <div className="earphones-memory-sealed">
                   <Headphones size={24} style={{ color: 'var(--accent-rose)' }} />
                   <p>
-                    &ldquo;Coming back on the bike from that play, sharing one wire while &lsquo;OK
-                    Jaanu&rsquo; played between us…&rdquo;
+                    &ldquo;Play ke baad bike pe wapas aate time, ek wire dono ne lagaya tha aur
+                    &lsquo;OK Jaanu&rsquo; chal rha tha…&rdquo;
                   </p>
                   <button type="button" className="earphones-cue-btn" onClick={handleEarphoneCue}>
                     <Headphones size={14} />
-                    Read This Memory
+                    Ye wala yaad padh
                   </button>
                 </div>
               ) : (
                 <div className="earphones-memory-open">
                   <blockquote className="earphones-quote">
-                    &ldquo;That eye contact while &lsquo;OK Jaanu&rsquo; was playing between us —
-                    proper love-at-first-sight feeling where neither of us even needed to say a
-                    word.&rdquo;
+                    &ldquo;Jab &lsquo;OK Jaanu&rsquo; chal rha tha aur humne ek dusre ko dekha,
+                    bas wahi pe sab samajh aa gaya tha. Kuch bolne ki zaroorat hi nhi padi.&rdquo;
                   </blockquote>
                   <p className="earphones-prose editorial-dropcap">
-                    Heading back on the bike after the play with one earphone tucked in each ear and
-                    the night breeze hitting our faces, everything around us suddenly went quiet. Then
-                    we looked at each other — and I swear I knew right there.
+                    Play ke baad bike pe wapas aa rahe the, ek earphone tere kaan mein ek mere
+                    mein, aur thandi hawa lag rhi thi. Aas paas sab shaant sa ho gaya tha aur jab
+                    humne ek dusre ko dekha, mujhe us din pakka lag gaya tha.
                   </p>
                   <p className="earphones-prose">
-                    Every time those opening notes of &ldquo;OK Jaanu&rdquo; come on, I&apos;m right
-                    back on that ride with you.
+                    Aaj bhi &ldquo;OK Jaanu&rdquo; ki starting bajti h toh wahi ride yaad aa jaati h.
                   </p>
                   <p className="earphones-handnote">
-                    — Still my favorite song in the world, easily.
+                    — Abhi tak mera sabse favourite gaana h ye.
                   </p>
                 </div>
               )}
@@ -616,12 +613,10 @@ export default function Act5CinemaFinale() {
             </h2>
 
             <p className="act5-letter__lead font-literary">
-              From an AIESEC blindfold game where you had zero clue it was me,
-              drunk chips in Pushkar, golgappe on our first date, borrowed-bike
-              practice, sitting on a pillar near Jal Mahal as it got dark,
-              shared earphones with &ldquo;OK Jaanu&rdquo;, and Feb 11 with a
-              bouquet by the car — every single one of those moments is mine to
-              keep because of you.
+              AIESEC wala blindfold game jisme tujhe bilkul idea nhi tha ki wo main tha, Pushkar
+              ke chips, first date pe golgappe, dost ki bike pe practice, Jal Mahal ke paas pillar
+              pe baithna, shared earphones pe &ldquo;OK Jaanu&rdquo;, aur Feb 11 ko gaadi ke paas
+              bouquet. Ye sab yaadein mere liye bht special h, sirf tere wajah se.
             </p>
 
             <div className="act5-letter__placeholder">
@@ -744,18 +739,18 @@ export default function Act5CinemaFinale() {
             aspectRatio="3 / 4"
             objectPosition="center 26%"
             dark
-            caption="Wavy green mirror — signing off Vol. 25.12."
+            caption="Green mirror selfie, Vol. 25.12 yahin close karte h."
           />
           <div className="ed-interlude__copy">
             <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
-              End Frame &bull; See You in Vol. 26
+              Last Frame • Milte h Vol. 26 mein
             </span>
             <h2 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
-              More Unplanned Photos Coming All Year
+              Aur bhi bht saari random photos aani baaki h
             </h2>
             <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
-              The rest of the roll is already tucked between the chapters above — right where every
-              memory actually belongs. Save your receipt, keep smiling, Happy Birthday Bhondu.
+              Baaki saari photos upar chapters ke beech mein daal di h, jaha unki sahi jagah thi.
+              Apna receipt save kr lena, aur hamesha khush reh. Happy Birthday Bhondu.
             </p>
           </div>
         </ScrollMotionSection>
