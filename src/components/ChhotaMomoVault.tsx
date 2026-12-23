@@ -97,7 +97,7 @@ export default function ChhotaMomoVault() {
             kind="image"
             label={MEDIA_SLOTS.vaultGoofyFaceOne.label}
             src={MEDIA_SLOTS.vaultGoofyFaceOne.src}
-            aspectRatio="4 / 5"
+            aspectRatio="3 / 4"
             objectPosition="center 22%"
             caption="Midori wale hi din ki ek aur, thodi less normal."
           />
@@ -121,15 +121,6 @@ export default function ChhotaMomoVault() {
               aspectRatio="3 / 4"
               objectPosition="center 25%"
               caption='Mere ghar side tezz baarish, bike p ghummi ghummi aur beech road p dance 🤌🤌 phir baarish ruki toh future kids k liye seedha video: "hi kids this is your parents".'
-            />
-          </div>
-
-          <div className="momo-vault-grid__wide">
-            <PlaceholderSlot
-              slotKey="vaultDoggoSong"
-              kind="audio"
-              label={MEDIA_SLOTS.vaultDoggoSong.label}
-              caption="Jo cute ajeeb se gaane tu apne dogs ke liye banati h."
             />
           </div>
         </div>

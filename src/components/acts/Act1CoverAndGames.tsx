@@ -555,7 +555,7 @@ export default function Act1CoverAndGames() {
                   </h2>
                   <p className="act1-cover-dek font-literary">
                     Aur saath mein wo ajeeb cute gaane jo tu apne dogs ke liye
-                    banti h. Ek hi playlist mein sab fit h.
+                    banati h. Ek hi playlist mein sab fit h.
                   </p>
                 </div>
               </div>
@@ -1004,7 +1004,6 @@ export default function Act1CoverAndGames() {
             portraitReel
             posterAt={7}
             dark
-            caption="I just love it when you do this little dance whenever you eat something yummmm 😭🤌"
           />
           <div className="happy-dance-reel-wrap__meta">
             <span className="act1-dance-badge font-meta">

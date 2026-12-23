@@ -89,6 +89,7 @@ export class AsciiRenderer {
   private readonly emptyVao: WebGLVertexArrayObject;
   private readonly pointVao: WebGLVertexArrayObject;
   private readonly pointBuffer: WebGLBuffer;
+  private disposed = false;
 
   private constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -132,7 +133,13 @@ export class AsciiRenderer {
     if (!gl) return null;
     const cells = buildProgram(gl, CELL_VERTEX, CELL_FRAGMENT);
     const points = buildProgram(gl, POINT_VERTEX, POINT_FRAGMENT);
-    return cells && points ? new AsciiRenderer(canvas, gl, cells, points) : null;
+    if (!cells || !points) {
+      if (cells) gl.deleteProgram(cells);
+      if (points) gl.deleteProgram(points);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return null;
+    }
+    return new AsciiRenderer(canvas, gl, cells, points);
   }
 
   /** Matches the canvas to its on-screen size. Returns false when nothing changed. */
@@ -245,6 +252,21 @@ export class AsciiRenderer {
     gl.bufferData(gl.ARRAY_BUFFER, points, gl.DYNAMIC_DRAW, 0, count * 5);
     gl.enable(gl.BLEND);
     gl.drawArrays(gl.POINTS, 0, count);
+  }
+
+  /** Releases GPU resources and asks the browser to reclaim the WebGL2 context. */
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    const { gl } = this;
+    for (const texture of this.textures) gl.deleteTexture(texture);
+    gl.deleteVertexArray(this.emptyVao);
+    gl.deleteVertexArray(this.pointVao);
+    gl.deleteBuffer(this.pointBuffer);
+    gl.deleteProgram(this.cellProgram);
+    gl.deleteProgram(this.pointProgram);
+    this.uniforms.clear();
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
 
   /** Whole-pixel shift that centres the slightly larger grid on the canvas. */

@@ -171,6 +171,7 @@ export default function Act5CinemaFinale() {
 
       const ctx = canvas.getContext('2d');
       if (!ctx) {
+        setIsDownloading(false);
         showToast('Could not initialize keepsake canvas.');
         return;
       }
@@ -247,22 +248,48 @@ export default function Act5CinemaFinale() {
         let cursorY = startY;
         const leftX = paperX + 24;
         const rightX = paperX + paperW - 24;
+        const maxRowW = rightX - leftX;
+
+        const wrapText = (text: string, maxW: number): string[] => {
+          const words = text.split(' ');
+          const wrapped: string[] = [];
+          let current = '';
+          for (const word of words) {
+            const candidate = current ? `${current} ${word}` : word;
+            if (current && ctx.measureText(candidate).width > maxW) {
+              wrapped.push(current);
+              current = word;
+            } else {
+              current = candidate;
+            }
+          }
+          if (current) wrapped.push(current);
+          return wrapped.length > 0 ? wrapped : [text];
+        };
 
         for (const item of lines) {
           ctx.textAlign = 'left';
           ctx.fillStyle = '#5C444D';
           ctx.font = '11px "Courier New", monospace';
+          const labelW = ctx.measureText(item.label).width;
           ctx.fillText(item.label, leftX, cursorY);
 
           ctx.textAlign = 'right';
           ctx.fillStyle = '#1C1216';
           ctx.font = 'bold 11.5px "Courier New", monospace';
-          const clipped =
-            item.value.length > 28
-              ? `${item.value.slice(0, 27)}…`
-              : item.value;
-          ctx.fillText(clipped, rightX, cursorY);
-          cursorY += 27;
+          const valueW = ctx.measureText(item.value).width;
+
+          if (labelW + 12 + valueW <= maxRowW) {
+            ctx.fillText(item.value, rightX, cursorY);
+            cursorY += 27;
+          } else {
+            const wrapped = wrapText(item.value, maxRowW);
+            cursorY += 16;
+            wrapped.forEach((line, idx) => {
+              ctx.fillText(line, rightX, cursorY);
+              cursorY += idx === wrapped.length - 1 ? 25 : 15;
+            });
+          }
         }
         return cursorY;
       };
@@ -323,19 +350,26 @@ export default function Act5CinemaFinale() {
 
       if (typeof canvas.toBlob === 'function') {
         canvas.toBlob((blob) => {
-          if (blob) {
-            const url = URL.createObjectURL(blob);
-            triggerDownload(url);
-            window.setTimeout(() => URL.revokeObjectURL(url), 2500);
-          } else {
-            triggerDownload(canvas.toDataURL('image/png'));
+          try {
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              triggerDownload(url);
+              window.setTimeout(() => URL.revokeObjectURL(url), 2500);
+            } else {
+              triggerDownload(canvas.toDataURL('image/png'));
+            }
+          } finally {
+            setIsDownloading(false);
           }
         }, 'image/png');
-      } else {
-        triggerDownload(canvas.toDataURL('image/png'));
+        return;
       }
-    } finally {
+
+      triggerDownload(canvas.toDataURL('image/png'));
       setIsDownloading(false);
+    } catch (error) {
+      setIsDownloading(false);
+      throw error;
     }
   }, [sessionLines, showToast, staticLines]);
 
@@ -616,7 +650,7 @@ export default function Act5CinemaFinale() {
               AIESEC wala blindfold game jisme tujhe bilkul idea nhi tha ki wo main tha, Pushkar
               ke chips, first date pe golgappe, dost ki bike pe practice, Jal Mahal ke paas pillar
               pe baithna, shared earphones pe &ldquo;OK Jaanu&rdquo;, aur Feb 11 ko gaadi ke paas
-              bouquet. Ye sab yaadein mere liye bht special h, sirf tere wajah se.
+              bouquet. Ye sab yaadein mere liye bht special h, sirf teri wajah se.
             </p>
 
             <div className="act5-letter__placeholder">

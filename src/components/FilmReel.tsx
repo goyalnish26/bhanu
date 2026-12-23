@@ -100,8 +100,11 @@ export default function FilmReel({
   };
 
   const toggleFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void screenRef.current?.requestFullscreen?.();
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.().catch(() => {});
+    } else {
+      void screenRef.current?.requestFullscreen?.()?.catch(() => {});
+    }
   };
 
   return (
@@ -119,7 +122,7 @@ export default function FilmReel({
           src={posterAt > 0 ? `${src}#t=${posterAt}` : src}
           aria-label={label}
           playsInline
-          preload="auto"
+          preload={loopMuted ? 'auto' : 'metadata'}
           loop={loopMuted}
           muted={isMuted}
           autoPlay={loopMuted}

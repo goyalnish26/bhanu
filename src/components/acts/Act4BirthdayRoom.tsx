@@ -85,6 +85,7 @@ export default function Act4BirthdayRoom() {
   const rafRef = useRef<number | null>(null);
   const blowStartRef = useRef<number | null>(null);
   const blownRef = useRef<boolean>(stats.candlesBlown);
+  const mountedRef = useRef<boolean>(true);
   const heartTimerRef = useRef<number | null>(null);
   const cakeStageRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -117,7 +118,9 @@ export default function Act4BirthdayRoom() {
   }, []);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       stopMicrophone();
       if (heartTimerRef.current !== null) {
         window.clearTimeout(heartTimerRef.current);
@@ -223,7 +226,7 @@ export default function Act4BirthdayRoom() {
         },
       });
 
-      if (blownRef.current) {
+      if (!mountedRef.current || blownRef.current) {
         stream.getTracks().forEach((track) => track.stop());
         return;
       }
@@ -231,6 +234,12 @@ export default function Act4BirthdayRoom() {
       const audioCtx = new AudioCtx();
       if (audioCtx.state === 'suspended') {
         await audioCtx.resume();
+      }
+
+      if (!mountedRef.current || blownRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        void audioCtx.close().catch(() => {});
+        return;
       }
 
       const analyser = audioCtx.createAnalyser();
@@ -247,7 +256,7 @@ export default function Act4BirthdayRoom() {
       const bins = new Uint8Array(analyser.frequencyBinCount);
 
       const sampleBreath = () => {
-        if (blownRef.current || !audioCtxRef.current) return;
+        if (!mountedRef.current || blownRef.current || !audioCtxRef.current) return;
 
         analyser.getByteFrequencyData(bins);
 
@@ -279,6 +288,7 @@ export default function Act4BirthdayRoom() {
       rafRef.current = window.requestAnimationFrame(sampleBreath);
     } catch {
       stopMicrophone();
+      if (!mountedRef.current) return;
       setMicStatus('denied');
       showToast(
         'Mic permission not granted — use "Make a Wish & Blow Out Candles" anytime.',

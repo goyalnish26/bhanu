@@ -69,7 +69,7 @@ const COLLAGE_ITEMS: CollageItem[] = [
     id: 'bike',
     title: 'Front Seat Privilege',
     slot: MEDIA_SLOTS.friendsBikePhoto,
-    aspectRatio: '4 / 5',
+    aspectRatio: '3 / 4',
     caption: 'Zidd krke bike p aage baithi thi, aur teri dost n pakad liya.',
     memoryTitle: 'VIP seat',
     memoryNote:
@@ -80,7 +80,7 @@ const COLLAGE_ITEMS: CollageItem[] = [
     id: 'bike-helmets',
     title: 'Same Day, Full Safety',
     slot: MEDIA_SLOTS.bikeHelmetsPhoto,
-    aspectRatio: '4 / 5',
+    aspectRatio: '3 / 4',
     caption: 'Same din, full helmet... jaise highway trip p nikal rhe hon.',
     memoryTitle: 'Ride check',
     memoryNote:

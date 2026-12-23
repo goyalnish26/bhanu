@@ -55,20 +55,12 @@ export const MEDIA_SLOTS = {
     src: '/media/dandiya-this-year.webp',
     hint: 'Drop this year Dandiya snapshot at public/media/dandiya-this-year.webp',
   },
-  firstDateGolgappePhoto: {
-    key: 'firstDateGolgappePhoto',
-    kind: 'image',
-    label: 'First Date Golgappe Photo',
-    // [PLACEHOLDER: First Date Golgappe Photo] -> e.g. '/media/first-date-golgappe.webp'
-    src: '',
-    hint: 'Drop the golgappe date photo at public/media/first-date-golgappe.webp',
-  },
   friendsBikePhoto: {
     key: 'friendsBikePhoto',
     kind: 'image',
-    label: "Friend's Bike Training Photo",
+    label: 'Front Seat on My Bike Photo',
     src: '/media/friends-bike-training.webp',
-    hint: 'Drop the bike training photo at public/media/friends-bike-training.webp',
+    hint: 'Front seat bike photo at public/media/friends-bike-training.webp',
   },
   bikeHelmetsPhoto: {
     key: 'bikeHelmetsPhoto',
@@ -357,14 +349,6 @@ export const MEDIA_SLOTS = {
     label: 'Hi Kids, This Is Your Mom',
     src: '/media/vault-hi-kids.webp',
     hint: 'Bonus bike-night candid at public/media/vault-hi-kids.webp',
-  },
-  vaultDoggoSong: {
-    key: 'vaultDoggoSong',
-    kind: 'audio',
-    label: 'Doggo Song Voice Memo',
-    // [PLACEHOLDER: Doggo Song Voice Memo] -> e.g. '/media/vault-doggo-song.mp3'
-    src: '',
-    hint: 'Drop the doggo song recording at public/media/vault-doggo-song.mp3',
   },
 } as const satisfies Record<string, MediaSlotConfig>;
 

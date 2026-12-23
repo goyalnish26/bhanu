@@ -85,6 +85,7 @@ export default function App() {
 
     // Initial Act 0 -> Act 1 unsealing already has the wax-seal light flood
     if ((fromAct === 0 && currentAct === 1) || reducedMotion) {
+      setShowEyesPrelude(false);
       setDisplayedAct(currentAct);
       setCurtainPhase('idle');
       return;
@@ -97,6 +98,7 @@ export default function App() {
       return;
     }
 
+    setShowEyesPrelude(false);
     setCurtainTarget(currentAct);
     setCurtainPhase('closing');
 
@@ -189,9 +191,11 @@ export default function App() {
         <AsciiEyesOverlay
           onComplete={() => {
             setShowEyesPrelude(false);
-            setDisplayedAct(3);
-            releasePetals('fall');
-            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            if (prevActRef.current === 3) {
+              setDisplayedAct(3);
+              releasePetals('fall');
+              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            }
           }}
         />
       ) : null}

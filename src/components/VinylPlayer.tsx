@@ -162,6 +162,12 @@ export default function VinylPlayer() {
           const dur = audio && Number.isFinite(audio.duration) ? audio.duration : audioDuration;
           reportAudioProgress(0, dur);
         }}
+        onError={() => {
+          if (!audioRef.current?.getAttribute('src')) return;
+          setIsPlaying(false);
+          reportAudioProgress(0, 0);
+          showToast(`Couldn't play "${activeTrack.title}" in this browser.`);
+        }}
       />
 
       {isExpanded ? (

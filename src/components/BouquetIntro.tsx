@@ -118,6 +118,7 @@ export default function BouquetIntro({
       if (completeTimerRef.current !== null) {
         window.clearTimeout(completeTimerRef.current);
       }
+      renderer.dispose();
     };
   }, [triggerExit]);
 

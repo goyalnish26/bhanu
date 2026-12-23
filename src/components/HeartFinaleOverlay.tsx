@@ -111,6 +111,7 @@ export default function HeartFinaleOverlay({ onComplete }: HeartFinaleOverlayPro
       if (completeTimerRef.current !== null) {
         window.clearTimeout(completeTimerRef.current);
       }
+      renderer.dispose();
     };
   }, [triggerExit]);
 

@@ -399,6 +399,7 @@ export default function AsciiEyesOverlay({
       video.pause();
       video.removeAttribute('src');
       video.load();
+      renderer.dispose();
     };
   }, []);
 

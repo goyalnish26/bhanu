@@ -2268,7 +2268,6 @@
   .spread-scroll-aiesec .aiesec-commentary-col,
   .spread-scroll-aiesec .pushkar-clipping,
   .spread-scroll-aiesec .pushkar-scribble,
-  .act2-horiz-rail,
   .act2-horiz-card,
   .act2-horiz-ticket-wrap,
   .act2-horiz-ticket-wrap .ticket-margin-note,
@@ -2300,5 +2299,10 @@
     transform: none !important;
     opacity: 1 !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .act2-horiz-rail {
+    animation: none !important;
+    transition: none !important;
   }
 }
