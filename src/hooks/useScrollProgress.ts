@@ -38,6 +38,7 @@ export function useElementScrollProgress<T extends HTMLElement>(
     }
 
     let rafId: number | null = null;
+    let isNearViewport = true;
     let curP = -1;
     let curVp = 0;
     let curVel = 0;
@@ -45,6 +46,27 @@ export function useElementScrollProgress<T extends HTMLElement>(
     let targetVp = 0;
     let lastScrollY = window.scrollY;
     let lastTime = performance.now();
+    let lastWrittenP = '';
+    let lastWrittenVp = '';
+    let lastWrittenVel = '';
+
+    const writeIfChanged = (p: number, vp: number, vel: number) => {
+      const sp = p.toFixed(3);
+      const svp = vp.toFixed(3);
+      const svel = vel === 0 ? '0' : vel.toFixed(3);
+      if (sp !== lastWrittenP) {
+        lastWrittenP = sp;
+        el.style.setProperty('--scroll-p', sp);
+      }
+      if (svp !== lastWrittenVp) {
+        lastWrittenVp = svp;
+        el.style.setProperty('--scroll-vp', svp);
+      }
+      if (svel !== lastWrittenVel) {
+        lastWrittenVel = svel;
+        el.style.setProperty('--scroll-vel', svel);
+      }
+    };
 
     const readTargets = () => {
       const node = ref.current;
@@ -69,7 +91,7 @@ export function useElementScrollProgress<T extends HTMLElement>(
 
     const tick = (now: number) => {
       const node = ref.current;
-      if (!node) {
+      if (!node || !isNearViewport) {
         rafId = null;
         return;
       }
@@ -88,14 +110,12 @@ export function useElementScrollProgress<T extends HTMLElement>(
       curVp += (targetVp - curVp) * factor;
       curVel += (clampedVel - curVel) * factor;
 
-      node.style.setProperty('--scroll-p', curP.toFixed(4));
-      node.style.setProperty('--scroll-vp', curVp.toFixed(4));
-      node.style.setProperty('--scroll-vel', curVel.toFixed(4));
+      writeIfChanged(curP, curVp, curVel);
 
       const settled =
-        Math.abs(targetP - curP) < 0.0005 &&
-        Math.abs(targetVp - curVp) < 0.0005 &&
-        Math.abs(curVel) < 0.001;
+        Math.abs(targetP - curP) < 0.001 &&
+        Math.abs(targetVp - curVp) < 0.001 &&
+        Math.abs(curVel) < 0.002;
 
       if (!settled) {
         rafId = window.requestAnimationFrame(tick);
@@ -103,15 +123,13 @@ export function useElementScrollProgress<T extends HTMLElement>(
         curP = targetP;
         curVp = targetVp;
         curVel = 0;
-        node.style.setProperty('--scroll-p', curP.toFixed(4));
-        node.style.setProperty('--scroll-vp', curVp.toFixed(4));
-        node.style.setProperty('--scroll-vel', '0');
+        writeIfChanged(curP, curVp, 0);
         rafId = null;
       }
     };
 
     const schedule = () => {
-      if (rafId === null) {
+      if (isNearViewport && rafId === null) {
         lastTime = performance.now();
         lastScrollY = window.scrollY;
         rafId = window.requestAnimationFrame(tick);
@@ -119,15 +137,28 @@ export function useElementScrollProgress<T extends HTMLElement>(
     };
 
     readTargets();
-    el.style.setProperty('--scroll-p', targetP.toFixed(4));
-    el.style.setProperty('--scroll-vp', targetVp.toFixed(4));
-    el.style.setProperty('--scroll-vel', '0');
+    writeIfChanged(targetP, targetVp, 0);
+
+    // Sleep completely when far offscreen (eliminates layout thrashing across long Acts)
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isNearViewport = Boolean(entry?.isIntersecting);
+          if (isNearViewport) schedule();
+        },
+        { rootMargin: '260px 0px' },
+      );
+      io.observe(el);
+    }
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      io?.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
@@ -385,19 +416,27 @@ export function usePointerParallax<T extends HTMLElement>(
       }
     };
 
+    let cachedRect: DOMRect | null = null;
+    const invalidateRect = () => {
+      cachedRect = null;
+    };
+
     const onMove = (e: PointerEvent) => {
       const node = ref.current;
       if (!node) return;
-      const rect = node.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      if (!cachedRect) {
+        cachedRect = node.getBoundingClientRect();
+      }
+      if (!cachedRect.width || !cachedRect.height) return;
+      const nx = ((e.clientX - cachedRect.left) / cachedRect.width) * 2 - 1;
+      const ny = ((e.clientY - cachedRect.top) / cachedRect.height) * 2 - 1;
       targetX = Math.max(-1, Math.min(1, nx));
       targetY = Math.max(-1, Math.min(1, ny));
       schedule();
     };
 
     const onLeave = () => {
+      cachedRect = null;
       targetX = 0;
       targetY = 0;
       schedule();
@@ -405,13 +444,19 @@ export function usePointerParallax<T extends HTMLElement>(
 
     el.style.setProperty('--ptr-x', '0');
     el.style.setProperty('--ptr-y', '0');
+    el.addEventListener('pointerenter', invalidateRect, { passive: true });
     el.addEventListener('pointermove', onMove, { passive: true });
     el.addEventListener('pointerleave', onLeave, { passive: true });
+    window.addEventListener('scroll', invalidateRect, { passive: true });
+    window.addEventListener('resize', invalidateRect, { passive: true });
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      el.removeEventListener('pointerenter', invalidateRect);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('scroll', invalidateRect);
+      window.removeEventListener('resize', invalidateRect);
     };
   }, [ref, damping]);
 }

@@ -7,10 +7,12 @@ import {
   Mic,
   MicOff,
   RotateCcw,
-  Sparkles,
   Star,
   Wind,
 } from 'lucide-react';
+import { MEDIA_SLOTS } from '../../config/mediaManifest';
+import PlaceholderSlot from '../PlaceholderSlot';
+import ScrollMotionSection from '../ScrollMotionSection';
 import { useEditorial } from '../../context/EditorialContext';
 import {
   useElementScrollProgress,
@@ -349,7 +351,7 @@ export default function Act4BirthdayRoom() {
                 <Heart size={13} fill="currentColor" />
               </span>
               <span className="act4-float-badge act4-float-badge--2">
-                <Sparkles size={14} />
+                <Star size={14} />
               </span>
               <span className="act4-float-badge act4-float-badge--3">
                 <Star size={13} fill="currentColor" />
@@ -358,7 +360,7 @@ export default function Act4BirthdayRoom() {
                 <Heart size={11} fill="currentColor" />
               </span>
               <span className="act4-float-badge act4-float-badge--5">
-                <Sparkles size={13} />
+                <Heart size={13} />
               </span>
               <span className="act4-float-badge act4-float-badge--6">
                 <Star size={12} fill="currentColor" />
@@ -744,7 +746,7 @@ export default function Act4BirthdayRoom() {
               data-testid="act4-celebration-banner"
             >
               <span className="act4-celebration__folio font-meta">
-                <Sparkles size={13} aria-hidden="true" />
+                <Heart size={13} aria-hidden="true" />
                 Chhota Momo&apos;s Wish Sealed
               </span>
               <h2 className="act4-celebration__title font-editorial">
@@ -761,7 +763,7 @@ export default function Act4BirthdayRoom() {
                   Happy Dance Queued
                 </span>
                 <span className="act4-pop-pill act4-pop-pill--2 font-meta">
-                  <Sparkles size={11} />
+                  <Flame size={11} />
                   Extra-Spicy Chutney Approved
                 </span>
                 <span className="act4-pop-pill act4-pop-pill--3 font-meta">
@@ -807,6 +809,72 @@ export default function Act4BirthdayRoom() {
           )}
         </div>
       </div>
+
+      {/* Editorial Birthday Print Companion */}
+      <ScrollMotionSection className="act4-portrait-strip" ariaLabel="Birthday Room Print">
+        <PlaceholderSlot
+          slotKey={MEDIA_SLOTS.birthdayBalloonsPhoto.key}
+          kind="image"
+          label={MEDIA_SLOTS.birthdayBalloonsPhoto.label}
+          src={MEDIA_SLOTS.birthdayBalloonsPhoto.src}
+          aspectRatio="3 / 4"
+          objectPosition="center 22%"
+          dark
+          caption="Pink heart balloons, a bouquet, and full main-character energy."
+        />
+        <div className="act4-portrait-strip__copy">
+          <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
+            Birthday Room Print • Vol. 25.12
+          </span>
+          <h3 className="font-editorial" style={{ margin: 0, fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)', color: '#FBF5EE' }}>
+            Always Save the Flowers &amp; Balloons Frame
+          </h3>
+          <p className="font-literary" style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.72, color: 'rgba(251, 245, 238, 0.82)', maxWidth: '48ch' }}>
+            If there is one picture that sums up how happy you deserve to feel every single
+            December 25 — it&apos;s literally this one.
+          </p>
+        </div>
+      </ScrollMotionSection>
+
+      {/* Editorial Party Mirror Strip */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Festive Celebration Trio">
+        <div className="ed-interlude__kicker font-meta">
+          <span>PARTY ROLL • MIRROR CHECKS</span>
+          <span className="ed-interlude__note">Always celebrating right next to you.</span>
+        </div>
+        <div className="ed-interlude--trio">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveFestiveHug.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveFestiveHug.label}
+            src={MEDIA_SLOTS.archiveFestiveHug.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 20%"
+            dark
+            caption="Right where you belong."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveFestiveMirror1.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveFestiveMirror1.label}
+            src={MEDIA_SLOTS.archiveFestiveMirror1.src}
+            aspectRatio="4 / 3"
+            objectPosition="center 24%"
+            dark
+            caption="Mirror selfie — mid-laugh."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveFestiveMirror2.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveFestiveMirror2.label}
+            src={MEDIA_SLOTS.archiveFestiveMirror2.src}
+            aspectRatio="4 / 3"
+            objectPosition="center 24%"
+            dark
+            caption="Mirror selfie — cheeky take two."
+          />
+        </div>
+      </ScrollMotionSection>
 
       {showHeartOverlay ? (
         <HeartFinaleOverlay onComplete={() => setShowHeartOverlay(false)} />

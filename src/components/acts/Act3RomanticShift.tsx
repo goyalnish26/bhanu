@@ -5,7 +5,6 @@ import {
   MailOpen,
   Pause,
   Play,
-  Sparkles,
   Volume2,
 } from 'lucide-react';
 import { Drawer } from '@lucasmarkes/hairline/react';
@@ -17,8 +16,10 @@ import {
   useStickyScrollTrack,
 } from '../../hooks/useScrollProgress';
 import { formatAudioTime } from '../../utils/formatTime';
+import AsciiEyesOverlay from '../AsciiEyesOverlay';
 import HairlineEarphones from '../HairlineEarphones';
 import PlaceholderSlot from '../PlaceholderSlot';
+import ScrollMotionSection from '../ScrollMotionSection';
 import '../../styles/acts23.css';
 
 interface OpenWhenEnvelope {
@@ -96,6 +97,7 @@ export default function Act3RomanticShift() {
   } = useEditorial();
 
   const [earphoneMemoryOpen, setEarphoneMemoryOpen] = useState(false);
+  const [showEyesReplay, setShowEyesReplay] = useState(false);
   const [expandedEnvelopes, setExpandedEnvelopes] = useState<Record<string, boolean>>({});
   const [okJaanuMetaDuration, setOkJaanuMetaDuration] = useState<number>(0);
   const [isSeekingDeck, setIsSeekingDeck] = useState<boolean>(false);
@@ -246,6 +248,38 @@ export default function Act3RomanticShift() {
       </div>
 
       {/* ===================================================================
+          CINEMATIC 16:9 PLATE — GOLDEN HOUR EYES
+         =================================================================== */}
+      <ScrollMotionSection className="eyes-cinematic-band" ariaLabel="Golden Hour Eyes">
+        <PlaceholderSlot
+          slotKey={MEDIA_SLOTS.herEyesBanner.key}
+          kind="image"
+          label={MEDIA_SLOTS.herEyesBanner.label}
+          src={MEDIA_SLOTS.herEyesBanner.src}
+          aspectRatio="16 / 9"
+          dark
+          caption="Golden hour, quiet light — the exact reason this entire Act exists."
+        />
+        <div className="eyes-replay-bar">
+          <button
+            type="button"
+            className="ed-btn ed-btn--ghost"
+            onClick={() => setShowEyesReplay(true)}
+            data-testid="replay-ascii-eyes-btn"
+          >
+            Replay ASCII Eyes Sequence
+          </button>
+        </div>
+      </ScrollMotionSection>
+
+      {showEyesReplay ? (
+        <AsciiEyesOverlay
+          ctaLabel="Back to Act III"
+          onComplete={() => setShowEyesReplay(false)}
+        />
+      ) : null}
+
+      {/* ===================================================================
           SPREAD 1: SHARED EARPHONES MOMENT ("OK JAANU")
          =================================================================== */}
       <article
@@ -370,7 +404,7 @@ export default function Act3RomanticShift() {
                   Jaanu&rsquo; played between us…&rdquo;
                 </p>
                 <button type="button" className="earphones-cue-btn" onClick={handleEarphoneCue}>
-                  <Sparkles size={14} />
+                  <Headphones size={14} />
                   Read This Memory
                 </button>
               </div>
@@ -398,6 +432,36 @@ export default function Act3RomanticShift() {
           </div>
         </div>
       </article>
+
+      {/* Interlude — Golden Night Diptych */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Favorite Festive Evening Frames">
+        <div className="ed-interlude__kicker font-meta">
+          <span>EVENING ARCHIVE • FAVORITE ROLL</span>
+          <span className="ed-interlude__note">Still my favorite photo of us, easily.</span>
+        </div>
+        <div className="ed-interlude--pair">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveFavUs.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveFavUs.label}
+            src={MEDIA_SLOTS.archiveFavUs.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 24%"
+            dark
+            caption="My actual favorite photo of us."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveFestiveClose.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveFestiveClose.label}
+            src={MEDIA_SLOTS.archiveFestiveClose.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 22%"
+            dark
+            caption="That quiet look up right in the middle of the crowd."
+          />
+        </div>
+      </ScrollMotionSection>
 
       {/* ===================================================================
           SPREAD 2: WINTER AT JAL MAHAL
@@ -458,6 +522,64 @@ export default function Act3RomanticShift() {
           </div>
         </div>
       </article>
+
+      {/* ===================================================================
+          SPREAD 2B: UDAIPUR POSTCARD
+         =================================================================== */}
+      <ScrollMotionSection as="article" className="spread-section" ariaLabelledBy="spread-udaipur-title">
+        <div className="spread-watermark font-editorial" aria-hidden="true">
+          LAKE
+        </div>
+        <div className="udaipur-postcard">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.udaipurLakePhoto.key}
+            kind="image"
+            label={MEDIA_SLOTS.udaipurLakePhoto.label}
+            src={MEDIA_SLOTS.udaipurLakePhoto.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 22%"
+            dark
+            caption="Udaipur — calm water, soft hills, effortless frame."
+          />
+          <div className="udaipur-postcard__copy">
+            <span className="ed-meta-label">Postcard from Udaipur</span>
+            <h2 id="spread-udaipur-title" className="udaipur-postcard__title">
+              Still Water, Hills &amp; You Looking Right at Home
+            </h2>
+            <p className="udaipur-postcard__body">
+              Not Jal Mahal — that photo has its own frame waiting right above. This one is pure
+              Udaipur calm: sandstone parapet, mist over the water, and the easiest magazine shot on
+              the entire roll.
+            </p>
+          </div>
+        </div>
+      </ScrollMotionSection>
+
+      {/* Interlude — Fairy Lights & Dressed-Up Night */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Evening Glam Frames">
+        <div className="ed-interlude--pair">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveFairyLights.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveFairyLights.label}
+            src={MEDIA_SLOTS.archiveFairyLights.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 24%"
+            dark
+            caption="Petal walkway under warm fairy lights."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveNightOut.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveNightOut.label}
+            src={MEDIA_SLOTS.archiveNightOut.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 22%"
+            dark
+            caption="All dressed up — zero chill, full stare."
+          />
+        </div>
+      </ScrollMotionSection>
 
       {/* ===================================================================
           SPREAD 3: "OPEN WHEN..." CORRESPONDENCE NOTES

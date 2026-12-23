@@ -97,7 +97,6 @@
     translate(-50%, -50%)
     translate3d(calc(var(--px) * -12px), calc(var(--py) * -10px), 0)
     scale(calc(1 + var(--hold-p) * 0.045));
-  animation: act0OrbitSpin 72s linear infinite;
 }
 
 .act0-stage.is-holding-world .act0-threshold-orbit {
@@ -114,7 +113,6 @@
   border-radius: 50%;
   background: radial-gradient(circle, #FFF6EE 0%, rgba(247, 200, 216, 0.45) 60%, transparent 100%);
   opacity: 0;
-  animation: act0DustFloat 12s ease-in-out infinite;
 }
 
 /* Floating Threshold Dossier Sheet */
@@ -424,7 +422,7 @@
   padding: 0.14rem 0.48rem;
   border: 1px solid var(--accent-rose, #9E2A4B);
   color: var(--accent-rose, #9E2A4B);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.18em;
 }
@@ -484,7 +482,7 @@
 }
 
 .act0-portal-ring--outer {
-  box-shadow: 0 0 32px rgba(243, 198, 211, 0.26);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
   animation: act0PortalRingOuter 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
@@ -807,7 +805,6 @@
     rgba(158, 42, 75, 0.06) 48%,
     transparent 76%
   );
-  animation: act0AmbientPulse 4.5s ease-in-out infinite;
 }
 
 .act0-dark-spotlight {
@@ -1365,7 +1362,7 @@
   top: -0.25rem;
   right: 0.25rem;
   font-size: clamp(5rem, 11vw, 9.5rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.85;
   color: var(--accent-rose, #9E2A4B);
   opacity: calc(0.028 + var(--scroll-p, 1) * 0.032);
@@ -1414,7 +1411,7 @@
 .act1-kinetic-track--reverse {
   border-top: 1px solid var(--rule-hairline, rgba(28, 18, 22, 0.16));
   padding: 0.5rem 0 0.6rem;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-style: normal;
   letter-spacing: 0.2em;
   color: var(--accent-rose, #9E2A4B);

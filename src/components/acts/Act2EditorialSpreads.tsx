@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   ChevronDown,
@@ -7,8 +8,9 @@ import {
   ChevronUp,
   Eye,
   Film,
-  Sparkles,
+  Maximize2,
   Star,
+  X,
 } from 'lucide-react';
 import { Loupe, Riffle } from '@lucasmarkes/hairline/react';
 import { MEDIA_SLOTS } from '../../config/mediaManifest';
@@ -19,6 +21,7 @@ import {
   useStickyScrollTrack,
 } from '../../hooks/useScrollProgress';
 import PlaceholderSlot from '../PlaceholderSlot';
+import ScrollMotionSection from '../ScrollMotionSection';
 import '../../styles/acts23.css';
 
 type CommentaryMode = 'vogue' | 'reality';
@@ -42,14 +45,25 @@ interface CollageItem {
 const COLLAGE_ITEMS: CollageItem[] = [
   {
     id: 'dandiya',
-    title: 'Dandiya Night',
+    title: 'Dandiya Night — Year One',
     slot: MEDIA_SLOTS.dandiyaNightPhoto,
     aspectRatio: '3 / 4',
-    caption: 'Dandiya Night — where we actually met properly',
+    caption: 'Last year’s Dandiya — where we actually met properly',
     memoryTitle: 'Behind the Lens',
     memoryNote:
       'Meeting properly at Dandiya — pretending we knew what we were doing with the sticks while mostly just looking for an excuse to keep talking all night.',
     handwrittenTag: 'Questionable steps, ten-out-of-ten vibe.',
+  },
+  {
+    id: 'dandiya-two',
+    title: 'Dandiya Night — Year Two',
+    slot: MEDIA_SLOTS.dandiyaYearTwoPhoto,
+    aspectRatio: '3 / 4',
+    caption: 'This year’s Dandiya — golden canopy lights & still terrible steps',
+    memoryTitle: 'Then vs Now',
+    memoryNote:
+      'Same energy, way better photos, and somehow falling for you even harder under those warm lights.',
+    handwrittenTag: 'Still my favorite annual tradition.',
   },
   {
     id: 'golgappe',
@@ -72,6 +86,28 @@ const COLLAGE_ITEMS: CollageItem[] = [
     memoryNote:
       'Because your feet literally refused to reach the ground on my bike, we had to commandeer a friend’s bike for training. Solid determination, mildly terrifying turns.',
     handwrittenTag: 'Short-queen physics wins again.',
+  },
+  {
+    id: 'bike-helmets',
+    title: 'Helmet Squad',
+    slot: MEDIA_SLOTS.bikeHelmetsPhoto,
+    aspectRatio: '4 / 5',
+    caption: 'Same day, full safety gear, zero seriousness',
+    memoryTitle: 'Behind the Lens',
+    memoryNote:
+      'Two helmets, one bike, and grinning way too hard for a regular afternoon practice session.',
+    handwrittenTag: 'Certified menace on two wheels.',
+  },
+  {
+    id: 'tasm2',
+    title: 'TASM 2 Movie Day',
+    slot: MEDIA_SLOTS.tasm2MoviePhoto,
+    aspectRatio: '3 / 4',
+    caption: 'Right beside the movie stub — green plushie on duty',
+    memoryTitle: 'Behind the Lens',
+    memoryNote:
+      'The pre-official movie day that ended up being way more memorable than the actual plot of Spider-Man.',
+    handwrittenTag: 'Core memory saved.',
   },
 ];
 
@@ -135,6 +171,70 @@ export default function Act2EditorialSpreads() {
     golgappe: false,
     bike: false,
   });
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
+  const [isLightboxClosing, setIsLightboxClosing] = useState(false);
+  const lightboxCloseTimerRef = useRef<number | null>(null);
+
+  const loadedCollageItems = COLLAGE_ITEMS.filter((item) => item.slot.src.trim().length > 0);
+  const activeLightboxIdx = lightboxId
+    ? loadedCollageItems.findIndex((item) => item.id === lightboxId)
+    : -1;
+  const activeLightboxItem = activeLightboxIdx >= 0 ? loadedCollageItems[activeLightboxIdx] : null;
+
+  const openLightbox = useCallback((id: string) => {
+    if (lightboxCloseTimerRef.current !== null) {
+      window.clearTimeout(lightboxCloseTimerRef.current);
+      lightboxCloseTimerRef.current = null;
+    }
+    setIsLightboxClosing(false);
+    setLightboxId(id);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setIsLightboxClosing(true);
+    if (lightboxCloseTimerRef.current !== null) {
+      window.clearTimeout(lightboxCloseTimerRef.current);
+    }
+    lightboxCloseTimerRef.current = window.setTimeout(() => {
+      setLightboxId(null);
+      setIsLightboxClosing(false);
+      lightboxCloseTimerRef.current = null;
+    }, 240);
+  }, []);
+
+  const stepLightbox = useCallback(
+    (dir: -1 | 1) => {
+      if (loadedCollageItems.length < 2 || activeLightboxIdx < 0) return;
+      const nextIdx = (activeLightboxIdx + dir + loadedCollageItems.length) % loadedCollageItems.length;
+      setLightboxId(loadedCollageItems[nextIdx].id);
+    },
+    [activeLightboxIdx, loadedCollageItems],
+  );
+
+  useEffect(() => {
+    if (!activeLightboxItem) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLightbox();
+      else if (event.key === 'ArrowLeft') stepLightbox(-1);
+      else if (event.key === 'ArrowRight') stepLightbox(1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeLightboxItem, closeLightbox, stepLightbox]);
+
+  useEffect(() => {
+    return () => {
+      if (lightboxCloseTimerRef.current !== null) {
+        window.clearTimeout(lightboxCloseTimerRef.current);
+      }
+    };
+  }, []);
 
   const heroRef = useRef<HTMLElement | null>(null);
   const aiesecRef = useRef<HTMLElement | null>(null);
@@ -147,7 +247,7 @@ export default function Act2EditorialSpreads() {
 
   const lastStickyPRef = useRef<number>(0);
   const manualBiasRef = useRef<number>(0);
-  const stopsRef = useRef<number[]>([0, 0.333, 0.667, 1]);
+  const stopsRef = useRef<number[]>([0, 0.167, 0.333, 0.5, 0.667, 0.833, 1]);
   const glideTimerRef = useRef<number | null>(null);
 
   const [isArrowGliding, setIsArrowGliding] = useState(false);
@@ -219,7 +319,11 @@ export default function Act2EditorialSpreads() {
     if (!viewport || !rail || !track) return;
 
     const measure = () => {
-      const maxTravel = Math.max(0, rail.scrollWidth - viewport.clientWidth);
+      const cs = window.getComputedStyle(viewport);
+      const padX =
+        (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const innerWidth = Math.max(1, viewport.clientWidth - padX);
+      const maxTravel = Math.max(0, Math.ceil(rail.scrollWidth - innerWidth + 16));
       track.style.setProperty('--rail-max-x', `${maxTravel}px`);
 
       if (maxTravel > 0) {
@@ -241,9 +345,11 @@ export default function Act2EditorialSpreads() {
     const ro = new ResizeObserver(measure);
     ro.observe(viewport);
     ro.observe(rail);
+    window.addEventListener('resize', measure);
 
     return () => {
       ro.disconnect();
+      window.removeEventListener('resize', measure);
     };
   }, [applyRailProgress]);
 
@@ -296,7 +402,7 @@ export default function Act2EditorialSpreads() {
   const handleCommentarySwitch = (mode: CommentaryMode) => {
     setCommentaryMode(mode);
     if (mode === 'reality') {
-      showToast('Director’s Reality Mode unlocked: zero filter.');
+      showToast('Director’s Reality Mode: zero filter.');
     }
   };
 
@@ -405,7 +511,7 @@ export default function Act2EditorialSpreads() {
                   className={`commentary-tab ${commentaryMode === 'vogue' ? 'is-active' : ''}`}
                   onClick={() => handleCommentarySwitch('vogue')}
                 >
-                  <Sparkles size={13} />
+                  <Film size={13} />
                   Vogue Mode
                 </button>
                 <button
@@ -470,6 +576,34 @@ export default function Act2EditorialSpreads() {
         </div>
       </article>
 
+      {/* Interlude — Dandiya Pout & Concert Night */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and Concert Snapshots">
+        <div className="ed-interlude__kicker font-meta">
+          <span>BETWEEN CHAPTERS • NIGHT OUT</span>
+          <span className="ed-interlude__note">Equal parts pout &amp; chaos.</span>
+        </div>
+        <div className="ed-interlude--mix">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveDandiyaPout.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveDandiyaPout.label}
+            src={MEDIA_SLOTS.archiveDandiyaPout.src}
+            aspectRatio="4 / 3"
+            objectPosition="center 24%"
+            caption="Under the Dandiya canopy — pout edition."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveConcert.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveConcert.label}
+            src={MEDIA_SLOTS.archiveConcert.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 26%"
+            caption="Concert night right by the barricade."
+          />
+        </div>
+      </ScrollMotionSection>
+
       {/* ===================================================================
           SPREAD 2: AWWWARDS PINNED HORIZONTAL GALLERY — THE FIRSTS & TICKET
          =================================================================== */}
@@ -488,8 +622,8 @@ export default function Act2EditorialSpreads() {
                 The Firsts Collage
               </h2>
               <p className="spread-section-sub">
-                Scroll or use the side arrows to glide across three photographic plates and one
-                movie stub from the &ldquo;just hanging out&rdquo; era.
+                Scroll or use the side arrows to glide across six photographic plates and one movie
+                stub from the &ldquo;just hanging out&rdquo; era.
               </p>
             </div>
 
@@ -512,20 +646,45 @@ export default function Act2EditorialSpreads() {
                 >
                 {COLLAGE_ITEMS.map((item, cIdx) => {
                   const isExpanded = Boolean(expandedCards[item.id]);
+                  const hasPhoto = item.slot.src.trim().length > 0;
                   return (
                     <article
                       key={item.id}
                       className="montage-plate act2-horiz-card"
                       style={{ '--card-i': cIdx } as CSSProperties}
                     >
-                      <PlaceholderSlot
-                        slotKey={item.slot.key}
-                        kind={item.slot.kind}
-                        label={item.slot.label}
-                        src={item.slot.src}
-                        aspectRatio={item.aspectRatio}
-                        caption={item.caption}
-                      />
+                      {hasPhoto ? (
+                        <button
+                          type="button"
+                          className="firsts-photo-trigger"
+                          onClick={() => openLightbox(item.id)}
+                          aria-label={`Open full photo: ${item.title}`}
+                        >
+                          <PlaceholderSlot
+                            slotKey={item.slot.key}
+                            kind={item.slot.kind}
+                            label={item.slot.label}
+                            src={item.slot.src}
+                            aspectRatio={item.aspectRatio}
+                            caption={item.caption}
+                            objectPosition="center 20%"
+                          />
+                          <span className="firsts-photo-trigger__badge font-meta" aria-hidden="true">
+                            <Maximize2 size={12} />
+                            View full
+                          </span>
+                        </button>
+                      ) : (
+                        <PlaceholderSlot
+                          slotKey={item.slot.key}
+                          kind={item.slot.kind}
+                          label={item.slot.label}
+                          src={item.slot.src}
+                          aspectRatio={item.aspectRatio}
+                          caption={item.caption}
+                          objectPosition="center 20%"
+                        />
+                      )}
                       <div className="montage-caption-row">
                         <h3 className="montage-title">{item.title}</h3>
                         <button
@@ -635,12 +794,12 @@ export default function Act2EditorialSpreads() {
                 />
               </div>
               <div className="act2-horiz-stops font-meta" role="group" aria-label="Exhibition stops">
-                {(['DANDIYA', 'GOLGAPPE', 'BIKE', 'TASM 2'] as const).map((label, sIdx) => (
+                {(['DANDIYA I', 'DANDIYA II', 'GOLGAPPE', 'BIKE', 'HELMETS', 'TASM 2', 'TICKET'] as const).map((label, sIdx) => (
                   <button
                     key={label}
                     type="button"
                     className={`act2-horiz-stop-btn ${railUi.activeStop === sIdx ? 'is-active' : ''}`}
-                    onClick={() => jumpToRailProgress(stopsRef.current[sIdx] ?? sIdx / 3)}
+                    onClick={() => jumpToRailProgress(stopsRef.current[sIdx] ?? sIdx / 6)}
                   >
                     {label}
                   </button>
@@ -667,7 +826,7 @@ export default function Act2EditorialSpreads() {
             Chef Bhondu
           </h2>
           <p className="spread-section-sub">
-            An completely biased, 100% honest review of your cooking — especially that onion
+            A completely biased, 100% honest review of your cooking — especially that onion
             sandwich.
           </p>
         </div>
@@ -736,6 +895,76 @@ export default function Act2EditorialSpreads() {
         </div>
       </article>
 
+      {/* Interlude — Digicam Flash Feature */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Digicam Flash Selfie">
+        <div className="ed-interlude--feature-wide">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveDigicam.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveDigicam.label}
+            src={MEDIA_SLOTS.archiveDigicam.src}
+            aspectRatio="4 / 3"
+            objectPosition="center 25%"
+            caption="Flash digicam selfie — officially the It Couple frame."
+          />
+          <div className="ed-interlude__copy">
+            <span className="ed-meta-label">Flash Frame • Zero Retakes</span>
+            <h3 className="ed-interlude__title">The &ldquo;It Couple&rdquo; Digicam Shot</h3>
+            <p className="ed-interlude__body">
+              Hard flash, blue wall, grain turned all the way up — somehow the most effortlessly
+              editorial photo we&apos;ve ever taken.
+            </p>
+          </div>
+        </div>
+      </ScrollMotionSection>
+
+      {/* ===================================================================
+          SPREAD 4: SMRITI VAN & RAINY DAYS
+         =================================================================== */}
+      <ScrollMotionSection as="article" className="spread-section" ariaLabelledBy="spread-smriti-title">
+        <div className="spread-watermark font-editorial" aria-hidden="true">
+          RAIN
+        </div>
+        <div className="spread-section-header">
+          <h2 id="spread-smriti-title" className="spread-section-title">
+            Smriti Van &amp; Rainy-Day Chaos
+          </h2>
+          <p className="spread-section-sub">
+            One oversized raincoat, a pink polka-dot umbrella, and zero dry shoes.
+          </p>
+        </div>
+
+        <div className="smriti-van-grid">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.smritiVanUmbrella.key}
+            kind="image"
+            label={MEDIA_SLOTS.smritiVanUmbrella.label}
+            src={MEDIA_SLOTS.smritiVanUmbrella.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 22%"
+            caption="Pink umbrella duty on the wet wooden bridge."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.smritiVanPark.key}
+            kind="image"
+            label={MEDIA_SLOTS.smritiVanPark.label}
+            src={MEDIA_SLOTS.smritiVanPark.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 22%"
+            caption="Smriti Van canopy — pretending I wasn’t bending down."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.smritiVanPeek.key}
+            kind="image"
+            label={MEDIA_SLOTS.smritiVanPeek.label}
+            src={MEDIA_SLOTS.smritiVanPeek.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 22%"
+            caption="Peak raincoat teamwork, zero personal space."
+          />
+        </div>
+      </ScrollMotionSection>
+
       {/* ===================================================================
           ACT 2 -> ACT 3 CTA
          =================================================================== */}
@@ -751,6 +980,83 @@ export default function Act2EditorialSpreads() {
           <ArrowRight size={15} />
         </button>
       </footer>
+
+      {/* Smooth Full-Photo Lightbox Portal (escapes rail transform context) */}
+      {activeLightboxItem && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              className={`firsts-lightbox ${isLightboxClosing ? 'is-closing' : ''}`}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="firsts-lightbox-title"
+              onClick={(event) => {
+                if (event.target === event.currentTarget) closeLightbox();
+              }}
+            >
+              <button
+                type="button"
+                className="firsts-lightbox__close"
+                onClick={closeLightbox}
+                aria-label="Close full photo"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+
+              {loadedCollageItems.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    className="firsts-lightbox__nav firsts-lightbox__nav--prev"
+                    onClick={() => stepLightbox(-1)}
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft size={22} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="firsts-lightbox__nav firsts-lightbox__nav--next"
+                    onClick={() => stepLightbox(1)}
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight size={22} aria-hidden="true" />
+                  </button>
+                </>
+              ) : null}
+
+              <div className="firsts-lightbox__panel">
+                <div className="firsts-lightbox__media">
+                  <img
+                    key={activeLightboxItem.id}
+                    src={activeLightboxItem.slot.src}
+                    alt={activeLightboxItem.slot.label}
+                    className="firsts-lightbox__img"
+                    decoding="async"
+                  />
+                </div>
+
+                <div className="firsts-lightbox__copy">
+                  <span className="firsts-lightbox__index font-meta">
+                    Plate 0{activeLightboxIdx + 1} / 0{loadedCollageItems.length}
+                  </span>
+                  <h3 id="firsts-lightbox-title" className="firsts-lightbox__title font-editorial">
+                    {activeLightboxItem.title}
+                  </h3>
+                  <p className="firsts-lightbox__caption font-literary">
+                    {activeLightboxItem.caption}
+                  </p>
+                  <div className="firsts-lightbox__rule" />
+                  <p className="firsts-lightbox__note font-literary">
+                    <strong>{activeLightboxItem.memoryTitle}:</strong> {activeLightboxItem.memoryNote}
+                  </p>
+                  <p className="firsts-lightbox__hand font-handwritten">
+                    {activeLightboxItem.handwrittenTag}
+                  </p>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

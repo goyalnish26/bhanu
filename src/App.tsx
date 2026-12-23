@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import ActNavigation, { EditorialFooter } from './components/ActNavigation';
+import AsciiEyesOverlay from './components/AsciiEyesOverlay';
 import BouquetIntro from './components/BouquetIntro';
 import ChhotaMomoVault from './components/ChhotaMomoVault';
 import CustomCursor from './components/CustomCursor';
@@ -35,6 +36,7 @@ export default function App() {
   const [displayedAct, setDisplayedAct] = useState<ActId>(currentAct);
   const [curtainPhase, setCurtainPhase] = useState<CurtainPhase>('idle');
   const [curtainTarget, setCurtainTarget] = useState<ActId>(currentAct);
+  const [showEyesPrelude, setShowEyesPrelude] = useState<boolean>(false);
 
   const prevActRef = useRef<ActId>(currentAct);
   const timersRef = useRef<number[]>([]);
@@ -62,6 +64,13 @@ export default function App() {
     if ((fromAct === 0 && currentAct === 1) || reducedMotion) {
       setDisplayedAct(currentAct);
       setCurtainPhase('idle');
+      return;
+    }
+
+    // Play the cinematic ASCII Eyes prelude before entering the Twilight shift (Act II -> Act III)
+    if (fromAct === 2 && currentAct === 3) {
+      setCurtainPhase('idle');
+      setShowEyesPrelude(true);
       return;
     }
 
@@ -151,6 +160,15 @@ export default function App() {
       {isUnsealed ? <VinylPlayer /> : null}
       <ChhotaMomoVault />
       <CustomCursor />
+      {showEyesPrelude ? (
+        <AsciiEyesOverlay
+          onComplete={() => {
+            setShowEyesPrelude(false);
+            setDisplayedAct(3);
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          }}
+        />
+      ) : null}
       {showIntro ? (
         <BouquetIntro
           onStartExit={() => setIntroExiting(true)}

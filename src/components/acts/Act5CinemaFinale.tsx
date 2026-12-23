@@ -8,6 +8,7 @@ import {
   usePointerParallax,
 } from '../../hooks/useScrollProgress';
 import PlaceholderSlot from '../PlaceholderSlot';
+import ScrollMotionSection from '../ScrollMotionSection';
 import '../../styles/acts45.css';
 
 interface ReceiptLine {
@@ -57,7 +58,7 @@ export default function Act5CinemaFinale() {
       },
       {
         label: 'HAPPY DANCE',
-        value: stats.happyDanceUnlocked ? 'Unlocked' : 'Queued',
+        value: stats.happyDanceUnlocked ? 'Active' : 'Queued',
       },
       {
         label: 'QUIZ / ENVELOPES',
@@ -281,7 +282,7 @@ export default function Act5CinemaFinale() {
       </header>
 
       <div className="act5-stack">
-        {/* 1. Cinema-Proportioned Screening Plate */}
+        {/* 1. Vertical Cinema Playbill (9:16 portrait video framed cleanly with zero crop) */}
         <article
           ref={cinemaRef}
           className="act5-cinema act5-cinema--scroll"
@@ -290,7 +291,7 @@ export default function Act5CinemaFinale() {
           <div className="act5-cinema__marquee">
             <span className="act5-cinema__tag font-meta">
               <Film size={13} aria-hidden="true" />
-              Feb 11 • Propose Day
+              Feb 11 • Propose Day • Vertical Premiere
             </span>
             <button
               type="button"
@@ -305,14 +306,50 @@ export default function Act5CinemaFinale() {
             </button>
           </div>
 
-          <PlaceholderSlot
-            slotKey="feb11ProposeVideo"
-            kind="video"
-            label={MEDIA_SLOTS.feb11ProposeVideo.label}
-            dark
-            aspectRatio="16 / 9"
-            caption='Feb 11 — stopping the car, down on one knee with a bouquet, "OK Jaanu" on the car speakers, and you in that saree.'
-          />
+          <div className="act5-cinema-playbill">
+            <PlaceholderSlot
+              slotKey="feb11ProposeVideo"
+              kind="video"
+              label={MEDIA_SLOTS.feb11ProposeVideo.label}
+              src={MEDIA_SLOTS.feb11ProposeVideo.src}
+              dark
+              portraitReel
+              caption='Feb 11 — original vertical reel, framed whole without cropping.'
+            />
+
+            <div className="act5-cinema-playbill__notes">
+              <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
+                Feature Screening &bull; 9:16 Portrait Print
+              </span>
+              <h2 className="act5-cinema-playbill__title font-editorial">
+                Stopping the Car, One Knee &amp; That Saree
+              </h2>
+              <p className="act5-cinema-playbill__body font-literary">
+                Since the real clip was shot vertically, we gave it a proper portrait theater plate
+                instead of chopping the frame. Press play and cue &ldquo;OK Jaanu&rdquo; whenever
+                you want the full Feb 11 feeling back.
+              </p>
+
+              <div className="act5-cinema-playbill__meta font-meta">
+                <div className="act5-cinema-playbill__item">
+                  <span className="act5-cinema-playbill__key">Date</span>
+                  <span className="act5-cinema-playbill__val">February 11 • Propose Day</span>
+                </div>
+                <div className="act5-cinema-playbill__item">
+                  <span className="act5-cinema-playbill__key">Soundtrack</span>
+                  <span className="act5-cinema-playbill__val">&ldquo;OK Jaanu&rdquo; on car speakers</span>
+                </div>
+                <div className="act5-cinema-playbill__item">
+                  <span className="act5-cinema-playbill__key">Runtime</span>
+                  <span className="act5-cinema-playbill__val">00:46 • Full vertical frame</span>
+                </div>
+                <div className="act5-cinema-playbill__item">
+                  <span className="act5-cinema-playbill__key">Lead Role</span>
+                  <span className="act5-cinema-playbill__val">Bhondu in that saree</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
 
         {/* 2. Editor's Letter + 3. Keepsake Thermal Receipt */}
@@ -449,6 +486,32 @@ export default function Act5CinemaFinale() {
             </button>
           </aside>
         </div>
+
+        {/* 4. Single Quiet Closing Frame (instead of a heavy photo dump) */}
+        <ScrollMotionSection as="footer" className="act5-closing-snap" ariaLabel="Closing Mirror Snapshot">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveMirrorGreen.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveMirrorGreen.label}
+            src={MEDIA_SLOTS.archiveMirrorGreen.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 26%"
+            dark
+            caption="Wavy green mirror — signing off Vol. 25.12."
+          />
+          <div className="ed-interlude__copy">
+            <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
+              End Frame &bull; See You in Vol. 26
+            </span>
+            <h2 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
+              More Unplanned Photos Coming All Year
+            </h2>
+            <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
+              The rest of the roll is already tucked between the chapters above — right where every
+              memory actually belongs. Save your receipt, keep smiling, Happy Birthday Bhondu.
+            </p>
+          </div>
+        </ScrollMotionSection>
       </div>
     </section>
   );

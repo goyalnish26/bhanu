@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { LockOpen, Sparkles, X } from 'lucide-react';
+import { LockOpen, X } from 'lucide-react';
 import { Vault } from '@lucasmarkes/hairline/react';
 import { MEDIA_SLOTS } from '../config/mediaManifest';
 import { useEditorial } from '../context/EditorialContext';
@@ -46,7 +46,7 @@ export default function ChhotaMomoVault() {
         <div className="momo-vault-folio">
           <span className="momo-vault-folio__tag font-meta">
             <LockOpen size={12} aria-hidden="true" />
-            Secret Archive &bull; 4-Tap Unlock
+            Secret Archive &bull; 4-Tap Access
           </span>
 
           <button
@@ -67,11 +67,8 @@ export default function ChhotaMomoVault() {
             </h2>
             <p className="momo-vault-sub font-literary">
               Sticking your arms out, making that face, and calling yourself a
-              small momo — plus all the goofy clips &amp; doggo songs:{' '}
-              <strong>
-                [PLACEHOLDER: Bloopers, Goofy Faces &amp; Doggo Song Clips]
-              </strong>
-              .
+              small momo — plus the goofy clips and bonus outtakes tucked away
+              here.
             </p>
           </div>
           <Vault
@@ -89,8 +86,10 @@ export default function ChhotaMomoVault() {
               slotKey="vaultBlooperReel"
               kind="video"
               label={MEDIA_SLOTS.vaultBlooperReel.label}
-              aspectRatio="16 / 9"
-              caption="Uncut bloopers, Chhota Momo arms-out impressions, and zero filter."
+              src={MEDIA_SLOTS.vaultBlooperReel.src}
+              portraitReel
+              loopMuted
+              caption="Cute vertical micro-clip — looping silently, unmute or pause anytime."
             />
           </div>
 
@@ -98,17 +97,33 @@ export default function ChhotaMomoVault() {
             slotKey="vaultGoofyFaceOne"
             kind="image"
             label={MEDIA_SLOTS.vaultGoofyFaceOne.label}
+            src={MEDIA_SLOTS.vaultGoofyFaceOne.src}
             aspectRatio="4 / 5"
-            caption="Goofy face #01 — the classic Chhota Momo expression."
+            objectPosition="center 22%"
+            caption="Goofy face #01 — the pink STUDDS helmet era."
           />
 
           <PlaceholderSlot
             slotKey="vaultGoofyFaceTwo"
             kind="image"
             label={MEDIA_SLOTS.vaultGoofyFaceTwo.label}
+            src={MEDIA_SLOTS.vaultGoofyFaceTwo.src}
             aspectRatio="4 / 5"
-            caption="Goofy face #02 — extra-spicy chutney aftermath."
+            objectPosition="center 22%"
+            caption="Goofy face #02 — Smriti Van raincoat supremacy."
           />
+
+          <div className="momo-vault-grid__wide">
+            <PlaceholderSlot
+              slotKey="vaultHiKids"
+              kind="image"
+              label={MEDIA_SLOTS.vaultHiKids.label}
+              src={MEDIA_SLOTS.vaultHiKids.src}
+              aspectRatio="3 / 4"
+              objectPosition="center 25%"
+              caption="“Hi kids, this is your mom.” — archived permanently."
+            />
+          </div>
 
           <div className="momo-vault-grid__wide">
             <PlaceholderSlot
@@ -125,11 +140,6 @@ export default function ChhotaMomoVault() {
             className="font-handwritten"
             style={{ fontSize: '1.35rem', color: 'var(--accent-rose)' }}
           >
-            <Sparkles
-              size={14}
-              style={{ verticalAlign: '-2px', marginRight: '0.35rem' }}
-              aria-hidden="true"
-            />
             P.S. Honestly my favorite side of you.
           </span>
           <button

@@ -14,11 +14,11 @@ import {
   Award,
   Check,
   Coffee,
+  Film,
   Flame,
   Heart,
   Leaf,
   RotateCcw,
-  Sparkles,
   Utensils,
 } from 'lucide-react';
 import { Turntable } from '@lucasmarkes/hairline/react';
@@ -30,6 +30,7 @@ import {
   useStickyScrollTrack,
 } from '../../hooks/useScrollProgress';
 import PlaceholderSlot from '../PlaceholderSlot';
+import ScrollMotionSection from '../ScrollMotionSection';
 import '../../styles/acts01.css';
 
 interface QuizOption {
@@ -131,7 +132,7 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
       },
       {
         id: 'b',
-        label: 'Golgappe!',
+        label: 'Golgappe',
         isCorrect: true,
         reaction:
           'Golgappe on date one. Knew right then you were completely my kind of person.',
@@ -290,7 +291,7 @@ function renderFoodIcon(kind: FoodChoice['icon']) {
     case 'utensils':
       return <Utensils size={16} aria-hidden="true" />;
     case 'sparkles':
-      return <Sparkles size={16} aria-hidden="true" />;
+      return <Film size={16} aria-hidden="true" />;
     case 'leaf':
       return <Leaf size={16} aria-hidden="true" />;
     case 'coffee':
@@ -447,7 +448,7 @@ export default function Act1CoverAndGames() {
     }
     if (allPeakLove && !confettiFiredRef.current) {
       confettiFiredRef.current = true;
-      showToast('Happy Dance Unlocked — spontaneous shimmy mode active.');
+      showToast('Happy Dance active — spontaneous shimmy mode on.');
       try {
         confetti({
           particleCount: 65,
@@ -526,6 +527,7 @@ export default function Act1CoverAndGames() {
                     label={MEDIA_SLOTS.coverPortrait.label}
                     src={MEDIA_SLOTS.coverPortrait.src}
                     aspectRatio="3 / 4"
+                    objectPosition="center 25%"
                   />
                   <div className="act1-portrait-sheen" aria-hidden="true" />
                 </div>
@@ -602,6 +604,34 @@ export default function Act1CoverAndGames() {
           <span>PRINTED FOR BHONDU</span>
         </div>
       </div>
+
+      {/* Interlude — Off-Duty Frames */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Off-Duty Frames">
+        <div className="ed-interlude__kicker font-meta">
+          <span>OFF-DUTY FRAMES • ARCHIVE CLIPPINGS</span>
+          <span className="ed-interlude__note">Always the cutest person in the frame.</span>
+        </div>
+        <div className="ed-interlude--pair">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveSunflowers.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveSunflowers.label}
+            src={MEDIA_SLOTS.archiveSunflowers.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 20%"
+            caption="Sunflowers, glasses, and mid-call smiles."
+          />
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archivePuffer.key}
+            kind="image"
+            label={MEDIA_SLOTS.archivePuffer.label}
+            src={MEDIA_SLOTS.archivePuffer.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 20%"
+            caption="Winter puffer, regular Tuesday energy."
+          />
+        </div>
+      </ScrollMotionSection>
 
       {/* ===================================================================
           2. "BHONDU TEST" QUIZ
@@ -725,6 +755,29 @@ export default function Act1CoverAndGames() {
           </div>
         </div>
       </section>
+
+      {/* Interlude — Night Bike Solo */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Red Scarf Night Bike Frame">
+        <div className="ed-interlude--feature">
+          <PlaceholderSlot
+            slotKey={MEDIA_SLOTS.archiveBikeScarf.key}
+            kind="image"
+            label={MEDIA_SLOTS.archiveBikeScarf.label}
+            src={MEDIA_SLOTS.archiveBikeScarf.src}
+            aspectRatio="3 / 4"
+            objectPosition="center 24%"
+            caption="Red scarf, night bike, zero effort."
+          />
+          <div className="ed-interlude__copy">
+            <span className="ed-meta-label">Snapshot Break • Late Evening</span>
+            <h3 className="ed-interlude__title">Main-Character Energy Next to a Parked Bike</h3>
+            <p className="ed-interlude__body">
+              Before we argue about what to order next — just pausing to appreciate how you turn
+              literally any random roadside stop into a cover shot.
+            </p>
+          </div>
+        </div>
+      </ScrollMotionSection>
 
       {/* ===================================================================
           3. "ORDER KYA KAREIN?" DODGING BUTTON GAME
@@ -941,12 +994,38 @@ export default function Act1CoverAndGames() {
           })}
         </div>
 
+        <ScrollMotionSection className="happy-dance-reel-wrap" ariaLabel="Post-Bite Happy Dance Reel">
+          <PlaceholderSlot
+            slotKey="happyDanceVideo"
+            kind="video"
+            label={MEDIA_SLOTS.happyDanceVideo.label}
+            src={MEDIA_SLOTS.happyDanceVideo.src}
+            portraitReel
+            dark
+            caption="Official visual proof — zero staging, pure food joy."
+          />
+          <div className="happy-dance-reel-wrap__meta">
+            <span className="act1-dance-badge font-meta">
+              <Film size={13} aria-hidden="true" />
+              Archive Clip • Vertical 9:16
+            </span>
+            <h3 className="happy-dance-reel-wrap__title font-editorial">
+              Caught on Tape: The Post-Bite Happy Dance
+            </h3>
+            <p className="happy-dance-reel-wrap__note font-literary">
+              {allPeakLove
+                ? 'Peak Love confirmed — press play on Exhibit B and watch the shoulders do their own thing.'
+                : 'Evidence of what happens half a second after genuinely good food hits. Press play whenever you want a smile.'}
+            </p>
+          </div>
+        </ScrollMotionSection>
+
         {allPeakLove ? (
           <div className="act1-dance-banner" role="status">
             <div>
               <span className="act1-dance-badge font-meta">
-                <Sparkles size={13} aria-hidden="true" />
-                Happy Dance Unlocked
+                <Heart size={13} aria-hidden="true" />
+                Happy Dance Active
               </span>
               <h3
                 className="font-editorial"

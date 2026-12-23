@@ -1,4 +1,5 @@
-import { Camera, Film, Mic } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertCircle, Camera, Film, Mic } from 'lucide-react';
 import { MEDIA_SLOTS, type MediaSlotKey } from '../config/mediaManifest';
 import type { MediaKind } from '../types/editorial';
 
@@ -11,6 +12,12 @@ export interface PlaceholderSlotProps {
   caption?: string;
   className?: string;
   dark?: boolean;
+  /** Optional CSS object-position for image framing (e.g. 'center 22%'). */
+  objectPosition?: string;
+  /** Renders vertical 9:16 videos cleanly inside a centered matte theater frame without cropping. */
+  portraitReel?: boolean;
+  /** Autoplay muted loop for tiny silent GIF-like micro-clips. */
+  loopMuted?: boolean;
 }
 
 const KIND_META: Record<
@@ -31,6 +38,9 @@ export default function PlaceholderSlot({
   caption,
   className = '',
   dark = false,
+  objectPosition,
+  portraitReel = false,
+  loopMuted = false,
 }: PlaceholderSlotProps) {
   const manifestEntry =
     slotKey && slotKey in MEDIA_SLOTS
@@ -44,6 +54,11 @@ export default function PlaceholderSlot({
   const { badge, defaultRatio, Icon } = KIND_META[kind];
   const frameRatio = aspectRatio ?? defaultRatio;
   const hasMedia = resolvedSrc.length > 0;
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [resolvedSrc]);
 
   return (
     <figure
@@ -51,6 +66,7 @@ export default function PlaceholderSlot({
         'placeholder-slot',
         `placeholder-slot--${kind}`,
         dark ? 'placeholder-slot--dark' : '',
+        portraitReel ? 'placeholder-slot--portrait-reel' : '',
         hasMedia ? 'placeholder-slot--loaded' : 'placeholder-slot--empty',
         className,
       ]
@@ -61,27 +77,52 @@ export default function PlaceholderSlot({
       <div
         className="placeholder-slot__frame"
         style={
-          kind !== 'audio' && frameRatio !== 'auto'
+          kind !== 'audio' && frameRatio !== 'auto' && !portraitReel
             ? { aspectRatio: frameRatio }
             : undefined
         }
       >
-        {hasMedia ? (
+        {hasMedia && !hasError ? (
           kind === 'image' ? (
             <img
               src={resolvedSrc}
               alt={label}
               className="placeholder-slot__media"
+              style={objectPosition ? { objectPosition } : undefined}
               loading="lazy"
+              decoding="async"
+              onError={() => setHasError(true)}
             />
           ) : kind === 'video' ? (
-            <video
-              src={resolvedSrc}
-              controls
-              playsInline
-              preload="metadata"
-              className="placeholder-slot__media"
-            />
+            portraitReel ? (
+              <div className="placeholder-slot__reel-stage">
+                <video
+                  src={resolvedSrc}
+                  aria-label={label}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  loop={loopMuted}
+                  muted={loopMuted}
+                  autoPlay={loopMuted}
+                  className="placeholder-slot__reel-video"
+                  onError={() => setHasError(true)}
+                />
+              </div>
+            ) : (
+              <video
+                src={resolvedSrc}
+                aria-label={label}
+                controls
+                playsInline
+                preload="metadata"
+                loop={loopMuted}
+                muted={loopMuted}
+                autoPlay={loopMuted}
+                className="placeholder-slot__media"
+                onError={() => setHasError(true)}
+              />
+            )
           ) : (
             <div className="placeholder-slot__audio-wrap">
               <div className="placeholder-slot__audio-meta">
@@ -93,9 +134,26 @@ export default function PlaceholderSlot({
                 controls
                 preload="metadata"
                 className="placeholder-slot__audio"
+                onError={() => setHasError(true)}
               />
             </div>
           )
+        ) : hasError ? (
+          <div
+            className="placeholder-slot__empty-inner"
+            role="alert"
+            aria-label={`Unable to load ${label}`}
+          >
+            <div className="placeholder-slot__icon-wrap">
+              <AlertCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <span className="placeholder-slot__badge">MEDIA UNAVAILABLE</span>
+            <p className="placeholder-slot__label">{label}</p>
+            <p className="placeholder-slot__hint">
+              Could not load <code>{resolvedSrc}</code>. Check the file path in{' '}
+              <code>public/media/</code> and reload.
+            </p>
+          </div>
         ) : (
           <div
             className="placeholder-slot__empty-inner"
