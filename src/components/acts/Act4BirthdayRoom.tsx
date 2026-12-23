@@ -645,7 +645,7 @@ export default function Act4BirthdayRoom() {
           {!blownOut ? (
             <>
               <h2 className="act4-wish-title font-editorial">
-                Candles phoonk de ab
+                now blow the candles honeyy
               </h2>
               <p className="act4-wish-desc font-literary">
                 Mic on kar aur laptop ki taraf phoonk maar. Bar mark cross krte hi
@@ -752,8 +752,12 @@ export default function Act4BirthdayRoom() {
                 Happy Birthday, Bhondu.
               </h2>
               <p className="act4-wish-desc font-literary">
-                Candles bujh gayi aur wish lock ho gayi. Bas ek last page bacha h,
-                Feb 11 aur tera receipt.
+                happpppiiieeessttttt birrtthhdaayyyyy myyy babbyyyy , I love youuu sooo dammnnn
+                much and im so happy that i met you , you are the best thing ever happened to me
+                i swear 😭😭
+              </p>
+              <p className="act4-wish-desc font-literary" style={{ marginTop: '-0.35rem' }}>
+                i don&apos;t ever wanna lose you sweetheart
               </p>
 
               <div className="act4-pop-pills" aria-hidden="true">
@@ -818,17 +822,17 @@ export default function Act4BirthdayRoom() {
           aspectRatio="3 / 4"
           objectPosition="center 22%"
           dark
-          caption="Pink heart balloons, bouquet aur poori smile."
+          caption="Flowers and pink balloons"
         />
         <div className="act4-portrait-strip__copy">
           <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
             Birthday Photo • Vol. 25.12
           </span>
           <h3 className="font-editorial" style={{ margin: 0, fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)', color: '#FBF5EE' }}>
-            Ye flowers &amp; balloons wali photo hamesha save rahegi
+            Flowers &amp; Balloons
           </h3>
           <p className="font-literary" style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.72, color: 'rgba(251, 245, 238, 0.82)', maxWidth: '48ch' }}>
-            Tu har December 25 ko aisi hi khush rahe, bas itni si wish h meri.
+            Tu har December 25 ko aisi hi khush rahe, bss itni si wish h meri.
           </p>
         </div>
       </ScrollMotionSection>
@@ -836,8 +840,8 @@ export default function Act4BirthdayRoom() {
       {/* Editorial Party Mirror Strip */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Festive Celebration Trio">
         <div className="ed-interlude__kicker font-meta">
-          <span>PARTY PHOTOS • MIRROR CHECKS</span>
-          <span className="ed-interlude__note">Hamesha tere bagal mein hi celebrate krna h.</span>
+          <span>PARTY ROLL</span>
+          <span className="ed-interlude__note">Always right next to you.</span>
         </div>
         <div className="ed-interlude--trio">
           <PlaceholderSlot
@@ -848,7 +852,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="3 / 4"
             objectPosition="center 20%"
             dark
-            caption="Bas yahin sabse sahi lagti h tu."
+            caption="Festive evening"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveMirror1.key}
@@ -858,7 +862,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="4 / 3"
             objectPosition="center 24%"
             dark
-            caption="Mirror selfie, beech mein hans rhi h."
+            caption="Mirror selfie"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveMirror2.key}
@@ -868,7 +872,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="4 / 3"
             objectPosition="center 24%"
             dark
-            caption="Mirror selfie, ek aur take."
+            caption="Take two"
           />
         </div>
       </ScrollMotionSection>

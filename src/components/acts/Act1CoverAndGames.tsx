@@ -511,7 +511,7 @@ export default function Act1CoverAndGames() {
 
                 <div className="act1-cover-line">
                   <h2 className="act1-cover-headline font-editorial">
-                    Woh Post-Bite Happy Dance
+                    The Post-Bite Happy Dance
                   </h2>
                   <p className="act1-cover-dek font-literary">
                     Kuch tasty khila do aur aadhe second mein dekhna, kandhe
@@ -540,10 +540,10 @@ export default function Act1CoverAndGames() {
               <div className="act1-cover-col act1-cover-col--right">
                 <div className="act1-cover-line">
                   <h2 className="act1-cover-headline font-editorial">
-                    Bachpan wala “Noel” &amp; 1D Phase
+                    Childhood &ldquo;Noel&rdquo; &amp; the 1D Phase
                   </h2>
                   <p className="act1-cover-dek font-literary">
-                    Abhi tak yaad h ki Harry ke “her name is Noel” ki wajah se
+                    Abhi tak yaad h ki Harry ke &ldquo;her name is Noel&rdquo; ki wajah se
                     tune apna naam Noel rakh liya tha.
                   </p>
                 </div>
@@ -609,8 +609,8 @@ export default function Act1CoverAndGames() {
       {/* Interlude — Off-Duty Frames */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Off-Duty Frames">
         <div className="ed-interlude__kicker font-meta">
-          <span>RANDOM CLICKS</span>
-          <span className="ed-interlude__note">Har photo mein cutest tu hi lagti h.</span>
+          <span>OFF-DUTY FRAMES</span>
+          <span className="ed-interlude__note">Always the cutest one in the frame.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -620,7 +620,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveSunflowers.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Sunflowers, chashma aur call wali smile."
+            caption="Sunflowers and glasses"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archivePuffer.key}
@@ -629,7 +629,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archivePuffer.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Normal winter jacket wali photo, phir bhi cute."
+            caption="Just a normal afternoon"
           />
         </div>
       </ScrollMotionSection>
@@ -766,14 +766,13 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveBikeScarf.src}
             aspectRatio="3 / 4"
             objectPosition="center 24%"
-            caption="Red scarf, raat ki bike, mast photo."
+            caption="Red scarf, parked bike"
           />
           <div className="ed-interlude__copy">
-            <span className="ed-meta-label">Raat ka click</span>
-            <h3 className="ed-interlude__title">Parked bike ke paas bhi poori model lag rhi h</h3>
+            <span className="ed-meta-label">Late Evening</span>
+            <h3 className="ed-interlude__title">Red Scarf &amp; Bike Night</h3>
             <p className="ed-interlude__body">
-              Aage order decide krne se pehle bas ye photo dekh le. Kahi bhi
-              khadi ho jaaye, badiya click aa hi jaata h tera.
+              Anywhere we stop somehow ends up being a good photo of you.
             </p>
           </div>
         </div>
@@ -1003,20 +1002,20 @@ export default function Act1CoverAndGames() {
             portraitReel
             posterAt={7}
             dark
-            caption="Koi acting nhi h, bilkul real reaction."
+            caption="I just love it when you do this little dance whenever you eat something yummmm 😭🤌"
           />
           <div className="happy-dance-reel-wrap__meta">
             <span className="act1-dance-badge font-meta">
               <Film size={13} aria-hidden="true" />
-              Real Clip • Vertical
+              Video • Happy Dance
             </span>
             <h3 className="happy-dance-reel-wrap__title font-editorial">
-              Happy Dance ka pakka proof
+              The Post-Bite Happy Dance
             </h3>
             <p className="happy-dance-reel-wrap__note font-literary">
               {allPeakLove
-                ? 'Teeno full ho gaye, ab play daba aur kandhe dekh.'
-                : 'Acha khana milte hi kya hota h, seedha video dekh le.'}
+                ? 'I just love it when you do this little dance whenever you eat something yummmm 😭🤌'
+                : 'I just love it when you do this little dance whenever you eat something yummmm 😭🤌'}
             </p>
           </div>
         </ScrollMotionSection>

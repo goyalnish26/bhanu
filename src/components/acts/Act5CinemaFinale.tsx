@@ -413,7 +413,7 @@ export default function Act5CinemaFinale() {
                 Feature Screening &bull; 9:16 Portrait Print
               </span>
               <h2 className="act5-cinema-playbill__title font-editorial">
-                Gaadi rok k, bouquet leke, aur tu us saree mein
+                February 11 &bull; Propose Day
               </h2>
               <p className="act5-cinema-playbill__body font-literary">
                 Video portrait mein tha isliye poora frame seedha rakha h, kuch kaata nhi.
@@ -565,7 +565,7 @@ export default function Act5CinemaFinale() {
                   </p>
                   <button type="button" className="earphones-cue-btn" onClick={handleEarphoneCue}>
                     <Headphones size={14} />
-                    Ye wala yaad padh
+                    Read This Memory
                   </button>
                 </div>
               ) : (
@@ -739,14 +739,14 @@ export default function Act5CinemaFinale() {
             aspectRatio="3 / 4"
             objectPosition="center 26%"
             dark
-            caption="Green mirror selfie, Vol. 25.12 yahin close karte h."
+            caption="Wavy mirror selfie"
           />
           <div className="ed-interlude__copy">
             <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
-              Last Frame • Milte h Vol. 26 mein
+              End Frame • Vol. 25.12
             </span>
             <h2 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
-              Aur bhi bht saari random photos aani baaki h
+              More Memories Coming
             </h2>
             <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
               Baaki saari photos upar chapters ke beech mein daal di h, jaha unki sahi jagah thi.

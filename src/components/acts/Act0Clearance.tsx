@@ -590,16 +590,16 @@ export default function Act0Clearance() {
         <div className="act0-filigree-layer" aria-hidden="true">
           <div className="act0-filigree-frame" />
           <p className="act0-marginalia tl font-handwritten">
-            Bhondu ke liye, Dec 25, 2026
+            For Bhondu, Dec 25, 2026
           </p>
           <p className="act0-marginalia tr font-handwritten">
             a.k.a. Chhota Momo &amp; Noel
           </p>
           <p className="act0-marginalia bl font-handwritten">
-            Extra spicy chutney &amp; coffee compulsory
+            Extra spicy chutney &amp; coffee required
           </p>
           <p className="act0-marginalia br font-handwritten">
-            Tera birthday issue, seal kar diya h
+            Birthday issue, sealed for you
           </p>
         </div>
 
@@ -985,7 +985,7 @@ export default function Act0Clearance() {
         <div className="editorial-split-head editorial-split-head--compact">
           <div>
             <h1 className="act0-title font-editorial">
-              Pehle confirm kar lete h, tu hi Bhondu h na.
+              Wait — let&apos;s make sure it&apos;s you, Bhondu.
             </h1>
 
             <p className="act0-threshold-whisper font-handwritten">
@@ -1038,8 +1038,8 @@ export default function Act0Clearance() {
             <dt className="act0-ledger-key font-meta">Status</dt>
             <dd className="act0-ledger-val font-literary">
               {stallReason
-                ? 'Confirm ho gaya (patience bilkul nhi h)'
-                : 'Tere patience ka wait ho rha'}
+                ? 'Verified (patience bilkul nhi h)'
+                : 'Waiting on your patience'}
             </dd>
           </div>
         </dl>
@@ -1119,7 +1119,7 @@ export default function Act0Clearance() {
                 onClick={goToSealStep}
                 disabled={isEnteringPortal}
               >
-                {isEnteringPortal ? 'Khul rha h…' : 'Andar aa ja'}
+                {isEnteringPortal ? 'Opening...' : 'Continue'}
                 <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>

@@ -32,7 +32,7 @@ interface OpenWhenEnvelope {
 const ENVELOPES: OpenWhenEnvelope[] = [
   {
     id: 'sad-overthinking',
-    title: "Open When Tu Sad ya Overthink kr rhi ho",
+    title: "Open When You're Sad or Overthinking",
     sealLabel: 'B',
     body: [
       'Oye Bhondu. Jo bhi dimaag mein ghoom rha h abhi, ek second ruk, shoulders neeche kar aur aaram se saans le.',
@@ -45,7 +45,7 @@ const ENVELOPES: OpenWhenEnvelope[] = [
   },
   {
     id: 'miss-me',
-    title: 'Open When Tu Mujhe Miss kr rhi ho',
+    title: 'Open When You Miss Me',
     sealLabel: 'M',
     body: [
       'Agar main abhi saamne nhi hoon toh 5 second aankhein band krke play ke baad wali bike ride yaad kar. Thandi hawa, ek shared earphone aur poori shaanti.',
@@ -56,7 +56,7 @@ const ENVELOPES: OpenWhenEnvelope[] = [
   },
   {
     id: 'need-reminder',
-    title: 'Open When Tujhe ek Reminder chahiye ho',
+    title: 'Open When You Need a Reminder',
     sealLabel: '25',
     body: [
       'Agar kabhi bhool jaaye toh sun. Tu bilkul normal si shaamon ko bhi, chahe golgappe ho, bike practice ho, Jal Mahal wala pillar ya Tuesday ko banaya sandwich, meri favourite yaad bana deti h.',
@@ -169,7 +169,7 @@ export default function Act3RomanticShift() {
           src={MEDIA_SLOTS.herEyesBanner.src}
           aspectRatio="16 / 9"
           dark
-          caption="Golden hour, soft light. Ye aankhein dekh k hi ye poora page banaya h."
+          caption="Golden hour"
         />
         <div className="eyes-replay-bar">
           <button
@@ -193,8 +193,8 @@ export default function Act3RomanticShift() {
       {/* Interlude — Golden Night Diptych */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Favorite Festive Evening Frames">
         <div className="ed-interlude__kicker font-meta">
-          <span>EVENING PHOTOS • FAVOURITES</span>
-          <span className="ed-interlude__note">Sach mein meri sabse favourite photo h hamari.</span>
+          <span>EVENING ARCHIVE</span>
+          <span className="ed-interlude__note">Still my favourite photo of us.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -205,7 +205,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="Meri asli favourite photo of us."
+            caption="Still my favourite photo of us"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveClose.key}
@@ -215,7 +215,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Poori bheed ke beech bhi tera wo upar dekhna."
+            caption="Looking up in the crowd"
           />
         </div>
       </ScrollMotionSection>
@@ -262,7 +262,7 @@ export default function Act3RomanticShift() {
 
           <div className="jalmahal-prose-col">
             <h3 className="jalmahal-title">
-              Jal Mahal ke paas us pillar pe andhera hone tak baithe rehna
+              Winter Evening at Jal Mahal
             </h3>
             <p className="jalmahal-body editorial-dropcap">
               Bht alag si shaanti thi us shaam. Thandi hawa chal rhi thi, paani pe andhera ho
@@ -296,12 +296,12 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Udaipur, shaant paani aur pahad. Mast click h."
+            caption="Udaipur"
           />
           <div className="udaipur-postcard__copy">
-            <span className="ed-meta-label">Udaipur se</span>
+            <span className="ed-meta-label">Postcard</span>
             <h2 id="spread-udaipur-title" className="udaipur-postcard__title">
-              Shaant paani, pahad aur tu
+              Udaipur
             </h2>
             <p className="udaipur-postcard__body">
               Ye Jal Mahal nhi h, uski photo upar wale frame mein aayegi. Ye Udaipur wali photo
@@ -322,7 +322,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="Phoolon wala raasta aur fairy lights."
+            caption="Fairy lights"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveNightOut.key}
@@ -332,7 +332,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Dressed up night out, nazrein hi nhi hat rahi thin."
+            caption="Night out"
           />
         </div>
       </ScrollMotionSection>
@@ -452,13 +452,13 @@ export default function Act3RomanticShift() {
          =================================================================== */}
       <footer ref={footerRef} className="act-transition-footer act-transition-footer--scroll">
         <h3 className="act-transition-heading">
-          Chal ab cake kaatne ka time.
+          Birthday Cake Time
         </h3>
         <p className="act-transition-sub">
           Birthday room mein aa ja, ek achhi si wish maang aur candles phoonk de.
         </p>
         <button type="button" className="act-cta-btn" onClick={handleEnterAct4}>
-          Act IV: Birthday Room chalte h
+          Enter Act IV — The Birthday Room
           <ArrowRight size={15} />
         </button>
       </footer>

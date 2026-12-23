@@ -78,7 +78,7 @@ const COLLAGE_ITEMS: CollageItem[] = [
   },
   {
     id: 'bike',
-    title: "Dost ki Bike Training",
+    title: "Friend's Bike Training",
     slot: MEDIA_SLOTS.friendsBikePhoto,
     aspectRatio: '4 / 5',
     caption: 'Dost ki bike laani padi kyunki meri pe pair nhi pahunch rahe the',
@@ -530,12 +530,12 @@ export default function Act2EditorialSpreads() {
                 {commentaryMode === 'vogue' ? (
                   <div>
                     <blockquote className="commentary-vogue-quote">
-                      &ldquo;AIESEC onboarding ke beech hi hum takra gaye the, tab dono ko bilkul
-                      andaaza nhi tha ki aage kya hone wala h.&rdquo;
+                      &ldquo;Two people crossing paths during AIESEC onboarding, long before either
+                      of us knew what came next.&rdquo;
                     </blockquote>
                     <p className="commentary-vogue-copy editorial-dropcap">
-                      Onboarding ke shor ke beech ka clip h. Ab wapas dekho toh ajeeb sa achha lagta
-                      h ki sab kuch wahi se shuru hua tha.
+                      Shot right in the middle of onboarding week. Looking back at this clip now
+                      feels a little surreal knowing how much followed it.
                     </p>
                   </div>
                 ) : (
@@ -543,7 +543,7 @@ export default function Act2EditorialSpreads() {
                     <span className="ed-meta-label">Asli Scene</span>
                     <p className="commentary-reality-note">
                       &ldquo;Ruk… wo tu tha?!&rdquo; Mere bilkul bagal mein aankh band krke game
-                      khel rhi thi aur tujhe bahut time baad pata chala ki wo main tha.
+                      khel rhi thi aur tujhe bht time baad pata chala ki wo main tha.
                     </p>
                     <p className="commentary-reality-footnote">
                       Detective skills bilkul nil h Bhondu ke.
@@ -578,8 +578,8 @@ export default function Act2EditorialSpreads() {
       {/* Interlude — Dandiya Pout & Concert Night */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and Concert Snapshots">
         <div className="ed-interlude__kicker font-meta">
-          <span>BETWEEN CHAPTERS • NIGHT OUT</span>
-          <span className="ed-interlude__note">Thoda pout, thoda chaos.</span>
+          <span>NIGHT OUT</span>
+          <span className="ed-interlude__note">One pout, one concert.</span>
         </div>
         <div className="ed-interlude--mix">
           <PlaceholderSlot
@@ -589,7 +589,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveDandiyaPout.src}
             aspectRatio="4 / 3"
             objectPosition="center 24%"
-            caption="Under the Dandiya canopy — pout edition."
+            caption="Dandiya night"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveConcert.key}
@@ -598,7 +598,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveConcert.src}
             aspectRatio="3 / 4"
             objectPosition="center 26%"
-            caption="Concert night right by the barricade."
+            caption="Concert night"
           />
         </div>
       </ScrollMotionSection>
@@ -902,14 +902,13 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveDigicam.src}
             aspectRatio="4 / 3"
             objectPosition="center 25%"
-            caption="Digicam flash selfie, proper It Couple wali photo."
+            caption="The It Couple shot"
           />
           <div className="ed-interlude__copy">
-            <span className="ed-meta-label">Flash click, no retakes</span>
-            <h3 className="ed-interlude__title">Wo “It Couple” wali digicam photo</h3>
+            <span className="ed-meta-label">Digicam Flash</span>
+            <h3 className="ed-interlude__title">The It Couple Shot</h3>
             <p className="ed-interlude__body">
-              Hard flash, blue deewar, thoda grain. Pata nhi kaise, par ye abhi tak ki sabse
-              mast photo h hamari.
+              Hard flash, blue wall, no retakes. Still one of our best photos.
             </p>
           </div>
         </div>
@@ -924,10 +923,10 @@ export default function Act2EditorialSpreads() {
         </div>
         <div className="spread-section-header">
           <h2 id="spread-smriti-title" className="spread-section-title">
-            Smriti Van &amp; Rainy-Day Chaos
+            Smriti Van
           </h2>
           <p className="spread-section-sub">
-            Ek bada sa raincoat, ek pink polka-dot umbrella, aur geele joote.
+            One oversized raincoat, a pink umbrella, and wet shoes.
           </p>
         </div>
 
@@ -939,7 +938,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanUmbrella.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Pink umbrella duty, bridge pe poori baarish mein."
+            caption="Pink umbrella duty"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPark.key}
@@ -948,7 +947,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPark.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Smriti Van wali photo, jisme mujhe poora jhukna pada."
+            caption="Smriti Van in the rain"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPeek.key}
@@ -957,7 +956,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPeek.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Raincoat ke peeche se peek krna zaroori tha."
+            caption="Raincoat peek"
           />
         </div>
       </ScrollMotionSection>
@@ -967,13 +966,13 @@ export default function Act2EditorialSpreads() {
          =================================================================== */}
       <footer ref={footerRef} className="act-transition-footer act-transition-footer--scroll">
         <h3 className="act-transition-heading">
-          Chal ab masti band, thodi lights kam karte h.
+          Time to Turn the Lights Low
         </h3>
         <p className="act-transition-sub">
           Saari masti ke baad ab wo shaant, pyari shaamein jo kabhi bhoolni nhi h.
         </p>
         <button type="button" className="act-cta-btn" onClick={handleEnterAct3}>
-          Lights kam kr, Act III chalte h
+          Enter Act III
           <ArrowRight size={15} />
         </button>
       </footer>
