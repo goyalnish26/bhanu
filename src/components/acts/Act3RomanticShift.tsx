@@ -169,7 +169,7 @@ export default function Act3RomanticShift() {
           src={MEDIA_SLOTS.herEyesBanner.src}
           aspectRatio="16 / 9"
           dark
-          caption="Golden hour"
+          caption="Kishan Bagh — dhoop mein teri aankhein dekh k kam se kam 20 photos li thi"
         />
         <div className="eyes-replay-bar">
           <button
@@ -193,8 +193,8 @@ export default function Act3RomanticShift() {
       {/* Interlude — Golden Night Diptych */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Favorite Festive Evening Frames">
         <div className="ed-interlude__kicker font-meta">
-          <span>EVENING ARCHIVE</span>
-          <span className="ed-interlude__note">Still my favourite photo of us.</span>
+          <span>THIS YEAR&apos;S DANDIYA</span>
+          <span className="ed-interlude__note">Meri fav photo of us.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -205,7 +205,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="Still my favourite photo of us"
+            caption="Meri favourite photo, this year's Dandiya"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveClose.key}
@@ -215,7 +215,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Looking up in the crowd"
+            caption="Same Dandiya night"
           />
         </div>
       </ScrollMotionSection>
@@ -296,16 +296,15 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Udaipur"
+            caption="Udaipur ghat"
           />
           <div className="udaipur-postcard__copy">
-            <span className="ed-meta-label">Postcard</span>
+            <span className="ed-meta-label">Udaipur</span>
             <h2 id="spread-udaipur-title" className="udaipur-postcard__title">
-              Udaipur
+              Udaipur Ghat
             </h2>
             <p className="udaipur-postcard__body">
-              Ye Jal Mahal nhi h, uski photo upar wale frame mein aayegi. Ye Udaipur wali photo
-              h, aur sach batau toh bina kisi effort ke sabse sundar click h ye.
+              Ye teri Udaipur ghat wali photo mujhe bht pasand h. Shes so damn prettyyyyy.
             </p>
           </div>
         </div>
@@ -322,7 +321,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 24%"
             dark
-            caption="Fairy lights"
+            caption="Valentine's Day at The Farm — cutest date 🤌😭 literally an angel"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveNightOut.key}
@@ -332,7 +331,7 @@ export default function Act3RomanticShift() {
             aspectRatio="3 / 4"
             objectPosition="center 22%"
             dark
-            caption="Night out"
+            caption="New Year party — end moment pe confirm hua tha"
           />
         </div>
       </ScrollMotionSection>

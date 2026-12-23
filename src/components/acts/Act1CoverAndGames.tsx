@@ -533,7 +533,7 @@ export default function Act1CoverAndGames() {
                   <div className="act1-portrait-sheen" aria-hidden="true" />
                 </div>
                 <p className="act1-cover-note font-handwritten">
-                  Starring Bhondu (Chhota Momo &amp; Noel)
+                  Gaitor ki Chhatri — dupatta muh mein daba ke funny candid
                 </p>
               </div>
 
@@ -609,7 +609,7 @@ export default function Act1CoverAndGames() {
       {/* Interlude — Off-Duty Frames */}
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Off-Duty Frames">
         <div className="ed-interlude__kicker font-meta">
-          <span>OFF-DUTY FRAMES</span>
+          <span>GOVIND DEVJI &amp; MANSAROVAR</span>
           <span className="ed-interlude__note">Always the cutest one in the frame.</span>
         </div>
         <div className="ed-interlude--pair">
@@ -620,7 +620,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveSunflowers.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Sunflowers and glasses"
+            caption="New Year ki subah Govind Devji se sunflowers (pair mein, kyuki akele nhi dete)"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archivePuffer.key}
@@ -629,7 +629,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archivePuffer.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Just a normal afternoon"
+            caption="Random shaam Mansarovar jaate time, Been There ke bahar mera 10 min wait kiya tha"
           />
         </div>
       </ScrollMotionSection>
@@ -766,13 +766,14 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveBikeScarf.src}
             aspectRatio="3 / 4"
             objectPosition="center 24%"
-            caption="Red scarf, parked bike"
+            caption="Mussoorie wala scarf, on my bike"
           />
           <div className="ed-interlude__copy">
-            <span className="ed-meta-label">Late Evening</span>
-            <h3 className="ed-interlude__title">Red Scarf &amp; Bike Night</h3>
+            <span className="ed-meta-label">Mussoorie • AOT</span>
+            <h3 className="ed-interlude__title">The Eren &amp; Mikasa Scarf</h3>
             <p className="ed-interlude__body">
-              Anywhere we stop somehow ends up being a good photo of you.
+              Ye scarf main tere liye Mussoorie se laaya tha. Same scarf jo Eren ne Mikasa ko diya
+              tha AOT mein, aur bike meri h.
             </p>
           </div>
         </div>
@@ -1013,9 +1014,10 @@ export default function Act1CoverAndGames() {
               The Post-Bite Happy Dance
             </h3>
             <p className="happy-dance-reel-wrap__note font-literary">
-              {allPeakLove
-                ? 'I just love it when you do this little dance whenever you eat something yummmm 😭🤌'
-                : 'I just love it when you do this little dance whenever you eat something yummmm 😭🤌'}
+              I just love it when you do this little dance whenever you eat something yummmm 😭🤌
+            </p>
+            <p className="ed-meta-label" style={{ margin: '0.25rem 0 0', opacity: 0.78 }}>
+              Midori Cafe • mushroom ramen &amp; mushroom open toast
             </p>
           </div>
         </ScrollMotionSection>

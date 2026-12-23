@@ -48,22 +48,22 @@ const COLLAGE_ITEMS: CollageItem[] = [
     title: 'Dandiya Night: Year One',
     slot: MEDIA_SLOTS.dandiyaNightPhoto,
     aspectRatio: '3 / 4',
-    caption: 'Pichle saal ka Dandiya, jab hum dhang se mile the',
+    caption: 'Pichle saal ka Dandiya, jab baat cheet nhi thi par tu bht sundar lagi thi',
     memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Dandiya pe hum proper mile the. Dono sticks leke aise act kr rahe the jaise step aate hon, jabki bas baat krne ka bahaana chahiye tha.',
-    handwrittenTag: 'Steps bekaar the, par raat mast thi.',
+      'Pichle saal Dandiya mein humari koi baat cheet nhi thi, par mujhe tu dekh k itni sundar lag gyi thi. Aur ghar jaate time main tujhe rukne ko bhi bol rha tha 😂😂',
+    handwrittenTag: 'Tab se hi yaad h.',
   },
   {
     id: 'dandiya-two',
     title: 'Dandiya Night: Year Two',
     slot: MEDIA_SLOTS.dandiyaYearTwoPhoto,
     aspectRatio: '3 / 4',
-    caption: 'Is saal ka Dandiya, warm lights aur wahi bekaar steps',
+    caption: 'Is saal ka Dandiya',
     memoryTitle: 'Then vs Now',
     memoryNote:
-      'Same energy, photos thodi zyada achhi aa gayi, aur maza bhi utna hi aaya.',
-    handwrittenTag: 'Har saal ka favourite tradition.',
+      'Pichle saal sirf rukne ko bola tha, is saal saath khade hoke itni mast photos aa gayi.',
+    handwrittenTag: 'Same Dandiya, totally different chapter.',
   },
   {
     id: 'golgappe',
@@ -78,36 +78,36 @@ const COLLAGE_ITEMS: CollageItem[] = [
   },
   {
     id: 'bike',
-    title: "Friend's Bike Training",
+    title: 'Front Seat on My Bike',
     slot: MEDIA_SLOTS.friendsBikePhoto,
     aspectRatio: '4 / 5',
-    caption: 'Dost ki bike laani padi kyunki meri pe pair nhi pahunch rahe the',
+    caption: 'Tujhe bike pe aage baithna tha, toh bitha diya aur teri friend ne click li',
     memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Meri bike pe tere pair zameen tak pahunchne ko hi ready nhi the. Isliye dost ki bike mangwa ke training karwai, aur turns toh puch hi mat.',
-    handwrittenTag: 'Height issues wins again.',
+      'Ye bike training wali nhi h. Tujhe bike pe aage baithna tha toh maine bitha diya aur teri friend ne ye photo li thi.',
+    handwrittenTag: 'Front seat reserved.',
   },
   {
     id: 'bike-helmets',
-    title: 'Helmet Squad',
+    title: 'Same Day, Full Helmets',
     slot: MEDIA_SLOTS.bikeHelmetsPhoto,
     aspectRatio: '4 / 5',
-    caption: 'Usi din ki photo, full helmet, zero seriousness',
+    caption: 'Ussi din ki photo jab tu aage baithi thi',
     memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Do helmets, ek bike, aur normal practice mein bhi itna zyada hans rahe the hum.',
-    handwrittenTag: 'Road pe khatra.',
+      'Same din jab front seat pe bithaaya tha. Dono helmets lagake poori smile.',
+    handwrittenTag: 'Best front-seat passenger.',
   },
   {
     id: 'tasm2',
     title: 'TASM 2 Movie Day',
     slot: MEDIA_SLOTS.tasm2MoviePhoto,
     aspectRatio: '3 / 4',
-    caption: 'Ticket ke bagal wali photo, green plushie ke saath',
+    caption: 'GT kids hall ke bahar — soft toy almost teri height ka tha',
     memoryTitle: 'Scene kya tha',
     memoryNote:
-      'Movie ka plot kisiko yaad nhi, par ye din abhi tak yaad h.',
-    handwrittenTag: 'Permanent yaad.',
+      'TASM 2 dekhne gye the toh ticket GT ke kids wale hall mein mili thi. Waha ye soft toy tha jo lagbhag teri height ke barabar tha, it was so cute.',
+    handwrittenTag: 'Same height competition.',
   },
 ];
 
@@ -575,11 +575,11 @@ export default function Act2EditorialSpreads() {
         </div>
       </article>
 
-      {/* Interlude — Dandiya Pout & Concert Night */}
-      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and Concert Snapshots">
+      {/* Interlude — Dandiya & Chaar Diwaari Concert */}
+      <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and Chaar Diwaari Concert">
         <div className="ed-interlude__kicker font-meta">
-          <span>NIGHT OUT</span>
-          <span className="ed-interlude__note">One pout, one concert.</span>
+          <span>DANDIYA &amp; CHAAR DIWAARI</span>
+          <span className="ed-interlude__note">Gaane nhi aate the, par din cute tha.</span>
         </div>
         <div className="ed-interlude--mix">
           <PlaceholderSlot
@@ -589,7 +589,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveDandiyaPout.src}
             aspectRatio="4 / 3"
             objectPosition="center 24%"
-            caption="Dandiya night"
+            caption="This year's Dandiya"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveConcert.key}
@@ -598,7 +598,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveConcert.src}
             aspectRatio="3 / 4"
             objectPosition="center 26%"
-            caption="Concert night"
+            caption="Chaar Diwaari concert — gaane aate nhi the par din cute tha"
           />
         </div>
       </ScrollMotionSection>
@@ -902,13 +902,14 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.archiveDigicam.src}
             aspectRatio="4 / 3"
             objectPosition="center 25%"
-            caption="The It Couple shot"
+            caption="Taken on her digicam"
           />
           <div className="ed-interlude__copy">
-            <span className="ed-meta-label">Digicam Flash</span>
+            <span className="ed-meta-label">Her Digicam</span>
             <h3 className="ed-interlude__title">The It Couple Shot</h3>
             <p className="ed-interlude__body">
-              Hard flash, blue wall, no retakes. Still one of our best photos.
+              Tere digicam se li thi ye photo. Hum dono ko bht hot lagi thi, sahi mein mast lag rhe
+              h isme.
             </p>
           </div>
         </div>
@@ -926,7 +927,9 @@ export default function Act2EditorialSpreads() {
             Smriti Van
           </h2>
           <p className="spread-section-sub">
-            One oversized raincoat, a pink umbrella, and wet shoes.
+            Uss din bht baarish hui thi, pure bheeg gaye the, par day well spent. Uske baad
+            swimming gaye the aur maine galti se video Snap story pe daal di thi. Tu 10-15 min
+            tak hassi thi aur main bht embarrass hua tha.
           </p>
         </div>
 
@@ -938,7 +941,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanUmbrella.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Pink umbrella duty"
+            caption="Poori baarish mein bheeg gaye"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPark.key}
@@ -947,7 +950,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPark.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Smriti Van in the rain"
+            caption="Day well spent"
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.smritiVanPeek.key}
@@ -956,7 +959,7 @@ export default function Act2EditorialSpreads() {
             src={MEDIA_SLOTS.smritiVanPeek.src}
             aspectRatio="3 / 4"
             objectPosition="center 22%"
-            caption="Raincoat peek"
+            caption="Snap story disaster right after"
           />
         </div>
       </ScrollMotionSection>

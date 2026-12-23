@@ -739,18 +739,18 @@ export default function Act5CinemaFinale() {
             aspectRatio="3 / 4"
             objectPosition="center 26%"
             dark
-            caption="Wavy mirror selfie"
+            caption="Michael movie ke baad Midori Cafe"
           />
           <div className="ed-interlude__copy">
             <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
-              End Frame • Vol. 25.12
+              Midori Cafe • Closing Frame
             </span>
             <h2 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
-              More Memories Coming
+              Best Mushroom Ramen &amp; Open Toast
             </h2>
             <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
-              Baaki saari photos upar chapters ke beech mein daal di h, jaha unki sahi jagah thi.
-              Apna receipt save kr lena, aur hamesha khush reh. Happy Birthday Bhondu.
+              Michael movie ke baad hum Midori gye the, wahi ka mushroom ramen &amp; open toast
+              kha ke tune wo Happy Dance kiya tha. Very cute day. Happy Birthday Bhondu.
             </p>
           </div>
         </ScrollMotionSection>
