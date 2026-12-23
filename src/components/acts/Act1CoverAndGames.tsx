@@ -1001,6 +1001,7 @@ export default function Act1CoverAndGames() {
             label={MEDIA_SLOTS.happyDanceVideo.label}
             src={MEDIA_SLOTS.happyDanceVideo.src}
             portraitReel
+            posterAt={7}
             dark
             caption="Official visual proof — zero staging, pure food joy."
           />

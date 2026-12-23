@@ -4,6 +4,7 @@ import { getVinylTrack, VINYL_TRACKS } from '../config/mediaManifest';
 import { useEditorial } from '../context/EditorialContext';
 import type { TrackId, VinylTrack } from '../types/editorial';
 import { formatAudioTime } from '../utils/formatTime';
+import { attachLiquidGlass } from '../utils/liquidGlass';
 import '../styles/acts45.css';
 
 export default function VinylPlayer() {
@@ -164,7 +165,12 @@ export default function VinylPlayer() {
       />
 
       {isExpanded ? (
-        <div className="vinyl-drawer" role="region" aria-label="Tracklist">
+        <div
+          ref={attachLiquidGlass}
+          className="vinyl-drawer liquid-glass"
+          role="region"
+          aria-label="Tracklist"
+        >
           <div className="vinyl-drawer__head">
             <span className="vinyl-drawer__title font-meta">
               <Disc3 size={12} aria-hidden="true" />
@@ -200,7 +206,7 @@ export default function VinylPlayer() {
         </div>
       ) : null}
 
-      <div className="vinyl-bar">
+      <div ref={attachLiquidGlass} className="vinyl-bar liquid-glass">
         <div className="vinyl-bar__main">
           <button
             type="button"

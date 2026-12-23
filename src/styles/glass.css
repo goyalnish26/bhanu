@@ -1,0 +1,423 @@
+/* ==========================================================================
+   LIQUID GLASS + PREMIUM FINISH (imported last)
+   ========================================================================== */
+:root,
+[data-theme='editorial'] {
+  --glass-tint: rgba(253, 245, 238, 0.66);
+  --glass-solid: #FBF4EB;
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-edge-soft: rgba(142, 21, 58, 0.16);
+  --glass-shine: rgba(255, 255, 255, 0.6);
+  --glass-drop: rgba(242, 184, 204, 0.62);
+  --glass-shadow: 0 14px 34px -14px rgba(93, 13, 37, 0.34), 0 3px 9px -4px rgba(93, 13, 37, 0.18);
+  --print-shadow: 0 26px 46px -28px rgba(93, 13, 37, 0.5), 0 6px 14px -8px rgba(93, 13, 37, 0.2);
+  --glow-a: rgba(242, 184, 204, 0.55);
+  --glow-b: rgba(236, 196, 146, 0.4);
+}
+
+[data-theme='twilight'] {
+  --glass-tint: rgba(38, 14, 28, 0.68);
+  --glass-solid: #26101E;
+  --glass-edge: rgba(255, 226, 234, 0.46);
+  --glass-edge-soft: rgba(247, 200, 216, 0.16);
+  --glass-shine: rgba(255, 214, 226, 0.2);
+  --glass-drop: rgba(201, 42, 88, 0.55);
+  --glass-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75), 0 3px 10px -4px rgba(0, 0, 0, 0.5);
+  --print-shadow: 0 30px 54px -28px rgba(0, 0, 0, 0.9), 0 8px 18px -10px rgba(0, 0, 0, 0.6);
+  --glow-a: rgba(166, 28, 70, 0.34);
+  --glow-b: rgba(230, 150, 98, 0.17);
+}
+
+.liquid-glass {
+  isolation: isolate;
+  border: 1px solid var(--glass-edge-soft);
+  background-color: var(--glass-tint);
+  -webkit-backdrop-filter: blur(9px) saturate(1.7);
+  backdrop-filter: blur(7px) var(--glass-lens,) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 1px 0 0 var(--glass-edge-soft),
+    inset 0 -1px 0 var(--glass-edge-soft),
+    inset 0 -10px 18px -14px var(--glass-shine),
+    var(--glass-shadow);
+}
+
+/* Any photo can pass behind the glass, so its text uses the strongest ink */
+.liquid-glass :is(
+  .editorial-nav__folio,
+  .editorial-nav__link,
+  .editorial-nav__page,
+  .vinyl-bar__status,
+  .vinyl-seek__time,
+  .vinyl-drawer__title,
+  .vinyl-drawer__hint,
+  .vinyl-track-btn__sub,
+  .vinyl-track-btn__mood
+) {
+  color: var(--ink-primary);
+}
+
+/* Highlight: rests at the top left, follows the pointer when it is over the glass */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    220px 90px at var(--glass-x, 14%) var(--glass-y, 0%),
+    var(--glass-shine),
+    transparent 72%
+  );
+}
+
+/* Floating chapter bar */
+.editorial-nav.liquid-glass {
+  top: 0.7rem;
+  width: min(1240px, calc(100% - 2rem));
+  margin: 0.7rem auto 0;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.editorial-nav__inner {
+  max-width: none;
+  padding: 0.5rem 1.5rem;
+  align-items: center;
+}
+
+.editorial-nav__links {
+  position: relative;
+  gap: 0.15rem;
+}
+
+.editorial-nav__link,
+.editorial-nav__link:hover,
+.editorial-nav__link.is-active {
+  z-index: 1;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 0;
+  border-radius: 999px;
+}
+
+.editorial-nav__link:hover {
+  background-color: var(--glass-edge-soft);
+}
+
+.editorial-nav__link.is-active {
+  color: var(--ink-primary);
+  background-color: transparent;
+}
+
+/* The droplet under the active chapter; it stretches while it travels */
+.editorial-nav__drop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  margin: auto 0;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--glass-shine), transparent 55%), var(--glass-drop);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 4px 10px -5px rgba(93, 13, 37, 0.5);
+  pointer-events: none;
+}
+
+.editorial-root .editorial-nav__drop.is-ready {
+  transition:
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 900ms ease;
+}
+
+/* Turntable */
+.vinyl-bar.liquid-glass,
+.vinyl-drawer.liquid-glass {
+  position: relative;
+  border-radius: 24px;
+}
+
+.vinyl-bar.liquid-glass {
+  padding: 0.7rem 0.9rem;
+}
+
+.vinyl-seek {
+  border-top-color: transparent;
+  padding-top: 0;
+}
+
+.vinyl-icon-btn {
+  border-radius: 50%;
+}
+
+.vinyl-track-btn {
+  border-radius: 14px;
+  border-bottom-color: transparent;
+}
+
+.vinyl-track-btn:hover,
+.vinyl-track-btn.is-selected {
+  background-color: var(--glass-drop);
+  border-bottom-color: transparent;
+}
+
+.vinyl-track-btn__mood {
+  border-radius: 999px;
+}
+
+/* Candlelight behind every page; it drifts slightly with the scroll */
+.editorial-root::before {
+  content: '';
+  position: fixed;
+  inset: -12vh -6vw;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46vw 52vh at 88% 16%, var(--glow-a), transparent 72%),
+    radial-gradient(42vw 48vh at 6% 62%, var(--glow-b), transparent 72%),
+    radial-gradient(38vw 40vh at 70% 98%, var(--glow-a), transparent 74%);
+  transform: translate3d(0, calc(var(--page-scroll-vp, 0) * -5vh), 0);
+}
+
+.editorial-root > .editorial-nav {
+  z-index: 60;
+}
+
+/* Photos read as finished prints: soft depth and a fine inner keyline */
+.placeholder-slot--image.placeholder-slot--loaded .placeholder-slot__frame {
+  position: relative;
+  border-radius: 6px;
+  box-shadow: var(--print-shadow);
+}
+
+.placeholder-slot--image.placeholder-slot--loaded .placeholder-slot__frame::after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(255, 240, 226, 0.5);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Film reel: the clip's own colours glow around the screen */
+.placeholder-slot--video.placeholder-slot--loaded .placeholder-slot__frame {
+  border-radius: 10px;
+  border-color: rgba(247, 200, 216, 0.24);
+  background-color: #14080F;
+  box-shadow: var(--print-shadow);
+}
+
+.film-reel {
+  position: relative;
+  height: 100%;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink-primary);
+}
+
+.film-reel__glow {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  filter: blur(26px) saturate(1.25) brightness(0.85);
+  pointer-events: none;
+}
+
+/* Rose light over the clip's own colours, so grey rooms still feel warm */
+.film-reel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(160deg, rgba(214, 84, 126, 0.5), rgba(120, 20, 58, 0.55) 55%, rgba(206, 104, 104, 0.45));
+  box-shadow: inset 0 0 60px rgba(154, 24, 68, 0.55);
+}
+
+.film-reel__glow {
+  z-index: -1;
+}
+
+.film-reel__screen {
+  position: relative;
+  width: min(100%, 400px);
+  max-height: min(80vh, 710px);
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: #0B0408;
+  box-shadow:
+    0 0 0 1px rgba(255, 232, 238, 0.34),
+    0 26px 50px -18px rgba(0, 0, 0, 0.8);
+}
+
+.film-reel__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Soft lens shading keeps the light on the people and the controls readable */
+.film-reel__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(22, 6, 14, 0.5), transparent 24%),
+    radial-gradient(120% 90% at 50% 45%, transparent 62%, rgba(30, 6, 18, 0.42));
+}
+
+.film-reel__play {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: 78px;
+  height: 78px;
+  padding: 0 0 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: scale 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.film-reel__play:hover {
+  scale: 1.08;
+}
+
+.film-reel__bar {
+  position: absolute;
+  z-index: 1;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0.3rem 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  transition: opacity 360ms ease;
+}
+
+/* Controls step aside while the clip plays, unless the keyboard is using them */
+.film-reel__screen.is-resting .film-reel__bar:not(:has(:focus-visible)) {
+  opacity: 0;
+}
+
+.film-reel__bar button {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.film-reel__bar button:hover {
+  background-color: var(--glass-drop);
+}
+
+.film-reel__time {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.film-reel__screen:fullscreen {
+  width: 100vw;
+  max-height: none;
+  aspect-ratio: auto !important;
+  border-radius: 0;
+}
+
+.film-reel__screen:fullscreen .film-reel__video {
+  object-fit: contain;
+}
+
+/* The drawn cursor lives outside the full-screen element, so bring the system one back */
+html.has-custom-cursor .film-reel__screen:fullscreen,
+html.has-custom-cursor .film-reel__screen:fullscreen * {
+  cursor: default !important;
+}
+
+/* The happy dance deserves a bigger screen beside its short note */
+.happy-dance-reel-wrap {
+  grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
+  gap: 3rem;
+}
+
+/* Satin buttons */
+.ed-btn,
+.act-cta-btn {
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 240, 0.34),
+    0 12px 22px -14px rgba(93, 13, 37, 0.75);
+}
+
+.ed-btn:not(.ed-btn--ghost),
+.act-cta-btn {
+  background-image: linear-gradient(180deg, rgba(255, 226, 234, 0.2), rgba(60, 4, 22, 0.16));
+}
+
+.ed-btn--ghost {
+  box-shadow: inset 0 1px 0 var(--glass-edge-soft);
+}
+
+@media (max-width: 900px) {
+  .editorial-nav.liquid-glass {
+    top: 0.5rem;
+    width: calc(100% - 1.1rem);
+    margin-top: 0.5rem;
+    border-radius: 24px;
+  }
+
+}
+
+@media (max-width: 1024px) {
+  .editorial-nav__inner {
+    padding: 0.7rem 1rem 0.35rem;
+  }
+
+  .editorial-nav__links {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .vinyl-icon-btn {
+    width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-root .editorial-nav__drop.is-ready {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background-color: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -13,7 +13,7 @@ export interface MediaSlotConfig {
   key: string;
   kind: MediaKind;
   label: string;
-  /** Optional path relative to public/, e.g. '/media/cover-portrait.jpg'. Leave '' for placeholder mode. */
+  /** Optional path relative to public/, e.g. '/media/cover-portrait.webp'. Leave '' for placeholder mode. */
   src: string;
   /** Helpful guidance for dropping the final asset into public/media/. */
   hint: string;

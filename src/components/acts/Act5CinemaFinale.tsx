@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { Disc3, Download, Film, Heart, Receipt } from 'lucide-react';
 import { Phosphor } from '@lucasmarkes/hairline/react';
 import { MEDIA_SLOTS } from '../../config/mediaManifest';
+import { releasePetals } from '../../utils/petals';
 import { useEditorial } from '../../context/EditorialContext';
 import {
   useElementScrollProgress,
@@ -314,6 +315,7 @@ export default function Act5CinemaFinale() {
               src={MEDIA_SLOTS.feb11ProposeVideo.src}
               dark
               portraitReel
+              posterAt={9}
               caption='Feb 11 — original vertical reel, framed whole without cropping.'
             />
 
@@ -397,7 +399,12 @@ export default function Act5CinemaFinale() {
               <span className="act5-letter__closing font-literary">
                 Always with extra-spicy chutney &amp; dumb doggo songs,
               </span>
-              <span className="act5-letter__signature font-handwritten">
+              <span
+                className="act5-letter__signature font-handwritten"
+                onAnimationEnd={(e) => {
+                  if (e.target === e.currentTarget) releasePetals('fall');
+                }}
+              >
                 Yours, always{' '}
                 <Heart size={15} strokeWidth={1.8} aria-hidden="true" />
               </span>

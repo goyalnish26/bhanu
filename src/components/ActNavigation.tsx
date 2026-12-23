@@ -1,5 +1,7 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useEditorial } from '../context/EditorialContext';
 import type { ActId } from '../types/editorial';
+import { attachLiquidGlass } from '../utils/liquidGlass';
 
 interface ChapterItem {
   id: ActId;
@@ -26,6 +28,34 @@ const ACT_FOLIO_LABEL: Record<ActId, string> = {
 
 export default function ActNavigation() {
   const { currentAct, setCurrentAct, isUnsealed, isTwilight } = useEditorial();
+  const linksRef = useRef<HTMLElement | null>(null);
+  const dropRef = useRef<HTMLSpanElement | null>(null);
+
+  // Keep the droplet under the active chapter, including after fonts load or the bar resizes
+  useLayoutEffect(() => {
+    const links = linksRef.current;
+    const drop = dropRef.current;
+    const active = links?.querySelector<HTMLElement>('[aria-current]');
+    if (!links || !drop || !active) return;
+
+    const place = () => {
+      drop.style.width = `${active.offsetWidth}px`;
+      drop.style.transform = `translateX(${active.offsetLeft}px)`;
+    };
+    place();
+    links.scrollTo({
+      left: active.offsetLeft - (links.clientWidth - active.offsetWidth) / 2,
+      behavior: drop.classList.contains('is-ready') ? 'smooth' : 'instant',
+    });
+    const ready = requestAnimationFrame(() => drop.classList.add('is-ready'));
+    const resize = new ResizeObserver(place);
+    resize.observe(links);
+    resize.observe(active);
+    return () => {
+      cancelAnimationFrame(ready);
+      resize.disconnect();
+    };
+  }, [currentAct, isUnsealed]);
 
   if (!isUnsealed) {
     return null;
@@ -33,7 +63,8 @@ export default function ActNavigation() {
 
   return (
     <header
-      className="editorial-nav"
+      ref={attachLiquidGlass}
+      className="editorial-nav liquid-glass"
       data-theme-mode={isTwilight ? 'twilight' : 'editorial'}
     >
       <div className="editorial-nav__inner">
@@ -44,7 +75,8 @@ export default function ActNavigation() {
           </span>
         </div>
 
-        <nav className="editorial-nav__links" aria-label="Editorial chapters">
+        <nav ref={linksRef} className="editorial-nav__links" aria-label="Editorial chapters">
+          <span ref={dropRef} className="editorial-nav__drop" aria-hidden="true" />
           {CHAPTERS.map((chapter) => {
             const isActive = currentAct === chapter.id;
             return (
