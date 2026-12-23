@@ -533,7 +533,7 @@ export default function Act1CoverAndGames() {
                   <div className="act1-portrait-sheen" aria-hidden="true" />
                 </div>
                 <p className="act1-cover-note font-handwritten">
-                  Gaitor ki Chhatri — dupatta muh mein daba ke funny candid
+                  Gaitor ki Chhatri ki candid, dupatta muh mein aur full nautanki.
                 </p>
               </div>
 
@@ -610,7 +610,7 @@ export default function Act1CoverAndGames() {
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Off-Duty Frames">
         <div className="ed-interlude__kicker font-meta">
           <span>GOVIND DEVJI &amp; MANSAROVAR</span>
-          <span className="ed-interlude__note">Always the cutest one in the frame.</span>
+          <span className="ed-interlude__note">Do alag din, dono mere favourite.</span>
         </div>
         <div className="ed-interlude--pair">
           <PlaceholderSlot
@@ -620,7 +620,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveSunflowers.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="New Year ki subah Govind Devji se sunflowers (pair mein, kyuki akele nhi dete)"
+            caption="New Year subah Govind Devji. Ek sunflower kabhi akela nhi dete, isliye do."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archivePuffer.key}
@@ -629,7 +629,7 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archivePuffer.src}
             aspectRatio="3 / 4"
             objectPosition="center 20%"
-            caption="Random shaam Mansarovar jaate time, Been There ke bahar mera 10 min wait kiya tha"
+            caption="Been There ke bahar mere 10 minute wait kr rhi thi, phir bhi koi nakhra nhi."
           />
         </div>
       </ScrollMotionSection>
@@ -766,14 +766,14 @@ export default function Act1CoverAndGames() {
             src={MEDIA_SLOTS.archiveBikeScarf.src}
             aspectRatio="3 / 4"
             objectPosition="center 24%"
-            caption="Mussoorie wala scarf, on my bike"
+            caption="Mussoorie se tere liye, mere wali bike pe."
           />
           <div className="ed-interlude__copy">
             <span className="ed-meta-label">Mussoorie • AOT</span>
-            <h3 className="ed-interlude__title">The Eren &amp; Mikasa Scarf</h3>
+            <h3 className="ed-interlude__title">The Mikasa Scarf</h3>
             <p className="ed-interlude__body">
-              Ye scarf main tere liye Mussoorie se laaya tha. Same scarf jo Eren ne Mikasa ko diya
-              tha AOT mein, aur bike meri h.
+              Eren wala reference samajh aa hi gaya hoga. Mussoorie se laaya tha tere liye, aur bike
+              pe tera ye pose dekh ke laga sahi jagah pahunch gaya.
             </p>
           </div>
         </div>
@@ -1017,7 +1017,7 @@ export default function Act1CoverAndGames() {
               I just love it when you do this little dance whenever you eat something yummmm 😭🤌
             </p>
             <p className="ed-meta-label" style={{ margin: '0.25rem 0 0', opacity: 0.78 }}>
-              Midori Cafe • mushroom ramen &amp; mushroom open toast
+              Midori Cafe, post mushroom ramen &amp; open toast
             </p>
           </div>
         </ScrollMotionSection>

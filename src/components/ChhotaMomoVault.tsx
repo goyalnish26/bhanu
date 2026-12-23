@@ -99,7 +99,7 @@ export default function ChhotaMomoVault() {
             src={MEDIA_SLOTS.vaultGoofyFaceOne.src}
             aspectRatio="4 / 5"
             objectPosition="center 22%"
-            caption="Same Midori Cafe day"
+            caption="Midori wale hi din ki ek aur goofy si."
           />
 
           <PlaceholderSlot
@@ -109,7 +109,7 @@ export default function ChhotaMomoVault() {
             src={MEDIA_SLOTS.vaultGoofyFaceTwo.src}
             aspectRatio="4 / 5"
             objectPosition="center 22%"
-            caption="Smriti Van mein ekdam bacchi lag rhi thi"
+            caption="Smriti Van mein ekdam chhoti bacchi lag rhi thi tu."
           />
 
           <div className="momo-vault-grid__wide">
@@ -120,7 +120,7 @@ export default function ChhotaMomoVault() {
               src={MEDIA_SLOTS.vaultHiKids.src}
               aspectRatio="3 / 4"
               objectPosition="center 25%"
-              caption="Mere ghar ki side tezz baarish mein bike ghummi ghummi aur beech road pe dance 🤌🤌 phir video banayi: 'hi kids this is your parents and we are so in love'"
+              caption="Mere ghar side tezz baarish, bike pe ghummi ghummi aur beech road pe dance 🤌🤌 baarish ruki toh seedha future kids ke liye video."
             />
           </div>
 

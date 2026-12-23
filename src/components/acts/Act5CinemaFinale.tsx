@@ -739,18 +739,18 @@ export default function Act5CinemaFinale() {
             aspectRatio="3 / 4"
             objectPosition="center 26%"
             dark
-            caption="Michael movie ke baad Midori Cafe"
+            caption="Midori Cafe, Michael ke baad."
           />
           <div className="ed-interlude__copy">
             <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
-              Midori Cafe • Closing Frame
+              Midori Cafe • End Frame
             </span>
             <h2 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
-              Best Mushroom Ramen &amp; Open Toast
+              Ramen, Toast &amp; Happy Dance
             </h2>
             <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
-              Michael movie ke baad hum Midori gye the, wahi ka mushroom ramen &amp; open toast
-              kha ke tune wo Happy Dance kiya tha. Very cute day. Happy Birthday Bhondu.
+              Michael dekhne ke baad seedha Midori. Best mushroom ramen aur open toast, wahi khaake
+              tune wo happy dance kiya tha. Happy Birthday Bhondu.
             </p>
           </div>
         </ScrollMotionSection>

@@ -822,18 +822,18 @@ export default function Act4BirthdayRoom() {
           aspectRatio="3 / 4"
           objectPosition="center 22%"
           dark
-          caption="On my birthday — balloons, bouquet & the sunglasses I wanted for so long"
+          caption="Mere birthday pe tu, bouquet aur wo sunglasses."
         />
         <div className="act4-portrait-strip__copy">
           <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
             My Birthday
           </span>
           <h3 className="font-editorial" style={{ margin: 0, fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)', color: '#FBF5EE' }}>
-            How Special You Made My Day
+            The Day You Spoiled Me
           </h3>
           <p className="font-literary" style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.72, color: 'rgba(251, 245, 238, 0.82)', maxWidth: '48ch' }}>
-            Tu mere birthday pe poora din mere saath thi. Balloons, bouquet aur wo sunglasses jo
-            mujhe itne time se chahiye the. Can never forget how special you made me feel that day.
+            Mere birthday pe poora din mere saath rahi tu. Balloons, bouquet aur wahi sunglasses jo
+            itne time se chahiye the. Kaise bhoolunga itna special feel karwana.
           </p>
         </div>
       </ScrollMotionSection>
@@ -842,7 +842,7 @@ export default function Act4BirthdayRoom() {
       <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Dandiya and 307 Bakehouse">
         <div className="ed-interlude__kicker font-meta">
           <span>DANDIYA &amp; 307 BAKEHOUSE</span>
-          <span className="ed-interlude__note">Twinning on point, coffee bht bekaar thi 🤌</span>
+          <span className="ed-interlude__note">Twinning ekdam hit, coffee ekdam flop.</span>
         </div>
         <div className="ed-interlude--trio">
           <PlaceholderSlot
@@ -853,7 +853,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="3 / 4"
             objectPosition="center 20%"
             dark
-            caption="Red outfit mein absolute goddess lag rhi thi"
+            caption="Red mein poori goddess lag rhi thi tu. Nazar hi nhi hatt rhi thi."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveMirror1.key}
@@ -863,7 +863,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="4 / 3"
             objectPosition="center 24%"
             dark
-            caption="Twinning on point"
+            caption="Twinning game: 10 on 10."
           />
           <PlaceholderSlot
             slotKey={MEDIA_SLOTS.archiveFestiveMirror2.key}
@@ -873,7 +873,7 @@ export default function Act4BirthdayRoom() {
             aspectRatio="4 / 3"
             objectPosition="center 24%"
             dark
-            caption="307 Bakehouse ki regret coffee ke baad"
+            caption="307 Bakehouse ki coffee ka regret yaad h? Phir bhi cute din tha."
           />
         </div>
       </ScrollMotionSection>
