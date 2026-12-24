@@ -72,7 +72,14 @@ const BLOW_THRESHOLD = 58;
 const SUSTAINED_MS_REQUIRED = 360;
 
 export default function Act4BirthdayRoom() {
-  const { stats, markCandlesBlown, setCurrentAct, showToast } = useEditorial();
+  const {
+    stats,
+    markCandlesBlown,
+    setCurrentAct,
+    showToast,
+    isPlaying,
+    setIsPlaying,
+  } = useEditorial();
 
   const [blownOut, setBlownOut] = useState<boolean>(stats.candlesBlown);
   const [micStatus, setMicStatus] = useState<MicStatus>('idle');
@@ -86,6 +93,9 @@ export default function Act4BirthdayRoom() {
   const blowStartRef = useRef<number | null>(null);
   const blownRef = useRef<boolean>(stats.candlesBlown);
   const mountedRef = useRef<boolean>(true);
+  const pausedMusicForMicRef = useRef<boolean>(false);
+  const isPlayingRef = useRef<boolean>(isPlaying);
+  const listenStartRef = useRef<number>(0);
   const heartTimerRef = useRef<number | null>(null);
   const cakeStageRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -99,6 +109,17 @@ export default function Act4BirthdayRoom() {
   useEffect(() => {
     blownRef.current = blownOut;
   }, [blownOut]);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  const resumeMusicIfPausedForMic = useCallback(() => {
+    if (pausedMusicForMicRef.current) {
+      pausedMusicForMicRef.current = false;
+      setIsPlaying(true);
+    }
+  }, [setIsPlaying]);
 
   const stopMicrophone = useCallback(() => {
     if (rafRef.current !== null) {
@@ -122,11 +143,12 @@ export default function Act4BirthdayRoom() {
     return () => {
       mountedRef.current = false;
       stopMicrophone();
+      resumeMusicIfPausedForMic();
       if (heartTimerRef.current !== null) {
         window.clearTimeout(heartTimerRef.current);
       }
     };
-  }, [stopMicrophone]);
+  }, [resumeMusicIfPausedForMic, stopMicrophone]);
 
   const launchMidnightRoseConfetti = useCallback(() => {
     const palette = ['#F3C6D3', '#B83B5E', '#FBF5EE', '#E6B88A', '#9E2A4B'];
@@ -187,9 +209,21 @@ export default function Act4BirthdayRoom() {
           setShowHeartOverlay(true);
           heartTimerRef.current = null;
         }, 2950);
+      } else {
+        // No heart overlay in reduced motion — resume right after wish settles
+        heartTimerRef.current = window.setTimeout(() => {
+          resumeMusicIfPausedForMic();
+          heartTimerRef.current = null;
+        }, 1200);
       }
     },
-    [launchMidnightRoseConfetti, markCandlesBlown, showToast, stopMicrophone],
+    [
+      launchMidnightRoseConfetti,
+      markCandlesBlown,
+      resumeMusicIfPausedForMic,
+      showToast,
+      stopMicrophone,
+    ],
   );
 
   const startMicrophone = useCallback(async () => {
@@ -216,6 +250,10 @@ export default function Act4BirthdayRoom() {
     }
 
     setMicStatus('requesting');
+    if (isPlayingRef.current) {
+      pausedMusicForMicRef.current = true;
+      setIsPlaying(false);
+    }
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -251,6 +289,7 @@ export default function Act4BirthdayRoom() {
 
       streamRef.current = stream;
       audioCtxRef.current = audioCtx;
+      listenStartRef.current = performance.now();
       setMicStatus('listening');
 
       const bins = new Uint8Array(analyser.frequencyBinCount);
@@ -271,7 +310,8 @@ export default function Act4BirthdayRoom() {
         setBreathLevel((prev) => Math.round(prev * 0.45 + normalized * 0.55));
 
         const now = performance.now();
-        if (normalized >= BLOW_THRESHOLD) {
+        // Brief grace window so speaker tail after pausing doesn't trigger instant blowout
+        if (now - listenStartRef.current >= 350 && normalized >= BLOW_THRESHOLD) {
           if (blowStartRef.current === null) {
             blowStartRef.current = now;
           } else if (now - blowStartRef.current >= SUSTAINED_MS_REQUIRED) {
@@ -288,13 +328,14 @@ export default function Act4BirthdayRoom() {
       rafRef.current = window.requestAnimationFrame(sampleBreath);
     } catch {
       stopMicrophone();
+      resumeMusicIfPausedForMic();
       if (!mountedRef.current) return;
       setMicStatus('denied');
       showToast(
         'Mic permission not granted — use "Make a Wish & Blow Out Candles" anytime.',
       );
     }
-  }, [showToast, stopMicrophone, triggerBlowOut]);
+  }, [resumeMusicIfPausedForMic, setIsPlaying, showToast, stopMicrophone, triggerBlowOut]);
 
   const handleRelight = () => {
     if (heartTimerRef.current !== null) {
@@ -302,6 +343,7 @@ export default function Act4BirthdayRoom() {
       heartTimerRef.current = null;
     }
     setShowHeartOverlay(false);
+    resumeMusicIfPausedForMic();
     blownRef.current = false;
     setBlownOut(false);
     setBreathLevel(0);
@@ -728,6 +770,7 @@ export default function Act4BirthdayRoom() {
                     className="ed-btn ed-btn--ghost"
                     onClick={() => {
                       stopMicrophone();
+                      resumeMusicIfPausedForMic();
                       setMicStatus('idle');
                     }}
                   >
@@ -921,7 +964,12 @@ export default function Act4BirthdayRoom() {
       </ScrollMotionSection>
 
       {showHeartOverlay ? (
-        <HeartFinaleOverlay onComplete={() => setShowHeartOverlay(false)} />
+        <HeartFinaleOverlay
+          onComplete={() => {
+            setShowHeartOverlay(false);
+            resumeMusicIfPausedForMic();
+          }}
+        />
       ) : null}
     </section>
   );
