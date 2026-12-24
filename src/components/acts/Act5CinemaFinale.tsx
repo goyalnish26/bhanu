@@ -977,6 +977,9 @@ export default function Act5CinemaFinale() {
                 Yours, always{' '}
                 <Heart size={15} strokeWidth={1.8} aria-hidden="true" />
               </span>
+              <span className="act5-letter__nickname font-handwritten">
+                Chunnuu
+              </span>
             </div>
           </article>
 

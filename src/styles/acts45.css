@@ -880,6 +880,13 @@
   word-break: break-word;
 }
 
+.act5-letter__nickname {
+  margin-top: 0.15rem;
+  font-size: 1.85rem;
+  line-height: 1.1;
+  color: #9E2A4B;
+}
+
 .act5-letter__signoff {
   position: relative;
   margin-top: 1.9rem;
