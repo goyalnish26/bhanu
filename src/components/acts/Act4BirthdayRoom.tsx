@@ -328,7 +328,9 @@ export default function Act4BirthdayRoom() {
       rafRef.current = window.requestAnimationFrame(sampleBreath);
     } catch {
       stopMicrophone();
-      resumeMusicIfPausedForMic();
+      if (!blownRef.current) {
+        resumeMusicIfPausedForMic();
+      }
       if (!mountedRef.current) return;
       setMicStatus('denied');
       showToast(

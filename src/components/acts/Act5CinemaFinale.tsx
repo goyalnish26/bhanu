@@ -728,7 +728,7 @@ export default function Act5CinemaFinale() {
               <p className="act5-letter__para">
                 Phir 15 jan ko jab maine tujhse puch hi liya tha ki will you be my girlfriend
                 bhawna😭
-                {'\n'}I know i jumped the gun mujhe this acchhee se puchna chaahiye tha but i
+                {'\n'}I know i jumped the gun mujhe thoda acchhee se puchna chaahiye tha but i
                 don&apos;t have any regrets🧿
                 {'\n'}I really loved celebrating the entire valentine&apos;s week with you for the
                 first time
@@ -799,7 +799,7 @@ export default function Act5CinemaFinale() {
                 {'\n'}You&apos;re the wanda to my vision
                 {'\n'}You&apos;re the mikasa to my eren
                 {'\n'}You&apos;re my everything bhawna and I promise I&apos;ll never ever ever leave
-                you more let you ever leave mee🥺🩷🧿
+                you nor let you ever leave mee🥺🩷🧿
               </p>
             </div>
 

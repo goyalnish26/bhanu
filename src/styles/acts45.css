@@ -158,8 +158,8 @@
 .act4-float-badge--6 { right: 38%; bottom: 36%; color: #FFF6EE; animation-delay: 2.0s; }
 
 @keyframes cakeGentleFloat {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-5px); }
+  0% { translate: 0 0; }
+  100% { translate: 0 -5px; }
 }
 
 @keyframes sugarTwinkle {
@@ -220,6 +220,8 @@
 }
 
 .act4-halo {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: haloPulse 2.1s ease-in-out infinite alternate;
 }
 
@@ -506,10 +508,13 @@
 }
 
 @media (min-width: 960px) {
-  .act5-keepsake-grid > .receipt-column,
   .act5-keepsake-grid > .act5-receipt-col {
     position: sticky;
-    top: 96px;
+    top: 72px;
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-bottom: 0.5rem;
   }
 }
 
@@ -592,6 +597,27 @@
   line-height: 1.82;
   color: #1C1216;
   white-space: pre-line;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .act5-letter__para {
+      animation: letterParaRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes letterParaRise {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .act5-letter__finale {
@@ -1400,10 +1426,13 @@
   transform: translate3d(0, calc(var(--scroll-vp, 0) * -6px), 0);
 }
 
+.act5-cinema--scroll .act5-cinema-playbill__notes {
+  transform: translate3d(0, calc(var(--scroll-vp, 0) * 14px), 0);
+  will-change: transform;
+}
+
 .act5-letter--scroll {
-  transform: perspective(1100px)
-    translate3d(0, calc((1 - var(--scroll-p, 1)) * 24px + var(--scroll-vp, 0) * 12px), 0)
-    rotateX(calc((1 - var(--scroll-p, 1)) * 4deg));
+  transform: translate3d(0, calc((1 - var(--scroll-p, 1)) * 18px), 0);
   will-change: transform;
 }
 
@@ -1415,6 +1444,7 @@
 
 .act5-receipt-slot {
   width: 100%;
+  max-width: 390px;
   height: 5px;
   background-color: #0D070C;
   border: 1px solid rgba(243, 198, 211, 0.24);
@@ -1467,6 +1497,7 @@
   .act45-header--scroll .act45-margin-note,
   .act4-cake-stage--scroll .act4-cake-caption,
   .act5-cinema--scroll .act5-cinema__marquee,
+  .act5-cinema--scroll .act5-cinema-playbill__notes,
   .act5-letter--scroll .act5-letter__signature {
     transform: translate3d(0, calc(var(--scroll-vp, 0) * 4px), 0);
   }
@@ -1483,8 +1514,10 @@
   .act4-controls-col--scroll,
   .act4-cake-stage--scroll .act4-halo,
   .act5-cinema--scroll .act5-cinema__marquee,
+  .act5-cinema--scroll .act5-cinema-playbill__notes,
   .act5-cinema--scroll .placeholder-slot__frame,
   .act5-letter--scroll,
+  .act5-letter--scroll .act5-letter__para,
   .act5-letter--scroll .act5-letter__signature,
   .act5-receipt-col--scroll .act5-receipt {
     animation: none !important;

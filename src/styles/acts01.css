@@ -97,6 +97,7 @@
     translate(-50%, -50%)
     translate3d(calc(var(--px) * -12px), calc(var(--py) * -10px), 0)
     scale(calc(1 + var(--hold-p) * 0.045));
+  animation: act0OrbitSpin 48s linear infinite;
 }
 
 .act0-stage.is-holding-world .act0-threshold-orbit {
