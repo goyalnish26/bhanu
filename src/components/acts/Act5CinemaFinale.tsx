@@ -11,7 +11,6 @@ import {
 } from '../../hooks/useScrollProgress';
 import HairlineEarphones from '../HairlineEarphones';
 import PlaceholderSlot from '../PlaceholderSlot';
-import ScrollMotionSection from '../ScrollMotionSection';
 import '../../styles/acts23.css';
 import '../../styles/acts45.css';
 
@@ -1063,32 +1062,6 @@ export default function Act5CinemaFinale() {
             </button>
           </aside>
         </div>
-
-        {/* 4. Single Quiet Closing Frame (instead of a heavy photo dump) */}
-        <ScrollMotionSection as="footer" className="act5-closing-snap" ariaLabel="Closing Mirror Snapshot">
-          <PlaceholderSlot
-            slotKey={MEDIA_SLOTS.archiveMirrorGreen.key}
-            kind="image"
-            label={MEDIA_SLOTS.archiveMirrorGreen.label}
-            src={MEDIA_SLOTS.archiveMirrorGreen.src}
-            aspectRatio="3 / 4"
-            objectPosition="center 26%"
-            dark
-            caption="Michael movie k baad Midori."
-          />
-          <div className="ed-interlude__copy">
-            <span className="ed-meta-label" style={{ color: '#F3C6D3' }}>
-              Midori Cafe • End Frame
-            </span>
-            <h2 className="ed-interlude__title" style={{ color: '#FBF5EE' }}>
-              Ramen, Toast &amp; Happy Dance
-            </h2>
-            <p className="ed-interlude__body" style={{ color: 'rgba(251, 245, 238, 0.8)' }}>
-              Michael dekhne k baad seedha Midori gye the. Mushroom ramen aur open toast dono ekdam
-              killer the (wahi kha k kiya tha tune wo happy dance). Happy Birthday Bhondu.
-            </p>
-          </div>
-        </ScrollMotionSection>
       </div>
     </section>
   );

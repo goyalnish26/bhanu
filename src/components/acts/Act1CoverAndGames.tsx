@@ -1022,6 +1022,33 @@ export default function Act1CoverAndGames() {
           </div>
         </ScrollMotionSection>
 
+        {/* Midori Cafe companion right beside Happy Dance (same day!) */}
+        <ScrollMotionSection as="aside" className="ed-interlude" ariaLabel="Midori Cafe">
+          <div className="ed-interlude--feature">
+            <PlaceholderSlot
+              slotKey={MEDIA_SLOTS.archiveMirrorGreen.key}
+              kind="image"
+              label={MEDIA_SLOTS.archiveMirrorGreen.label}
+              src={MEDIA_SLOTS.archiveMirrorGreen.src}
+              aspectRatio="3 / 4"
+              objectPosition="center 26%"
+              caption="Michael movie k baad Midori."
+            />
+            <div className="ed-interlude__copy">
+              <span className="ed-meta-label">
+                Midori Cafe
+              </span>
+              <h3 className="ed-interlude__title">
+                Ramen, Toast &amp; Happy Dance
+              </h3>
+              <p className="ed-interlude__body">
+                Michael dekhne k baad seedha Midori gye the. Mushroom ramen aur open toast dono
+                ekdam killer the (wahi kha k kiya tha tune wo happy dance).
+              </p>
+            </div>
+          </div>
+        </ScrollMotionSection>
+
         {allPeakLove ? (
           <div className="act1-dance-banner" role="status">
             <div>
