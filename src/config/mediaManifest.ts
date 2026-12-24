@@ -150,14 +150,6 @@ export const MEDIA_SLOTS = {
     src: '/media/udaipur-lake.webp',
     hint: 'Udaipur lakefront photo at public/media/udaipur-lake.webp',
   },
-  careVoiceNote: {
-    key: 'careVoiceNote',
-    kind: 'audio',
-    label: 'Voice Note / Audio',
-    // [PLACEHOLDER: Voice Note / Audio] -> e.g. '/media/open-when-sad-voice.mp3'
-    src: '',
-    hint: 'Drop your comforting voice note at public/media/open-when-sad-voice.mp3',
-  },
 
   // Act 4 — Birthday Room Portrait & Diwali Chaos
   birthdayBalloonsPhoto: {

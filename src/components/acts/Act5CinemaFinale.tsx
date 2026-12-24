@@ -643,31 +643,167 @@ export default function Act5CinemaFinale() {
             </div>
 
             <h2 className="act5-letter__salutation font-editorial">
-              Hey Bhondu,
+              Happpyyyy birthdayyyyy bhanuuuu 😭🌸🩷
             </h2>
 
-            <p className="act5-letter__lead font-literary">
-              AIESEC wala blindfold game jisme tujhe bilkul idea nhi tha ki wo main tha, Pushkar
-              ke chips, first date pe golgappe, dost ki bike pe practice, Jal Mahal ke paas pillar
-              pe baithna, shared earphones pe &ldquo;OK Jaanu&rdquo;, aur Feb 11 ko gaadi ke paas
-              bouquet. Ye sab yaadein mere liye bht special h, sirf teri wajah se.
-            </p>
-
-            <div className="act5-letter__placeholder">
-              <p className="act5-letter__placeholder-tag font-meta">
-                [PLACEHOLDER: Final Personal Birthday Letter]
+            <div className="act5-letter__body font-literary">
+              <p className="act5-letter__lead font-literary">
+                I lovveee youuu babyyyyyyyy🥹 Mera chhota sa babyy 23 saal ka hogyaa mujhe believe
+                hi nhi ho rhaaa😭 I know i told you this so many times but i love it when
+                you&apos;re 2 years older than me🤭😝 ekdam mommmyyyyyy vibes aati h tab, vaise toh
+                vo pure time hi aati h kyuki tu daant bhi toh deti h naaa mujhe🥺
               </p>
-              <p className="act5-letter__placeholder-body font-literary">
-                Drop your personal birthday letter for her right here in{' '}
-                <code>src/components/acts/Act5CinemaFinale.tsx</code> before
-                you send this to her.
+
+              <p className="act5-letter__para">
+                But aaj it&apos;s your day and i want you to be the happpiiessttt not only today
+                but everyday 😭🩷. I swear babyy the way you made me feel on my bday I won&apos;t
+                ever forget that it was such a beautiful day only cause of you vrna agar tu nhi
+                hoti toh mera mann bhi nhi krta shayad ghar se nikalne ka bhi and I&apos;m so
+                grateful to you for that💋💋
+              </p>
+
+              <p className="act5-letter__para">
+                Bhawna maine kabhi sapne m bhi nhi socha tha jab tujhe phli baar aiesec m dekha tha
+                ki iss ladki k bina kuch karna yaaa kahi jaana acchhaa nhi lagega ek dedh saal baad
+                mujhe 😭😂 I thought ki aree that&apos;s a prettyy girl 👀 But aisa bilkul nhi
+                socha tha ki she&apos;s gonna be my girl soon 😌👀
+              </p>
+
+              <p className="act5-letter__para">
+                Phir jab tujhe pichle saal dandiya m dekha toh aise kuch toh hua mujhe ki yrrrrr
+                she&apos;s way too gorgeous and dammnn cute 😭🌸 Ab yeee baat tu maanti nhi h but
+                tune bhi mujhe dekha thaa😭eye contact hua tha apna kayi baar
+                {'\n'}Phir agle din vaapis saath m dandiya or uss din toh or sundar lag rhi thi
+                {'\n'}Phir mera terko khaane k liye baar baar rokna 🤭
+                {'\n'}And I am so grateful that maine tujhse vo patasi k baare m pucha or apna vo
+                plan bana chaahe tune 2 baar mana bhi kiya😂😂
+              </p>
+
+              <p className="act5-letter__para">
+                But uske baad se jo attachment hona chaalu hua h mujhe tujhse I can&apos;t explain
+                that in words ki vo achanak se kya hua ki teri taraf khichta hi chala gya m
+                lagataar 😭🌸🧿
+                {'\n'}Rozzz rozzz terse milne ka mann krna
+                {'\n'}Tujhe dekhu toh dekhte hi rehna
+                {'\n'}Baat krne ko tadapna
+                {'\n'}Hug krne k liye tarasna
+              </p>
+
+              <p className="act5-letter__para">
+                Phir mere exams m padhne ki bajaaye late tak terse snap p baat krna
+                {'\n'}Unn snap ki convo m itne mixed signals the ki m har 15 min m confuse hota tha
+                ki isko m pasand hu yaa creep lag rha hu😂🤣
+                {'\n'}Mera tujhe mommy bolke chidhaana phir tera mujhe or hints dena
+                {'\n'}Sapat bol diya tha jab teri toh fatt gyi thi ki shit isne toh bol diyaaa😭🤌
+              </p>
+
+              <p className="act5-letter__para">
+                Vo play se aate time vaale eye contact 👀🤌🌸🧿
+                {'\n'}Play m tere saath rehna
+                {'\n'}Tujhe jkk k bahaar godi m uthaana
+                {'\n'}Ghar chorne se phle teri kamar pakadna or ekdam lips close laana but kiss nhi
+                kiya tha tab bhi
+                {'\n'}Phir mele vaale din tera darr k mere paas ajaana 😝😝
+                {'\n'}Or bike p yaad h maine kitni himmat krne tere thighs pakad k tujhe aage
+                kheench liya tha while you were playing act fool👀😋
+              </p>
+
+              <p className="act5-letter__para">
+                Sardi ki vo subah jab jal mehal k saamne baithe the, meri bike p apan dono k
+                helmets woowww
+                {'\n'}Phir tera mujhse shart lagaana ki 10 sec lap m baithne p kuch feel nhi hoga
+                tujhe
+                {'\n'}We both know how that turned out👀🫦
+              </p>
+
+              <p className="act5-letter__para">
+                Phir aata h 10 December, the day jab maine tere tution ki chutti karwaayi thi and we
+                kissed for the first time🤌🌸
+                {'\n'}It was easily one of the best days of my life
+                {'\n'}Experiencing the softness and tenderness of your lips ohh god🫦
+                {'\n'}I could never forget that day and mansarovar plaza🧿
+                {'\n'}Lekin tab bhi apan n ek dusre ko feelings confess thodi kari thi 😂😂
+              </p>
+
+              <p className="act5-letter__para">
+                Phir 15 jan ko jab maine tujhse puch hi liya tha ki will you be my girlfriend
+                bhawna😭
+                {'\n'}I know i jumped the gun mujhe this acchhee se puchna chaahiye tha but i
+                don&apos;t have any regrets🧿
+                {'\n'}I really loved celebrating the entire valentine&apos;s week with you for the
+                first time
+                {'\n'}It was such a cute little week
+                {'\n'}But the highlight was obviously 11 feb
+                {'\n'}Jab didi ki friend ki shaadi m gye the or aate time i stopped the car and
+                proposed to you beech raste m with ok jaanu playing on the speakers 🤌🤌🤌🤌😭😭😭😭
+                {'\n'}You were not at all expecting that i could see that on your face🌸
+              </p>
+
+              <p className="act5-letter__para">
+                Uske baad se toh kuch bhi ho apan n saath m hi banaaya h chaahe diwali ho holi ho
+                ya even rakhi yaaa koi event yaaa concert we&apos;ve been together almost every day
+                from the past year and i couldn&apos;t be happier 😌😌
+                {'\n'}Sach batau bhawna aaj tak mujhe tere jaisa naaa kisi n samjha h naaa m chaahta
+                hu koi samjhe
+                {'\n'}I only want to be known fully by you and you alone🥺
+              </p>
+
+              <p className="act5-letter__para">
+                And I love every little thing about you my bhanu
+                {'\n'}Be it your light brown eyes
+                {'\n'}Or your dark brown hair
+                {'\n'}Yaaa teri chhoti si naak💋
+                {'\n'}Or those juicy lips
+                {'\n'}The way you dance whenever you&apos;re happy or eat something good
+                {'\n'}The way you call yourself chhota momo
+                {'\n'}Tera tutla k mujhse baat krna
+                {'\n'}Tere saath babu shona krna bhi cringe nhi h it&apos;s like a therapy to me
+                {'\n'}Chaahe tera mere baal khichna ho yaaa meri ungliya kaatna
+                {'\n'}Chaahe tera bacchhee ki tarah zidd krna ho yaaa ek movie 3 baar m dekhna
+                {'\n'}I love every thing that&apos;s related to you or about you
+                {'\n'}You are the final boss of my love life🌸
+                {'\n'}You are the final boss of me 😌
+              </p>
+
+              <p className="act5-letter__para">
+                I wanna travel the world with you bhawna
+                {'\n'}I wanna be there for you whenever you feel low or tera mood kharaab ho
+                {'\n'}I wanna live the rest of my life with you
+                {'\n'}I wanna grow old with you
+                {'\n'}I wanna go to family functions with you on my arm as my wife or maalkin
+                {'\n'}I wanna be a joru ka gulaam for you
+                {'\n'}I wanna hug you every night to sleep
+                {'\n'}I wanna kiss you when you&apos;re being childish
+                {'\n'}I wanna irritate you to the point you start pulling my hair or start beating me
+                {'\n'}I wanna climb under your skin and live there
+              </p>
+
+              <p className="act5-letter__para">
+                Or bhawna m jaanta hu ki tujhe lagta h ki you&apos;re not easy to love but let me
+                tell you babyy loving you is like breathing
+                {'\n'}I don&apos;t know when i started doing it but i know that i can&apos;t stop no
+                matter what
+                {'\n'}I need it to stay sane
+                {'\n'}I need you to stay sane
+              </p>
+
+              <p className="act5-letter__para act5-letter__finale">
+                You&apos;re my sanity
+                {'\n'}You&apos;re my desire
+                {'\n'}You&apos;re my inspiration
+                {'\n'}You&apos;re my hero
+                {'\n'}You&apos;re my obsession
+                {'\n'}You&apos;re the tesseract to my loki
+                {'\n'}You&apos;re the peggy to my captain
+                {'\n'}You&apos;re the natasha to my banner
+                {'\n'}You&apos;re the wanda to my vision
+                {'\n'}You&apos;re the mikasa to my eren
+                {'\n'}You&apos;re my everything bhawna and I promise I&apos;ll never ever ever leave
+                you more let you ever leave mee🥺🩷🧿
               </p>
             </div>
 
             <div className="act5-letter__signoff">
-              <span className="act5-letter__closing font-literary">
-                Always with extra-spicy chutney &amp; dumb doggo songs,
-              </span>
               <span
                 className="act5-letter__signature font-handwritten"
                 onAnimationEnd={(e) => {

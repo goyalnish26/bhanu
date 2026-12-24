@@ -2,7 +2,6 @@ import { useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowRight,
   MailOpen,
-  Volume2,
 } from 'lucide-react';
 import { Drawer } from '@lucasmarkes/hairline/react';
 import { MEDIA_SLOTS } from '../../config/mediaManifest';
@@ -25,7 +24,6 @@ interface OpenWhenEnvelope {
   body: string[];
   gentleReminder?: string;
   memoryCue?: string;
-  hasVoiceNote?: boolean;
   signoff: string;
 }
 
@@ -40,7 +38,6 @@ const ENVELOPES: OpenWhenEnvelope[] = [
     ],
     gentleReminder:
       'Aur haan, apne haath check kar abhi. Low ya stressed feel krte time nails ya side wali skin mat nochna ok? Haath neeche rakh, kuch garam pi le aur thoda chill kar.',
-    hasVoiceNote: true,
     signoff: 'Hamesha yahin hoon tere saath.',
   },
   {
@@ -447,26 +444,6 @@ export default function Act3RomanticShift() {
                     {env.memoryCue && (
                       <div className="correspondence-gentle-note">
                         <strong>Memory cue:</strong> {env.memoryCue}
-                      </div>
-                    )}
-
-                    {env.hasVoiceNote && (
-                      <div className="correspondence-voice-wrap">
-                        <div className="ed-meta-label" style={{ marginBottom: '0.5rem' }}>
-                          <Volume2
-                            size={12}
-                            style={{ verticalAlign: 'text-bottom', marginRight: 6 }}
-                          />
-                          Recorded Comfort Note
-                        </div>
-                        <PlaceholderSlot
-                          slotKey={MEDIA_SLOTS.careVoiceNote.key}
-                          kind={MEDIA_SLOTS.careVoiceNote.kind}
-                          label={MEDIA_SLOTS.careVoiceNote.label}
-                          src={MEDIA_SLOTS.careVoiceNote.src}
-                          dark={true}
-                          caption="Press play whenever your head feels heavy"
-                        />
                       </div>
                     )}
 

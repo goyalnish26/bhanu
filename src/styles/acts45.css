@@ -505,6 +505,14 @@
   align-items: start;
 }
 
+@media (min-width: 960px) {
+  .act5-keepsake-grid > .receipt-column,
+  .act5-keepsake-grid > .act5-receipt-col {
+    position: sticky;
+    top: 96px;
+  }
+}
+
 /* Print Stationery Column (#FBF5EE paper plane, 1px rules, 1px corners) */
 .act5-letter {
   position: relative;
@@ -571,6 +579,27 @@
   font-weight: 600;
   padding: 0.14rem 0.65rem 0 0;
   color: #9E2A4B;
+}
+
+.act5-letter__body {
+  position: relative;
+}
+
+.act5-letter__para {
+  position: relative;
+  margin: 0 0 1.2rem;
+  font-size: 1.01rem;
+  line-height: 1.82;
+  color: #1C1216;
+  white-space: pre-line;
+}
+
+.act5-letter__finale {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(158, 42, 75, 0.22);
+  font-style: italic;
+  color: #2A131C;
 }
 
 .act5-letter__placeholder {
