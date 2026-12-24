@@ -58,7 +58,7 @@ export default function Act5CinemaFinale() {
   useElementScrollProgress(letterRef, { start: 0.95, end: 0.25 });
   useElementScrollProgress(receiptColRef, { start: 0.98, end: 0.68 });
 
-  // Continuous reading progress (--letter-p) + cross-browser paragraph/divider reveals for the final letter
+  // Live continuous scroll-reactive choreography for the final birthday letter
   useEffect(() => {
     const letterEl = letterRef.current;
     if (!letterEl) return;
@@ -67,67 +67,105 @@ export default function Act5CinemaFinale() {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    const targets = Array.from(
-      letterEl.querySelectorAll<HTMLElement>(
-        '.act5-letter__lead, .act5-letter__para, .act5-letter__divider, .act5-letter__crest',
-      ),
+    const paragraphs = Array.from(
+      letterEl.querySelectorAll<HTMLElement>('.act5-letter__lead, .act5-letter__para'),
     );
+    const dividers = Array.from(
+      letterEl.querySelectorAll<HTMLElement>('.act5-letter__divider, .act5-letter__crest'),
+    );
+    const vineDraw = letterEl.querySelector<SVGPathElement>('.act5-letter__vine-draw');
+    const vineLen = vineDraw ? vineDraw.getTotalLength() : 0;
+    if (vineDraw && vineLen > 0) {
+      vineDraw.style.strokeDasharray = `${vineLen}`;
+      vineDraw.style.strokeDashoffset = prefersReduced ? '0' : `${vineLen}`;
+    }
 
     if (prefersReduced) {
       letterEl.style.setProperty('--letter-p', '1');
-      targets.forEach((el) => el.classList.add('is-in'));
+      paragraphs.forEach((el) => {
+        el.dataset.reading = 'past';
+        el.classList.add('is-in');
+      });
+      dividers.forEach((el) => el.classList.add('is-in'));
       return;
     }
 
-    // Cross-browser reveal observer (never leaves paragraphs stuck hidden)
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.88) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
-    );
-    targets.forEach((el) => io.observe(el));
-
-    // Continuous scroll progress for the ink progress bar & side SVG vine
     let rafId: number | null = null;
-    let lastP = -1;
-    const updateProgress = () => {
+    let finalePetalsFired = false;
+
+    const updateLive = () => {
       rafId = null;
       const rect = letterEl.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const total = Math.max(1, rect.height - vh * 0.35);
-      const traveled = vh * 0.62 - rect.top;
-      const p = Math.max(0, Math.min(1, traveled / total));
-      if (Math.abs(p - lastP) > 0.002) {
-        lastP = p;
-        letterEl.style.setProperty('--letter-p', p.toFixed(4));
+
+      // Continuous 0..1 progress while reading from top of letter to signature
+      const startLine = vh * 0.52;
+      const total = Math.max(1, rect.height - vh * 0.42);
+      const p = Math.max(0, Math.min(1, (startLine - rect.top) / total));
+      letterEl.style.setProperty('--letter-p', p.toFixed(4));
+
+      // Exact pixel stroke draw on left margin SVG vine (works in every browser)
+      if (vineDraw && vineLen > 0) {
+        vineDraw.style.strokeDashoffset = `${(vineLen * (1 - p)).toFixed(2)}`;
       }
-      // Safety net: reveal any target already scrolled past on fast jumps
-      for (const el of targets) {
-        if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < vh * 0.92) {
-          el.classList.add('is-in');
-          io.unobserve(el);
+
+      // Live reading spotlight on paragraphs (active / past / upcoming)
+      const focusY = vh * 0.48;
+      let activeEl: HTMLElement | null = null;
+      let bestDist = Infinity;
+
+      for (const el of paragraphs) {
+        const er = el.getBoundingClientRect();
+        const center = er.top + er.height * 0.4;
+        const dist = Math.abs(center - focusY);
+        if (er.top < vh * 0.9 && er.bottom > vh * 0.08 && dist < bestDist) {
+          bestDist = dist;
+          activeEl = el;
         }
+      }
+
+      for (const el of paragraphs) {
+        const er = el.getBoundingClientRect();
+        if (er.top < vh * 0.92) {
+          el.classList.add('is-in');
+        }
+        if (el === activeEl) {
+          el.dataset.reading = 'active';
+        } else if (er.top < focusY) {
+          el.dataset.reading = 'past';
+        } else {
+          el.dataset.reading = 'upcoming';
+        }
+      }
+
+      // Animate dividers & finale wax crest live as they enter/leave view
+      for (const el of dividers) {
+        const er = el.getBoundingClientRect();
+        if (er.top < vh * 0.86) {
+          el.classList.add('is-in');
+        } else if (er.top > vh * 1.05) {
+          el.classList.remove('is-in');
+        }
+      }
+
+      // Gentle rose petal shower when she reaches the Chunnuu signature
+      if (p > 0.94 && !finalePetalsFired) {
+        finalePetalsFired = true;
+        releasePetals('fall');
       }
     };
 
     const schedule = () => {
       if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateProgress);
+        rafId = window.requestAnimationFrame(updateLive);
       }
     };
 
-    updateProgress();
+    updateLive();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
 
     return () => {
-      io.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
@@ -708,49 +746,60 @@ export default function Act5CinemaFinale() {
             className="act5-letter act5-letter--scroll"
             aria-label="Editor's Birthday Letter"
           >
-            {/* Live reading progress ink hairline */}
+            {/* Sticky live reading progress ink ribbon with travelling heart */}
             <div className="act5-letter__progress" aria-hidden="true">
               <span className="act5-letter__progress-fill" />
+              <span className="act5-letter__progress-heart">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21s-7.5-4.7-9.6-9C.6 8.3 2.5 4.5 6.4 4.5c2.2 0 3.7 1.1 4.6 2.5.9-1.4 2.4-2.5 4.6-2.5 3.9 0 5.8 3.8 4 7.5-2.1 4.3-7.6 9-7.6 9z" />
+                </svg>
+              </span>
             </div>
 
-            {/* Ambient margin sparkles (subtle line-art SVGs) */}
+            {/* Ambient floating hearts & sparkles (drift live with scroll parallax) */}
             <div className="act5-letter__ambient" aria-hidden="true">
               <svg className="act5-letter__spark act5-letter__spark--1" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="currentColor" opacity="0.55" />
               </svg>
               <svg className="act5-letter__spark act5-letter__spark--2" viewBox="0 0 24 24" fill="none">
-                <path d="M12 20.5C12 20.5 4.5 15.2 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8C10.8 4.8 11.6 5.6 12 6.4C12.4 5.6 13.2 4.8 14.7 4.8C17.3 4.8 19.5 7 19.5 9.8C19.5 15.2 12 20.5 12 20.5Z" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M12 20.5C12 20.5 4.5 15.2 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8C10.8 4.8 11.6 5.6 12 6.4C12.4 5.6 13.2 4.8 14.7 4.8C17.3 4.8 19.5 7 19.5 9.8C19.5 15.2 12 20.5 12 20.5Z" fill="currentColor" opacity="0.45" />
               </svg>
               <svg className="act5-letter__spark act5-letter__spark--3" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" stroke="currentColor" strokeWidth="1.1" />
+                <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" fill="currentColor" opacity="0.5" />
               </svg>
               <svg className="act5-letter__spark act5-letter__spark--4" viewBox="0 0 24 24" fill="none">
-                <path d="M12 20.5C12 20.5 4.5 15.2 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8C10.8 4.8 11.6 5.6 12 6.4C12.4 5.6 13.2 4.8 14.7 4.8C17.3 4.8 19.5 7 19.5 9.8C19.5 15.2 12 20.5 12 20.5Z" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M12 20.5C12 20.5 4.5 15.2 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8C10.8 4.8 11.6 5.6 12 6.4C12.4 5.6 13.2 4.8 14.7 4.8C17.3 4.8 19.5 7 19.5 9.8C19.5 15.2 12 20.5 12 20.5Z" fill="currentColor" opacity="0.48" />
+              </svg>
+              <svg className="act5-letter__spark act5-letter__spark--5" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4.5 15.2 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8C10.8 4.8 11.6 5.6 12 6.4C12.4 5.6 13.2 4.8 14.7 4.8C17.3 4.8 19.5 7 19.5 9.8C19.5 15.2 12 20.5 12 20.5Z" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+              <svg className="act5-letter__spark act5-letter__spark--6" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.6 9.4L21 11L13.6 12.6L12 20L10.4 12.6L3 11L10.4 9.4L12 2Z" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </div>
 
-            {/* Self-drawing scroll-linked botanical ink vine along left margin */}
-            <svg
-              className="act5-letter__vine"
-              viewBox="0 0 36 1000"
-              preserveAspectRatio="none"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                className="act5-letter__vine-track"
-                d="M18 0 C26 95, 10 175, 18 270 C26 365, 10 465, 18 560 C26 655, 10 760, 18 855 C24 925, 14 965, 18 1000"
-                pathLength="1"
-              />
-              <path
-                className="act5-letter__vine-draw"
-                d="M18 0 C26 95, 10 175, 18 270 C26 365, 10 465, 18 560 C26 655, 10 760, 18 855 C24 925, 14 965, 18 1000"
-                pathLength="1"
-              />
-              <circle className="act5-letter__vine-node act5-letter__vine-node--1" cx="18" cy="270" r="3.2" />
-              <circle className="act5-letter__vine-node act5-letter__vine-node--2" cx="18" cy="560" r="3.2" />
-              <circle className="act5-letter__vine-node act5-letter__vine-node--3" cx="18" cy="855" r="3.2" />
-            </svg>
+            {/* Self-drawing scroll-linked botanical ink vine + travelling heart bead */}
+            <div className="act5-letter__vine-wrap" aria-hidden="true">
+              <svg
+                className="act5-letter__vine"
+                viewBox="0 0 36 1000"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <path
+                  className="act5-letter__vine-track"
+                  d="M18 0 C29 90, 7 180, 18 270 C29 360, 7 460, 18 560 C29 660, 7 760, 18 855 C26 925, 12 965, 18 1000"
+                />
+                <path
+                  className="act5-letter__vine-draw"
+                  d="M18 0 C29 90, 7 180, 18 270 C29 360, 7 460, 18 560 C29 660, 7 760, 18 855 C26 925, 12 965, 18 1000"
+                />
+                <path className="act5-letter__vine-node act5-letter__vine-node--1" d="M18 276C18 276 11 271 11 266.8C11 264.6 12.7 263 14.8 263C16.1 263 17.3 263.7 18 264.6C18.7 263.7 19.9 263 21.2 263C23.3 263 25 264.6 25 266.8C25 271 18 276 18 276Z" />
+                <path className="act5-letter__vine-node act5-letter__vine-node--2" d="M18 566C18 566 11 561 11 556.8C11 554.6 12.7 553 14.8 553C16.1 553 17.3 553.7 18 554.6C18.7 553.7 19.9 553 21.2 553C23.3 553 25 554.6 25 556.8C25 561 18 566 18 566Z" />
+                <path className="act5-letter__vine-node act5-letter__vine-node--3" d="M18 861C18 861 11 856 11 851.8C11 849.6 12.7 848 14.8 848C16.1 848 17.3 848.7 18 849.6C18.7 848.7 19.9 848 21.2 848C23.3 848 25 849.6 25 851.8C25 856 18 861 18 861Z" />
+              </svg>
+              <span className="act5-letter__runner" />
+            </div>
 
             <div className="act5-letter__head">
               <span className="act5-letter__kicker font-meta">
