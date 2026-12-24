@@ -59,6 +59,82 @@ export default function Act5CinemaFinale() {
   useElementScrollProgress(letterRef, { start: 0.95, end: 0.25 });
   useElementScrollProgress(receiptColRef, { start: 0.98, end: 0.68 });
 
+  // Continuous reading progress (--letter-p) + cross-browser paragraph/divider reveals for the final letter
+  useEffect(() => {
+    const letterEl = letterRef.current;
+    if (!letterEl) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const targets = Array.from(
+      letterEl.querySelectorAll<HTMLElement>(
+        '.act5-letter__lead, .act5-letter__para, .act5-letter__divider, .act5-letter__crest',
+      ),
+    );
+
+    if (prefersReduced) {
+      letterEl.style.setProperty('--letter-p', '1');
+      targets.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+
+    // Cross-browser reveal observer (never leaves paragraphs stuck hidden)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.88) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+    );
+    targets.forEach((el) => io.observe(el));
+
+    // Continuous scroll progress for the ink progress bar & side SVG vine
+    let rafId: number | null = null;
+    let lastP = -1;
+    const updateProgress = () => {
+      rafId = null;
+      const rect = letterEl.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const total = Math.max(1, rect.height - vh * 0.35);
+      const traveled = vh * 0.62 - rect.top;
+      const p = Math.max(0, Math.min(1, traveled / total));
+      if (Math.abs(p - lastP) > 0.002) {
+        lastP = p;
+        letterEl.style.setProperty('--letter-p', p.toFixed(4));
+      }
+      // Safety net: reveal any target already scrolled past on fast jumps
+      for (const el of targets) {
+        if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < vh * 0.92) {
+          el.classList.add('is-in');
+          io.unobserve(el);
+        }
+      }
+    };
+
+    const schedule = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   useEffect(() => {
     const src = MEDIA_SLOTS.okJaanuAudioCue.src.trim();
     if (!src) return;
@@ -633,6 +709,50 @@ export default function Act5CinemaFinale() {
             className="act5-letter act5-letter--scroll"
             aria-label="Editor's Birthday Letter"
           >
+            {/* Live reading progress ink hairline */}
+            <div className="act5-letter__progress" aria-hidden="true">
+              <span className="act5-letter__progress-fill" />
+            </div>
+
+            {/* Ambient margin sparkles (subtle line-art SVGs) */}
+            <div className="act5-letter__ambient" aria-hidden="true">
+              <svg className="act5-letter__spark act5-letter__spark--1" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+              <svg className="act5-letter__spark act5-letter__spark--2" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4.5 15.2 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8C10.8 4.8 11.6 5.6 12 6.4C12.4 5.6 13.2 4.8 14.7 4.8C17.3 4.8 19.5 7 19.5 9.8C19.5 15.2 12 20.5 12 20.5Z" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+              <svg className="act5-letter__spark act5-letter__spark--3" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" stroke="currentColor" strokeWidth="1.1" />
+              </svg>
+              <svg className="act5-letter__spark act5-letter__spark--4" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4.5 15.2 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8C10.8 4.8 11.6 5.6 12 6.4C12.4 5.6 13.2 4.8 14.7 4.8C17.3 4.8 19.5 7 19.5 9.8C19.5 15.2 12 20.5 12 20.5Z" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+            </div>
+
+            {/* Self-drawing scroll-linked botanical ink vine along left margin */}
+            <svg
+              className="act5-letter__vine"
+              viewBox="0 0 36 1000"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                className="act5-letter__vine-track"
+                d="M18 0 C26 95, 10 175, 18 270 C26 365, 10 465, 18 560 C26 655, 10 760, 18 855 C24 925, 14 965, 18 1000"
+                pathLength="1"
+              />
+              <path
+                className="act5-letter__vine-draw"
+                d="M18 0 C26 95, 10 175, 18 270 C26 365, 10 465, 18 560 C26 655, 10 760, 18 855 C24 925, 14 965, 18 1000"
+                pathLength="1"
+              />
+              <circle className="act5-letter__vine-node act5-letter__vine-node--1" cx="18" cy="270" r="3.2" />
+              <circle className="act5-letter__vine-node act5-letter__vine-node--2" cx="18" cy="560" r="3.2" />
+              <circle className="act5-letter__vine-node act5-letter__vine-node--3" cx="18" cy="855" r="3.2" />
+            </svg>
+
             <div className="act5-letter__head">
               <span className="act5-letter__kicker font-meta">
                 Final Note &bull; Vol. 25.12
@@ -661,6 +781,17 @@ export default function Act5CinemaFinale() {
                 hoti toh mera mann bhi nhi krta shayad ghar se nikalne ka bhi and I&apos;m so
                 grateful to you for that💋💋
               </p>
+
+              <div className="act5-letter__divider" aria-hidden="true">
+                <svg viewBox="0 0 240 24" fill="none">
+                  <path className="act5-letter__divider-line" d="M8 12 H96" pathLength="1" />
+                  <path className="act5-letter__divider-line" d="M232 12 H144" pathLength="1" />
+                  <path
+                    className="act5-letter__divider-mark"
+                    d="M120 18.5C120 18.5 113.5 13.9 113.5 9.6C113.5 7.4 115.3 5.7 117.4 5.7C118.7 5.7 119.5 6.4 120 7.1C120.5 6.4 121.3 5.7 122.6 5.7C124.7 5.7 126.5 7.4 126.5 9.6C126.5 13.9 120 18.5 120 18.5Z"
+                  />
+                </svg>
+              </div>
 
               <p className="act5-letter__para">
                 Bhawna maine kabhi sapne m bhi nhi socha tha jab tujhe phli baar aiesec m dekha tha
@@ -715,6 +846,17 @@ export default function Act5CinemaFinale() {
                 tujhe
                 {'\n'}We both know how that turned out👀🫦
               </p>
+
+              <div className="act5-letter__divider" aria-hidden="true">
+                <svg viewBox="0 0 240 24" fill="none">
+                  <path className="act5-letter__divider-line" d="M8 12 H96" pathLength="1" />
+                  <path className="act5-letter__divider-line" d="M232 12 H144" pathLength="1" />
+                  <path
+                    className="act5-letter__divider-mark act5-letter__divider-mark--star"
+                    d="M120 3.5L121.9 10.1L128.5 12L121.9 13.9L120 20.5L118.1 13.9L111.5 12L118.1 10.1L120 3.5Z"
+                  />
+                </svg>
+              </div>
 
               <p className="act5-letter__para">
                 Phir aata h 10 December, the day jab maine tere tution ki chutti karwaayi thi and we
@@ -787,6 +929,19 @@ export default function Act5CinemaFinale() {
                 {'\n'}I need you to stay sane
               </p>
 
+              <div className="act5-letter__divider act5-letter__divider--finale" aria-hidden="true">
+                <svg viewBox="0 0 240 26" fill="none">
+                  <path className="act5-letter__divider-line" d="M6 13 H88" pathLength="1" />
+                  <path className="act5-letter__divider-line" d="M234 13 H152" pathLength="1" />
+                  <path className="act5-letter__divider-mark" d="M104 13L106 10.2L108.8 13L106 15.8L104 13Z" />
+                  <path className="act5-letter__divider-mark" d="M136 13L134 10.2L131.2 13L134 15.8L136 13Z" />
+                  <path
+                    className="act5-letter__divider-mark"
+                    d="M120 20C120 20 112.6 14.8 112.6 9.8C112.6 7.3 114.6 5.4 117 5.4C118.5 5.4 119.4 6.2 120 7.1C120.6 6.2 121.5 5.4 123 5.4C125.4 5.4 127.4 7.3 127.4 9.8C127.4 14.8 120 20 120 20Z"
+                  />
+                </svg>
+              </div>
+
               <p className="act5-letter__para act5-letter__finale">
                 You&apos;re my sanity
                 {'\n'}You&apos;re my desire
@@ -804,6 +959,16 @@ export default function Act5CinemaFinale() {
             </div>
 
             <div className="act5-letter__signoff">
+              <div className="act5-letter__crest" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle className="act5-letter__crest-ring" cx="32" cy="32" r="24" pathLength="1" />
+                  <circle className="act5-letter__crest-pulse" cx="32" cy="32" r="24" />
+                  <path
+                    className="act5-letter__crest-heart"
+                    d="M32 43.5C32 43.5 19.5 34.8 19.5 25.8C19.5 21.8 22.6 18.8 26.4 18.8C29 18.8 30.8 20.1 32 22C33.2 20.1 35 18.8 37.6 18.8C41.4 18.8 44.5 21.8 44.5 25.8C44.5 34.8 32 43.5 32 43.5Z"
+                  />
+                </svg>
+              </div>
               <span
                 className="act5-letter__signature font-handwritten"
                 onAnimationEnd={(e) => {
