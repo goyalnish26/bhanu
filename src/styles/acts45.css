@@ -511,10 +511,10 @@
   .act5-keepsake-grid > .act5-receipt-col {
     position: sticky;
     top: 72px;
-    max-height: calc(100dvh - 140px);
+    max-height: calc(100dvh - 204px);
     overflow-y: auto;
     scrollbar-width: thin;
-    padding-bottom: 0.5rem;
+    padding-bottom: 1rem;
   }
 }
 
