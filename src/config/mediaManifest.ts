@@ -111,14 +111,14 @@ export const MEDIA_SLOTS = {
   herEyesBanner: {
     key: 'herEyesBanner',
     kind: 'image',
-    label: 'Golden Hour — Her Eyes',
+    label: 'Golden Hour — Your Eyes',
     src: '/media/her-eyes.webp',
     hint: 'Wide 16:9 eyes portrait at public/media/her-eyes.webp',
   },
   herEyesVideo: {
     key: 'herEyesVideo',
     kind: 'video',
-    label: 'Her Eyes — Live ASCII Reference Video',
+    label: 'Your Eyes — Live ASCII Reference Video',
     src: '/media/her-eyes-video.mp4?v=3',
     hint: 'Landscape 16:9 reference video for the pre-Twilight ASCII Eyes sequence at public/media/her-eyes-video.mp4',
   },

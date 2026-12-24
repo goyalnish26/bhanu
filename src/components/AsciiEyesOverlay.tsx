@@ -408,7 +408,7 @@ export default function AsciiEyesOverlay({
       className={`ascii-eyes-overlay ${isExiting ? 'is-exiting' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Her Eyes — Cinematic ASCII Art Sequence"
+      aria-label="Your Eyes — Cinematic ASCII Art Sequence"
       data-testid="ascii-eyes-overlay"
     >
       <canvas ref={canvasRef} className="ascii-eyes-overlay__canvas" />
@@ -423,7 +423,7 @@ export default function AsciiEyesOverlay({
           &ldquo;Of all the patterns in the universe, you&apos;re my favourite.&rdquo;
         </p>
         <span className="ascii-eyes-overlay__sub font-meta">
-          {sourceMode === 'video' ? 'Rendered live from her video' : 'Rendered from her eyes portrait'} &bull; Entering Twilight
+          {sourceMode === 'video' ? 'Rendered live from your video' : 'Rendered from your eyes portrait'} &bull; Entering Twilight
         </span>
       </div>
 
